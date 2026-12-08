@@ -2775,6 +2775,35 @@ input {
   .case-page .monogram { inline-size: 2.2rem; block-size: 2.2rem; }
   .case-page .wordmark-name { font-size: 0.85rem; }
 }
+
+.early-email,
+.case-email {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  color: var(--gold);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-underline-offset: 0.22em;
+}
+
+.early-email {
+  flex-wrap: wrap;
+  gap: 0 0.65rem;
+  text-decoration: none;
+}
+
+.early-email span:first-child { color: var(--dark-quiet); }
+.early-email span:last-child { text-decoration: underline; }
+.early-email:focus-visible,
+.case-email:focus-visible { outline-color: var(--gold); }
+.quick-card > .early-email { margin-block-start: 0.5rem; }
+.quick-card > .early-email + .quick-lead { margin-block-start: 0.25rem; }
+.case-header-contact { border-block-start: 1px solid var(--dark-rule); }
+.case-contact-methods { display: grid; min-inline-size: 0; }
   </style>
 </head>
 <body class="case-page">
@@ -2788,6 +2817,9 @@ input {
       <nav class="site-nav" aria-label="Портфолио">
         <a href="../#cases">Все работы</a>
       </nav>
+    </div>
+    <div class="page-width case-header-contact">
+      <a class="early-email" href="mailto:gossinternet@internet.ru"><span>Почта</span><span>gossinternet@internet.ru</span></a>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -2863,7 +2895,10 @@ input {
               <h2>Обсудить команды для ассистента</h2>
               <p id="contact-task-ai">Пришлите пример фразы и объясните, какое действие она должна вызвать.</p>
             </div>
-            <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D1%83%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B2%20%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B8." aria-describedby="contact-task-ai">Написать в Telegram</a>
+            <div class="case-contact-methods">
+              <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D1%83%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B2%20%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B8." aria-describedby="contact-task-ai">Написать в Telegram</a>
+              <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+            </div>
           </div>
 
           <details class="case-details" id="details-ai">
