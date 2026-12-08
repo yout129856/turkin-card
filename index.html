@@ -481,17 +481,58 @@ input {
   font-size: clamp(2.3rem, 4.5vw, 4.25rem);
 }
 
-.case-details p {
+.case-proof {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: 0.9rem;
+  padding: 0.85rem 0.85rem 0.85rem 1rem;
+  border-inline-start: 1px solid var(--case-rule);
+}
+
+.case-proof strong {
+  color: var(--case-accent);
+  font-size: 0.8125rem;
+  letter-spacing: 0.045em;
+}
+
+.case-proof p {
   color: var(--case-quiet);
+  font-size: 0.9375rem;
   line-height: 1.55;
 }
 
-.case-details {
-  margin-block: 0.65rem 0;
-  border-block-end: 1px solid var(--case-rule);
+.case-nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 1.25rem;
+  margin-block-start: 0.45rem;
+  border-block-start: 1px solid var(--case-rule);
 }
 
-.case-details summary,
+.case-nav-actions .share-action,
+.case-return {
+  font-size: 0.875rem;
+}
+
+.case-return {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  font-weight: 650;
+  color: var(--case-accent);
+}
+
+.case-return::before {
+  content: "";
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
+  margin-inline: 0.2rem 0.45rem;
+  border: solid currentColor;
+  border-width: 1.5px 0 0 1.5px;
+  transform: rotate(45deg);
+}
+
 .nav-example-menu summary {
   display: flex;
   min-block-size: 2.75rem;
@@ -505,11 +546,11 @@ input {
   cursor: pointer;
 }
 
-:where(.case-details, .nav-example-menu) summary::-webkit-details-marker {
+:where(.nav-example-menu) summary::-webkit-details-marker {
   display: none;
 }
 
-:where(.case-details, .nav-example-menu) summary::after {
+:where(.nav-example-menu) summary::after {
   content: "";
   inline-size: 0.45rem;
   block-size: 0.45rem;
@@ -522,16 +563,8 @@ input {
   transition: transform 150ms ease-out;
 }
 
-:where(.case-details, .nav-example-menu)[open] summary::after {
+:where(.nav-example-menu)[open] summary::after {
   transform: rotate(225deg) translateY(-0.12rem);
-}
-
-.case-details summary:hover {
-  color: var(--case-accent);
-}
-
-.case-details p {
-  padding: 0 0 0.8rem;
 }
 
 .share-action {
@@ -894,6 +927,16 @@ input {
   font-size: 1.0625rem;
 }
 
+.contact-email {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  margin-block-start: 0.5rem;
+  color: var(--gold);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .contact-sharing {
   display: flex;
   flex-wrap: wrap;
@@ -1081,7 +1124,7 @@ input {
 @media (prefers-reduced-motion: reduce) {
   .button,
   .demo-option,
-  :where(.case-details, .nav-example-menu) summary::after {
+  :where(.nav-example-menu) summary::after {
     transition: none;
   }
 }
@@ -1106,13 +1149,14 @@ input {
 }
 
 .case-index a {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   justify-content: center;
   align-items: flex-start;
   min-block-size: 6.8rem;
-  padding: 0.95rem 1.15rem;
+  padding: 0.95rem 1.55rem 0.95rem 1.15rem;
   border: 1px solid var(--rule);
   border-block-start: 2px solid #886847;
   background: var(--paper-light);
@@ -1123,6 +1167,19 @@ input {
 .case-index a:hover {
   border-color: #967450;
   background-color: #fff9ed;
+}
+
+.case-index a::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.8rem;
+  inset-inline-end: 0.75rem;
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
+  border: solid var(--bronze);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  pointer-events: none;
 }
 
 .case-index strong {
@@ -1147,7 +1204,7 @@ input {
   }
   .case-index a {
     min-block-size: 6.1rem;
-    padding-inline: 0.7rem;
+    padding-inline: 0.7rem 1.3rem;
   }
 }
 
@@ -1323,8 +1380,8 @@ input {
         <span class="wordmark-name" aria-hidden="true">Владимир Туркин</span>
       </a>
       <nav class="site-nav" aria-label="Разделы визитки">
-        <a href="#expertise">Направления</a>
         <a href="#cases">Кейсы</a>
+        <a href="#expertise">Направления</a>
         <a href="#contact">Контакт</a>
       </nav>
     </div>
@@ -1338,8 +1395,8 @@ input {
           <h1 id="intro">Сайты, интеграции <span>и автоматизация</span></h1>
           <p class="hero-lead">Запускаю и дорабатываю сайты. Настраиваю путь от формы до CRM и автоматизирую задачи, где важны точные данные и понятный результат.</p>
           <div class="actions">
-            <a class="button button-primary" href="https://t.me/wturkin">Написать в Telegram</a>
-            <a class="button button-secondary" href="#cases">Посмотреть кейсы</a>
+            <a class="button button-primary" href="#cases">Посмотреть кейсы</a>
+            <a class="button button-secondary" href="https://t.me/wturkin">Написать в Telegram</a>
           </div>
         </div>
         <figure class="portrait">
@@ -1348,51 +1405,18 @@ input {
       </div>
     </section>
 
-    <section id="expertise" class="expertise" aria-labelledby="expertise-title">
-      <div class="page-width expertise-layout">
-        <div class="section-heading">
-          <h2 id="expertise-title">С чем ко мне обращаются</h2>
-          <p>Можно прийти с новым проектом или с конкретной задачей на уже работающем сайте.</p>
-        </div>
-        <div class="expertise-list">
-          <article class="expertise-item">
-            <h3>Сайты и интерфейсы</h3>
-            <p>Запускаю лендинги, дорабатываю каталоги и формы. Работаю с Tilda и Битрикс. Проверяю, как посетитель находит нужный раздел и заполняет форму на телефоне и компьютере.</p>
-            <ul class="expertise-cases" role="list" aria-label="Примеры работы с интерфейсами">
-              <li><a href="#case-navigation">Кейс о навигации</a></li>
-            </ul>
-          </article>
-          <article class="expertise-item">
-            <h3>Интеграции и данные</h3>
-            <p>Связываю формы с CRM и реестрами. Настраиваю статусы заявок и обновление данных через API. Проверяю, что результат попадает в нужную запись.</p>
-            <ul class="expertise-cases" role="list" aria-label="Примеры работы с интеграциями и данными">
-              <li><a href="#case-registration">Кейс о записи</a></li>
-              <li><a href="#case-data">Кейс о данных</a></li>
-            </ul>
-          </article>
-          <article class="expertise-item">
-            <h3>ИИ и автоматизация</h3>
-            <p>Описываю правила для повторяемых операций и ИИ-ассистентов. На тестовых данных проверяю точность выполнения команд, остановку при противоречии и возврат к исходному состоянию.</p>
-            <ul class="expertise-cases" role="list" aria-label="Примеры работы с автоматизацией">
-              <li><a href="#case-ai">Кейс об отмене действия</a></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section id="cases" class="cases" aria-labelledby="cases-title">
       <div class="page-width">
         <div class="section-heading">
           <h2 id="cases-title">Избранные работы</h2>
-          <p>Шесть обезличенных работ. В каждой видно, с чего началась задача, что я сделал и какой результат проверил.</p>
+          <p>Шесть обезличенных кейсов. В каждом есть исходная задача, решение и проверка результата. В примерах можно переключать сценарии.</p>
         </div>
         <nav class="case-index" aria-label="Перейти к кейсу">
           <a href="#case-registration"><strong>Запись и лист ожидания</strong><span>Статус меняется в открытой вкладке</span></a>
           <a href="#case-data"><strong>Данные в карточке</strong><span>Проверенные значения при сбое</span></a>
           <a href="#case-navigation"><strong>Меню сайта</strong><span>Все разделы доступны на узком экране</span></a>
           <a href="#case-ai"><strong>Команда ассистенту</strong><span>Отменяется выбранный перенос</span></a>
-          <a href="#case-qr"><strong>Визитка по QR</strong><span>Работы, чат и контакт на одном экране</span></a>
+          <a href="#case-qr"><strong>Визитка по QR</strong><span>Кейсы открываются сразу из визитки</span></a>
           <a href="#case-preview"><strong>Превью в Telegram</strong><span>Портрет и текст в карточке ссылки</span></a>
         </nav>
         <div class="case-study case-study--featured" id="case-registration">
@@ -1404,33 +1428,36 @@ input {
                 <dt>Было</dt>
                 <dd>
                   <strong>Запись через две формы</strong>
-                  <p>Заявки нужно было учитывать в одном списке, а каждому участнику сразу показывать его статус.</p>
+                  <p>Нужно было учитывать заявки из обеих форм и показывать участнику, получил он место или попал в лист ожидания.</p>
                 </dd>
               </div>
               <div class="case-stage">
                 <dt>Что сделал</dt>
                 <dd>
                   <strong>Свёл заявки в один реестр</strong>
-                  <p>Связал обе формы с CRM и учётом мест. Страница подтверждения получает статус из общей записи.</p>
+                  <p>Связал обе формы с CRM и учётом мест. Страница участника получает статус из записи о его заявке.</p>
                 </dd>
               </div>
               <div class="case-stage case-stage--result">
                 <dt>Результат</dt>
                 <dd>
                   <strong>Статус меняется в той же вкладке</strong>
-                  <p>Если места закончились, участник видит лист ожидания. После подтверждения той же заявки страница показывает, что место получено.</p>
+                  <p>В открытой вкладке участник видит свой статус. Как только место подтверждают, страница показывает подтверждение для той же заявки.</p>
                 </dd>
               </div>
             </dl>
-            <details class="case-details">
-              <summary>Обе формы и смена статуса</summary>
-              <p>Провёл контрольные заявки через обе формы и сверил записи в CRM и реестре. После подтверждения места проверил, что статус обновился в той же вкладке.</p>
-            </details>
-            <div class="share-control" data-share-control>
-              <a class="share-action" href="#case-registration" data-share-link>Ссылка на кейс</a>
-              <button class="share-action" type="button" data-share-copy aria-describedby="registration-title" hidden>Скопировать ссылку на кейс</button>
-              <span class="share-feedback" data-share-feedback role="status"></span>
-              <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о регистрации" readonly hidden>
+            <aside class="case-proof" aria-label="Как проверил">
+              <strong>Как проверил</strong>
+              <p>Провёл контрольные заявки через обе формы, сверил CRM и реестр. Подтвердил место и увидел новый статус в открытой вкладке.</p>
+            </aside>
+            <div class="case-nav-actions">
+              <a class="case-return" href="#cases">К списку кейсов</a>
+              <div class="share-control" data-share-control>
+                <a class="share-action" href="#case-registration" data-share-link>Ссылка на кейс</a>
+                <button class="share-action" type="button" data-share-copy aria-describedby="registration-title" hidden>Скопировать ссылку на кейс</button>
+                <span class="share-feedback" data-share-feedback role="status"></span>
+                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о регистрации" readonly hidden>
+              </div>
             </div>
           </article>
 
@@ -1481,33 +1508,36 @@ input {
                   <dt>Было</dt>
                   <dd>
                     <strong>Условия на сайте расходились с источником</strong>
-                    <p>На странице отображалось значение, которое отличалось от актуальных данных поставщика.</p>
+                    <p>У посетителя и поставщика были разные данные об одной позиции. Прежде чем обновлять страницу, нужно было сопоставить записи.</p>
                   </dd>
                 </div>
                 <div class="case-stage">
                   <dt>Что сделал</dt>
                   <dd>
                     <strong>Привязал обновление к нужной карточке</strong>
-                    <p>Сопоставил поле поставщика с записью сайта и проверял, к какой карточке относится полученный ответ.</p>
+                    <p>Сопоставил поле поставщика с записью сайта. Перед обновлением добавил проверку, что ответ относится к нужной карточке.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
                     <strong>На сайте появилось корректное значение</strong>
-                    <p>В отдельном тесте при недоступном источнике карточка показывала последнее подтверждённое значение.</p>
+                    <p>После обновления публичная карточка совпала с источником. В тесте сбоя на ней оставалось последнее подтверждённое значение.</p>
                   </dd>
                 </div>
               </dl>
-              <details class="case-details">
-                <summary>Сверка карточки и тест сбоя</summary>
-                <p>Точечно запустил обновление и сверил значение на публичной странице. Сохранение прежних данных при сбое проверил отдельными тестами.</p>
-              </details>
-              <div class="share-control" data-share-control>
-                <a class="share-action" href="#case-data" data-share-link>Ссылка на кейс</a>
-                <button class="share-action" type="button" data-share-copy aria-describedby="data-case-title" hidden>Скопировать ссылку на кейс</button>
-                <span class="share-feedback" data-share-feedback role="status"></span>
-                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о данных" readonly hidden>
+              <aside class="case-proof" aria-label="Как проверил">
+                <strong>Как проверил</strong>
+                <p>Запустил обновление одной карточки и сверил опубликованное значение с поставщиком. Отдельно проверил, что при сбое сохраняются прежние данные.</p>
+              </aside>
+              <div class="case-nav-actions">
+                <a class="case-return" href="#cases">К списку кейсов</a>
+                <div class="share-control" data-share-control>
+                  <a class="share-action" href="#case-data" data-share-link>Ссылка на кейс</a>
+                  <button class="share-action" type="button" data-share-copy aria-describedby="data-case-title" hidden>Скопировать ссылку на кейс</button>
+                  <span class="share-feedback" data-share-feedback role="status"></span>
+                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о данных" readonly hidden>
+                </div>
               </div>
             </article>
 
@@ -1563,33 +1593,36 @@ input {
                   <dt>Было</dt>
                   <dd>
                     <strong>Часть разделов пропадала из меню</strong>
-                    <p>На некоторых ширинах пользователи теряли пункты навигации. При прокрутке смещалась кнопка связи.</p>
+                    <p>На части экранов пункты меню уходили из видимой области. При прокрутке кнопка связи смещалась относительно остальных ссылок.</p>
                   </dd>
                 </div>
                 <div class="case-stage">
                   <dt>Что сделал</dt>
                   <dd>
                     <strong>Настроил оба режима меню</strong>
-                    <p>Доработал шапку и переключение между мобильным и широким меню. Проверил переходы и работу с клавиатуры.</p>
+                    <p>Настроил компактное меню для узких экранов и открытые ссылки для широких. В обоих вариантах оставил тот же набор разделов.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
                     <strong>До разделов можно добраться в обоих режимах</strong>
-                    <p>На проверенных ширинах все пункты доступны. Кнопка связи выровнена со ссылками при прокрутке.</p>
+                    <p>На проверенных ширинах доступны все разделы. При прокрутке кнопка связи остаётся в одном ряду со ссылками.</p>
                   </dd>
                 </div>
               </dl>
-              <details class="case-details">
-                <summary>Ширина, прокрутка и клавиатура</summary>
-                <p>Проверил несколько типов страниц, варианты ширины экрана, прокрутку и управление с клавиатуры.</p>
-              </details>
-              <div class="share-control" data-share-control>
-                <a class="share-action" href="#case-navigation" data-share-link>Ссылка на кейс</a>
-                <button class="share-action" type="button" data-share-copy aria-describedby="navigation-case-title" hidden>Скопировать ссылку на кейс</button>
-                <span class="share-feedback" data-share-feedback role="status"></span>
-                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о навигации" readonly hidden>
+              <aside class="case-proof" aria-label="Как проверил">
+                <strong>Как проверил</strong>
+                <p>Прошёл по меню на нескольких типах страниц и ширинах. Проверил ссылки мышью и клавиатурой, а шапку — при прокрутке.</p>
+              </aside>
+              <div class="case-nav-actions">
+                <a class="case-return" href="#cases">К списку кейсов</a>
+                <div class="share-control" data-share-control>
+                  <a class="share-action" href="#case-navigation" data-share-link>Ссылка на кейс</a>
+                  <button class="share-action" type="button" data-share-copy aria-describedby="navigation-case-title" hidden>Скопировать ссылку на кейс</button>
+                  <span class="share-feedback" data-share-feedback role="status"></span>
+                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о навигации" readonly hidden>
+                </div>
               </div>
             </article>
 
@@ -1655,33 +1688,36 @@ input {
                   <dt>Было</dt>
                   <dd>
                     <strong>Два переноса на одно время</strong>
-                    <p>Ассистенту нужно было понять, какую именно встречу имеет в виду команда отмены.</p>
+                    <p>В диалоге были две разные записи на одно время. По команде нужно было отменить одну конкретную встречу.</p>
                   </dd>
                 </div>
                 <div class="case-stage">
                   <dt>Что сделал</dt>
                   <dd>
                     <strong>Связал отмену с конкретной репликой</strong>
-                    <p>Перед действием ассистент проверял, к какому переносу относятся указанная дата и предмет команды.</p>
+                    <p>Перед отменой ассистент сверяет ссылку на реплику, дату и предмет команды. Все три признака должны указывать на один перенос.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
                     <strong>На тестах отменялся выбранный перенос</strong>
-                    <p>Когда данные команды расходились, ассистент приостанавливал действие и сохранял обе записи.</p>
+                    <p>В тестах отменялась только указанная запись. Если ссылка и содержание команды расходились, обе оставались в расписании.</p>
                   </dd>
                 </div>
               </dl>
-              <details class="case-details">
-                <summary>Две реплики и противоречие</summary>
-                <p>Сравнил два теста, в которых менялась только ссылка на реплику. Отдельно проверил противоречивую ссылку и восстановление исходной версии на копии.</p>
-              </details>
-              <div class="share-control" data-share-control>
-                <a class="share-action" href="#case-ai" data-share-link>Ссылка на кейс</a>
-                <button class="share-action" type="button" data-share-copy aria-describedby="ai-case-title" hidden>Скопировать ссылку на кейс</button>
-                <span class="share-feedback" data-share-feedback role="status"></span>
-                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс об ИИ-ассистенте" readonly hidden>
+              <aside class="case-proof" aria-label="Как проверил">
+                <strong>Как проверил</strong>
+                <p>Повторил команду с двумя разными ссылками на реплики. Отдельно проверил противоречивую команду и восстановление исходного состояния на копии.</p>
+              </aside>
+              <div class="case-nav-actions">
+                <a class="case-return" href="#cases">К списку кейсов</a>
+                <div class="share-control" data-share-control>
+                  <a class="share-action" href="#case-ai" data-share-link>Ссылка на кейс</a>
+                  <button class="share-action" type="button" data-share-copy aria-describedby="ai-case-title" hidden>Скопировать ссылку на кейс</button>
+                  <span class="share-feedback" data-share-feedback role="status"></span>
+                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс об ИИ-ассистенте" readonly hidden>
+                </div>
               </div>
             </article>
 
@@ -1738,39 +1774,42 @@ input {
           <div class="case-study" id="case-qr">
             <article class="case" aria-labelledby="qr-case-title">
               <p class="case-field">Цифровая визитка</p>
-              <h3 id="qr-case-title">Контакт из печатного QR</h3>
+              <h3 id="qr-case-title">Быстрая визитка по QR</h3>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
                   <dd>
-                    <strong>Печатный QR вёл в черновик профиля</strong>
-                    <p>Карты уже были напечатаны. Посетителю по тому же коду нужны были работы и способы связи.</p>
+                    <strong>Путь к работам занимал несколько переходов</strong>
+                    <p>Первый QR открывал профиль сервиса. До работ посетитель доходил через дополнительную страницу, а на iPhone этот путь давал заметную паузу.</p>
                   </dd>
                 </div>
                 <div class="case-stage">
                   <dt>Что сделал</dt>
                   <dd>
-                    <strong>Собрал три действия на первом экране</strong>
-                    <p>Поставил портфолио первой кнопкой. Рядом разместил Telegram и сохранение контакта с полным именем и двумя ссылками.</p>
+                    <strong>Собрал визитку и кейсы на одной странице</strong>
+                    <p>Сделал прямой QR и первый экран с портретом, главной кнопкой портфолио и способами связи. Работы загружаются вместе с визиткой.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
-                    <strong>Та же карта открывает актуальную визитку</strong>
-                    <p>После сканирования посетитель сразу видит портфолио, Telegram и сохранение контакта.</p>
+                    <strong>Кейсы открываются прямо из визитки</strong>
+                    <p>«Портфолио» переносит к шести работам на той же странице. Telegram, почта и сохранение контакта доступны с первого экрана.</p>
                   </dd>
                 </div>
               </dl>
-              <details class="case-details">
-                <summary>Как проверил переход</summary>
-                <p>Открыл страницу по напечатанному QR, проверил назначения трёх кнопок и сверил опубликованный файл контакта.</p>
-              </details>
-              <div class="share-control" data-share-control>
-                <a class="share-action" href="#case-qr" data-share-link>Ссылка на кейс</a>
-                <button class="share-action" type="button" data-share-copy aria-describedby="qr-case-title" hidden>Скопировать ссылку на кейс</button>
-                <span class="share-feedback" data-share-feedback role="status"></span>
-                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о визитке" readonly hidden>
+              <aside class="case-proof" aria-label="Как проверил">
+                <strong>Как проверил</strong>
+                <p>Проверил быстрый запуск по новому QR на iPhone. В браузере перешёл ко всем шести работам с отключённой сетью в тестовой вкладке.</p>
+              </aside>
+              <div class="case-nav-actions">
+                <a class="case-return" href="#cases">К списку кейсов</a>
+                <div class="share-control" data-share-control>
+                  <a class="share-action" href="#case-qr" data-share-link>Ссылка на кейс</a>
+                  <button class="share-action" type="button" data-share-copy aria-describedby="qr-case-title" hidden>Скопировать ссылку на кейс</button>
+                  <span class="share-feedback" data-share-feedback role="status"></span>
+                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о визитке" readonly hidden>
+                </div>
               </div>
             </article>
             <figure class="case-demo" data-case-demo data-demo-state="ready">
@@ -1780,27 +1819,27 @@ input {
                 <div class="demo-options">
                   <label class="demo-option">
                     <input type="radio" name="qr-card-state" value="draft"
-                      data-status="Черновой профиль" data-explanation="По коду открывается общая страница профиля.">
+                      data-status="Черновой профиль" data-explanation="По коду открывается профиль. Переход к работам загружает отдельную страницу.">
                     <span>До настройки</span>
                   </label>
                   <label class="demo-option">
                     <input type="radio" name="qr-card-state" value="ready" checked
-                      data-status="Готовая визитка" data-explanation="Посетитель видит работы и выбирает, как связаться.">
+                      data-status="Готовая визитка" data-explanation="Работы уже загружены на той же странице. Можно сразу перейти к кейсам или сохранить контакт.">
                     <span>После настройки</span>
                   </label>
                 </div>
               </fieldset>
               <div class="demo-outcome" role="status" aria-atomic="true">
                 <p class="demo-status-text" data-demo-status>Готовая визитка</p>
-                <p class="demo-explanation" data-demo-explanation>Посетитель видит работы и выбирает, как связаться.</p>
+                <p class="demo-explanation" data-demo-explanation>Работы уже загружены на той же странице. Можно сразу перейти к кейсам или сохранить контакт.</p>
                 <div class="case-mock" data-demo-view="draft" hidden>
                   <p class="mock-identifier">Профиль</p>
                   <p class="mock-draft">Без имени</p>
                 </div>
                 <div class="case-mock" data-demo-view="ready">
-                  <p class="mock-identifier">Профиль · QR</p>
+                  <p class="mock-identifier">Визитка · QR</p>
                   <ul class="mock-actions" role="list">
-                    <li>Открыть портфолио</li>
+                    <li>Перейти к работам</li>
                     <li>Написать</li>
                     <li>Сохранить контакт</li>
                   </ul>
@@ -1818,33 +1857,36 @@ input {
                   <dt>Было</dt>
                   <dd>
                     <strong>В чате была обычная ссылка</strong>
-                    <p>В тестовой пересылке визитки получатель видел адрес. Чтобы узнать, чей это профиль, нужно было открыть страницу.</p>
+                    <p>В тестовой пересылке было видно только адрес. Имя, род работы и портрет появлялись после перехода на сайт.</p>
                   </dd>
                 </div>
                 <div class="case-stage">
                   <dt>Что сделал</dt>
                   <dd>
                     <strong>Подготовил карточку для Telegram</strong>
-                    <p>Собрал обложку с портретом и указал на странице, что показать в заголовке и описании.</p>
+                    <p>Собрал обложку с портретом. Прописал в данных страницы изображение, заголовок и короткое описание для превью ссылки.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
                     <strong>Telegram собрал превью из одной ссылки</strong>
-                    <p>В тестовом сообщении отобразились обложка, заголовок и описание. Получатель видит контекст прямо в чате.</p>
+                    <p>В тестовой пересылке Telegram сам показал портрет, заголовок и описание. Для этого хватило ссылки.</p>
                   </dd>
                 </div>
               </dl>
-              <details class="case-details">
-                <summary>Что увидел получатель</summary>
-                <p>Отдельно проверил обложку на сайте и в сообщении. После обновления файла Telegram ещё показывал сохранённую версию предпросмотра.</p>
-              </details>
-              <div class="share-control" data-share-control>
-                <a class="share-action" href="#case-preview" data-share-link>Ссылка на кейс</a>
-                <button class="share-action" type="button" data-share-copy aria-describedby="preview-case-title" hidden>Скопировать ссылку на кейс</button>
-                <span class="share-feedback" data-share-feedback role="status"></span>
-                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о превью" readonly hidden>
+              <aside class="case-proof" aria-label="Как проверил">
+                <strong>Как проверил</strong>
+                <p>Сверил обложку, которую отдаёт сайт, с карточкой в тестовом сообщении. После замены изображения отдельно проверил, какое превью Telegram ещё хранит.</p>
+              </aside>
+              <div class="case-nav-actions">
+                <a class="case-return" href="#cases">К списку кейсов</a>
+                <div class="share-control" data-share-control>
+                  <a class="share-action" href="#case-preview" data-share-link>Ссылка на кейс</a>
+                  <button class="share-action" type="button" data-share-copy aria-describedby="preview-case-title" hidden>Скопировать ссылку на кейс</button>
+                  <span class="share-feedback" data-share-feedback role="status"></span>
+                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о превью" readonly hidden>
+                </div>
               </div>
             </article>
             <figure class="case-demo" data-case-demo data-demo-state="rich">
@@ -1887,6 +1929,39 @@ input {
       </div>
     </section>
 
+    <section id="expertise" class="expertise" aria-labelledby="expertise-title">
+      <div class="page-width expertise-layout">
+        <div class="section-heading">
+          <h2 id="expertise-title">С чем ко мне обращаются</h2>
+          <p>Можно прийти с новым проектом или с конкретной задачей на уже работающем сайте.</p>
+        </div>
+        <div class="expertise-list">
+          <article class="expertise-item">
+            <h3>Сайты и интерфейсы</h3>
+            <p>Запускаю лендинги, дорабатываю каталоги и формы. Работаю с Tilda и Битрикс. Проверяю, как посетитель находит нужный раздел и заполняет форму на телефоне и компьютере.</p>
+            <ul class="expertise-cases" role="list" aria-label="Примеры работы с интерфейсами">
+              <li><a href="#case-navigation">Кейс о навигации</a></li>
+            </ul>
+          </article>
+          <article class="expertise-item">
+            <h3>Интеграции и данные</h3>
+            <p>Связываю формы с CRM и реестрами. Настраиваю статусы заявок и обновление данных через API. Проверяю, что результат попадает в нужную запись.</p>
+            <ul class="expertise-cases" role="list" aria-label="Примеры работы с интеграциями и данными">
+              <li><a href="#case-registration">Кейс о записи</a></li>
+              <li><a href="#case-data">Кейс о данных</a></li>
+            </ul>
+          </article>
+          <article class="expertise-item">
+            <h3>ИИ и автоматизация</h3>
+            <p>Описываю правила для повторяемых операций и ИИ-ассистентов. На тестовых данных проверяю точность выполнения команд, остановку при противоречии и возврат к исходному состоянию.</p>
+            <ul class="expertise-cases" role="list" aria-label="Примеры работы с автоматизацией">
+              <li><a href="#case-ai">Кейс об отмене действия</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="workflow" aria-labelledby="workflow-title">
       <div class="page-width workflow-layout">
         <div class="section-heading">
@@ -1921,6 +1996,7 @@ input {
             <a class="button button-primary" href="https://t.me/wturkin">Написать в Telegram</a>
             <a class="button button-secondary" href="./contact.vcf" download="Туркин Владимир Владимирович.vcf">Сохранить контакт</a>
           </div>
+          <a class="contact-email" href="mailto:vvt97@internet.ru" aria-label="Написать на почту vvt97@internet.ru">vvt97@internet.ru</a>
           <div class="contact-sharing">
             <a class="share-action" href="https://t.me/share/url?url=https%3A%2F%2Fyout129856.github.io%2Fturkin-card%2F">Поделиться в Telegram</a>
             <div class="share-control" data-share-control>
