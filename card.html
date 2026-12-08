@@ -1568,9 +1568,7 @@ input {
     }
 
     @media (max-width: 43rem) {
-      #case-registration,
-      #case-knowledge,
-      #case-data {
+      #cases .case-study {
         scroll-margin-block-start: 0;
       }
     }
@@ -2053,6 +2051,27 @@ input {
             <article class="case" aria-labelledby="ai-case-title">
               <p class="case-field">ИИ и тестирование</p>
               <h3 id="ai-case-title">Отмена нужного переноса в диалоге</h3>
+              <figure class="case-comparison" aria-labelledby="ai-before-after">
+                <figcaption id="ai-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <div class="comparison-grid">
+                  <div class="comparison-panel comparison-before">
+                    <p class="comparison-phase">До</p>
+                    <p class="comparison-title">Два переноса на одно время</p>
+                    <dl class="comparison-values">
+                      <div><dt>Записи</dt><dd>Перенос А и перенос Б</dd></div>
+                      <div><dt>Выбор по времени</dt><dd>Подходят обе записи</dd></div>
+                    </dl>
+                  </div>
+                  <div class="comparison-panel comparison-after">
+                    <p class="comparison-phase">После</p>
+                    <p class="comparison-title">Команда привязана к реплике</p>
+                    <dl class="comparison-values">
+                      <div><dt>Реплика А в тесте</dt><dd>Отменён перенос А</dd></div>
+                      <div><dt>Вторая запись</dt><dd>Перенос Б в расписании</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </figure>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
@@ -2146,6 +2165,27 @@ input {
             <article class="case" aria-labelledby="navigation-case-title">
               <p class="case-field">Веб-интерфейс</p>
               <h3 id="navigation-case-title">Меню на телефоне и компьютере</h3>
+              <figure class="case-comparison" aria-labelledby="navigation-before-after">
+                <figcaption id="navigation-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <div class="comparison-grid">
+                  <div class="comparison-panel comparison-before">
+                    <p class="comparison-phase">До</p>
+                    <p class="comparison-title">Разделы уходили из виду</p>
+                    <dl class="comparison-values">
+                      <div><dt>Узкий экран</dt><dd>Часть ссылок не видна</dd></div>
+                      <div><dt>Прокрутка</dt><dd>Кнопка связи смещалась</dd></div>
+                    </dl>
+                  </div>
+                  <div class="comparison-panel comparison-after">
+                    <p class="comparison-phase">После</p>
+                    <p class="comparison-title">Меню по ширине экрана</p>
+                    <dl class="comparison-values">
+                      <div><dt>Компактное меню</dt><dd>Все разделы доступны</dd></div>
+                      <div><dt>Прокрутка</dt><dd>Кнопка связи в одном ряду с меню</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </figure>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
@@ -2241,6 +2281,27 @@ input {
             <article class="case" aria-labelledby="remote-case-title">
               <p class="case-field">Инфраструктура</p>
               <h3 id="remote-case-title">Удалённый рабочий стол при активном VPN</h3>
+              <figure class="case-comparison" aria-labelledby="remote-before-after">
+                <figcaption id="remote-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <div class="comparison-grid">
+                  <div class="comparison-panel comparison-before">
+                    <p class="comparison-phase">До</p>
+                    <p class="comparison-title">Обычное подключение</p>
+                    <dl class="comparison-values">
+                      <div><dt>VPN</dt><dd>Активен</dd></div>
+                      <div><dt>Удалённый вход</dt><dd>Прерывался до рабочего стола</dd></div>
+                    </dl>
+                  </div>
+                  <div class="comparison-panel comparison-after">
+                    <p class="comparison-phase">После</p>
+                    <p class="comparison-title">Временный маршрут к серверу</p>
+                    <dl class="comparison-values">
+                      <div><dt>VPN</dt><dd>Активен</dd></div>
+                      <div><dt>Удалённый вход</dt><dd>Рабочий стол открыт</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </figure>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
@@ -2314,6 +2375,27 @@ input {
             <article class="case" aria-labelledby="qr-case-title">
               <p class="case-field">Цифровая визитка</p>
               <h3 id="qr-case-title">Визитка и портфолио в одном открытии</h3>
+              <figure class="case-comparison" aria-labelledby="qr-before-after">
+                <figcaption id="qr-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <div class="comparison-grid">
+                  <div class="comparison-panel comparison-before">
+                    <p class="comparison-phase">До</p>
+                    <p class="comparison-title">Путь через профиль</p>
+                    <dl class="comparison-values">
+                      <div><dt>По QR</dt><dd>Профиль сервиса</dd></div>
+                      <div><dt>Кейсы</dt><dd>Открывались отдельной страницей</dd></div>
+                    </dl>
+                  </div>
+                  <div class="comparison-panel comparison-after">
+                    <p class="comparison-phase">После</p>
+                    <p class="comparison-title">Визитка и кейсы вместе</p>
+                    <dl class="comparison-values">
+                      <div><dt>По QR</dt><dd>Прямая визитка</dd></div>
+                      <div><dt>Кнопка «Портфолио»</dt><dd>Девять кейсов на той же странице</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </figure>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
@@ -2391,6 +2473,27 @@ input {
             <article class="case" aria-labelledby="preview-case-title">
               <p class="case-field">Публикация и пересылка</p>
               <h3 id="preview-case-title">Портрет и описание в превью Telegram</h3>
+              <figure class="case-comparison" aria-labelledby="preview-before-after">
+                <figcaption id="preview-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <div class="comparison-grid">
+                  <div class="comparison-panel comparison-before">
+                    <p class="comparison-phase">До</p>
+                    <p class="comparison-title">Только ссылка</p>
+                    <dl class="comparison-values">
+                      <div><dt>В чате</dt><dd>Адрес страницы</dd></div>
+                      <div><dt>Имя и фото</dt><dd>Видны после перехода</dd></div>
+                    </dl>
+                  </div>
+                  <div class="comparison-panel comparison-after">
+                    <p class="comparison-phase">После</p>
+                    <p class="comparison-title">Превью из одной ссылки</p>
+                    <dl class="comparison-values">
+                      <div><dt>Настройка</dt><dd>Обложка, заголовок и описание</dd></div>
+                      <div><dt>Тестовая пересылка</dt><dd>Портрет и текст видны прямо в чате</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </figure>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
@@ -2469,6 +2572,27 @@ input {
             <article class="case" aria-labelledby="motion-case-title">
               <p class="case-field">Видеопроизводство</p>
               <h3 id="motion-case-title">Вертикальный ролик с озвучкой и анимацией</h3>
+              <figure class="case-comparison" aria-labelledby="motion-before-after">
+                <figcaption id="motion-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <div class="comparison-grid">
+                  <div class="comparison-panel comparison-before">
+                    <p class="comparison-phase">До</p>
+                    <p class="comparison-title">Сценарий ролика</p>
+                    <dl class="comparison-values">
+                      <div><dt>Материал</dt><dd>Текст и реплики</dd></div>
+                      <div><dt>Задача</dt><dd>Короткий ролик для телефона</dd></div>
+                    </dl>
+                  </div>
+                  <div class="comparison-panel comparison-after">
+                    <p class="comparison-phase">После</p>
+                    <p class="comparison-title">Сцены под озвучку</p>
+                    <dl class="comparison-values">
+                      <div><dt>Сборка</dt><dd>Анимация и титры привязаны к голосу</dd></div>
+                      <div><dt>Готовый пилот</dt><dd>MP4 1080 × 1920, около 26 с</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </figure>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
