@@ -1619,6 +1619,259 @@ input {
   line-height: 1.4;
 }
 
+.diagram-window,
+.diagram-export {
+  border: 1px solid var(--case-rule);
+  background: var(--diagram-surface);
+}
+
+.diagram-bar {
+  padding: 0.4rem 0.45rem;
+  border-block-end: 1px solid var(--case-rule);
+  color: var(--case-quiet);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.diagram-bar--accent {
+  color: var(--case-accent);
+}
+
+.diagram-rows,
+.diagram-path {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diagram-rows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.35rem;
+  padding: 0.38rem 0.4rem;
+}
+
+.diagram-rows li + li {
+  border-block-start: 1px solid var(--case-rule);
+}
+
+.diagram-state,
+.diagram-mini-action {
+  display: inline-block;
+  max-inline-size: 100%;
+  padding: 0.2rem 0.28rem;
+  border: 1px solid var(--case-accent);
+  background: var(--case-result-bg);
+  color: var(--case-accent);
+  font-size: 0.6875rem;
+  font-weight: 650;
+}
+
+.diagram-state--muted {
+  border-style: dashed;
+  border-color: var(--case-rule);
+  background: var(--diagram-surface);
+  color: var(--case-quiet);
+}
+
+.diagram-nav {
+  padding: 0.4rem;
+  font-size: 0.75rem;
+}
+
+.diagram-nav-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.22rem 0.38rem;
+  font-weight: 650;
+}
+
+.diagram-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.diagram-menu::before {
+  content: "";
+  inline-size: 0.6rem;
+  block-size: 0.45rem;
+  border-block: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+
+.diagram-omission {
+  margin-block-start: 0.4rem;
+  padding: 0.27rem 0.25rem;
+  border: 1px dashed var(--case-rule);
+  color: var(--case-quiet);
+}
+
+.diagram-contact-offset {
+  inline-size: max-content;
+  max-inline-size: 100%;
+  margin-block-start: 0.35rem;
+  margin-inline-start: auto;
+  padding: 0.15rem 0.3rem;
+  border: 1px solid var(--case-rule);
+}
+
+.diagram-display {
+  display: grid;
+  min-block-size: 3.8rem;
+  place-items: center;
+  padding: 0.35rem;
+  text-align: center;
+}
+
+.diagram-display--open {
+  background: var(--case-result-bg);
+}
+
+.diagram-path {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.diagram-path li {
+  position: relative;
+  padding: 0.39rem 0.4rem;
+  border: 1px solid var(--case-rule);
+  background: var(--diagram-surface);
+  text-align: center;
+}
+
+.diagram-path li + li::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  block-size: 0.45rem;
+  border-inline-start: 1px solid var(--case-rule);
+}
+
+.diagram-path .diagram-path-card {
+  border-color: var(--case-accent);
+}
+
+.diagram-path-card strong {
+  display: block;
+  margin-block-end: 0.32rem;
+  font-weight: 650;
+}
+
+.diagram-message {
+  padding: 0.42rem;
+}
+
+.diagram-address {
+  color: var(--case-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.diagram-preview {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.28rem;
+  border-inline-start: 2px solid var(--case-accent);
+  background: var(--case-result-bg);
+  font-size: 0.75rem;
+}
+
+.diagram-preview strong,
+.diagram-preview span:not(.diagram-portrait) {
+  display: block;
+}
+
+.diagram-portrait {
+  position: relative;
+  inline-size: 2rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--case-rule);
+  background: var(--diagram-surface);
+  color: var(--case-accent);
+}
+
+.diagram-portrait::before,
+.diagram-portrait::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  background: currentColor;
+  transform: translateX(-50%);
+}
+
+.diagram-portrait::before {
+  inset-block-start: 16%;
+  inline-size: 27%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.diagram-portrait::after {
+  inset-block-end: 10%;
+  inline-size: 58%;
+  block-size: 39%;
+  border-radius: 50% 50% 12% 12%;
+}
+
+.diagram-script {
+  block-size: 2.45rem;
+  margin: 0.44rem;
+  background:
+    linear-gradient(var(--case-rule), var(--case-rule)) 0 19% / 87% 1px no-repeat,
+    linear-gradient(var(--case-rule), var(--case-rule)) 0 50% / 66% 1px no-repeat,
+    linear-gradient(var(--case-rule), var(--case-rule)) 0 81% / 79% 1px no-repeat;
+}
+
+.diagram-export {
+  display: grid;
+  grid-template-columns: minmax(2.1rem, 0.74fr) minmax(0, 1fr);
+  gap: 0.38rem;
+  align-items: center;
+  padding: 0.4rem;
+}
+
+.diagram-frame {
+  position: relative;
+  display: grid;
+  max-inline-size: 3.3rem;
+  aspect-ratio: 9 / 16;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--case-rule);
+  background: var(--graphite);
+  color: var(--gold);
+  font: 600 0.9rem/1 var(--serif);
+}
+
+.diagram-frame::after {
+  content: "";
+  position: absolute;
+  inset-inline: 18%;
+  inset-block-end: 15%;
+  border-block-start: 1px solid currentColor;
+}
+
+.diagram-export-meta {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.75rem;
+  line-height: 1.22;
+}
+
+.diagram-export-meta strong {
+  color: var(--case-accent);
+}
+
 .case-evidence {
   margin-block-start: 1.25rem;
   display: grid;
@@ -2163,23 +2416,34 @@ input {
               <p class="case-field">ИИ и тестирование</p>
               <h3 id="ai-case-title">Отмена нужного переноса в диалоге</h3>
               <figure class="case-comparison" aria-labelledby="ai-before-after">
-                <figcaption id="ai-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <figcaption id="ai-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
                   <div class="comparison-panel comparison-before">
                     <p class="comparison-phase">До</p>
                     <p class="comparison-title">Два переноса на одно время</p>
-                    <dl class="comparison-values">
-                      <div><dt>Записи</dt><dd>Перенос А и перенос Б</dd></div>
-                      <div><dt>Выбор по времени</dt><dd>Подходят обе записи</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <div class="diagram-window">
+                        <p class="diagram-bar">Один срок</p>
+                        <ul class="diagram-rows" role="list">
+                          <li>Перенос А</li>
+                          <li>Перенос Б</li>
+                        </ul>
+                      </div>
+                      <p class="diagram-note">По одному времени подходят обе записи.</p>
+                    </div>
                   </div>
                   <div class="comparison-panel comparison-after">
                     <p class="comparison-phase">После</p>
                     <p class="comparison-title">Команда привязана к реплике</p>
-                    <dl class="comparison-values">
-                      <div><dt>Реплика А в тесте</dt><dd>Отменён перенос А</dd></div>
-                      <div><dt>Вторая запись</dt><dd>Перенос Б в расписании</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <div class="diagram-window">
+                        <p class="diagram-bar diagram-bar--accent">Тест · реплика А</p>
+                        <ul class="diagram-rows" role="list">
+                          <li><span>Перенос А</span><strong class="diagram-state diagram-state--muted">Отменён</strong></li>
+                          <li><span>Перенос Б</span><strong class="diagram-state">Сохранён</strong></li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </figure>
@@ -2277,23 +2541,39 @@ input {
               <p class="case-field">Веб-интерфейс</p>
               <h3 id="navigation-case-title">Меню на телефоне и компьютере</h3>
               <figure class="case-comparison" aria-labelledby="navigation-before-after">
-                <figcaption id="navigation-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <figcaption id="navigation-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
                   <div class="comparison-panel comparison-before">
                     <p class="comparison-phase">До</p>
                     <p class="comparison-title">Разделы уходили из виду</p>
-                    <dl class="comparison-values">
-                      <div><dt>Узкий экран</dt><dd>Часть ссылок не видна</dd></div>
-                      <div><dt>Прокрутка</dt><dd>Кнопка связи смещалась</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <div class="diagram-window">
+                        <p class="diagram-bar">Узкий экран</p>
+                        <div class="diagram-nav">
+                          <div class="diagram-nav-line"><span>Главная</span><span>Каталог</span></div>
+                          <p class="diagram-omission">Часть ссылок скрыта</p>
+                          <p class="diagram-contact-offset">Связь</p>
+                        </div>
+                      </div>
+                      <p class="diagram-note">При прокрутке кнопка связи смещалась.</p>
+                    </div>
                   </div>
                   <div class="comparison-panel comparison-after">
                     <p class="comparison-phase">После</p>
                     <p class="comparison-title">Меню по ширине экрана</p>
-                    <dl class="comparison-values">
-                      <div><dt>Компактное меню</dt><dd>Все разделы доступны</dd></div>
-                      <div><dt>Прокрутка</dt><dd>Кнопка связи в одном ряду с меню</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <div class="diagram-window">
+                        <div class="diagram-bar diagram-nav-line">
+                          <span class="diagram-menu">Меню</span><span>Связь</span>
+                        </div>
+                        <ul class="diagram-rows" role="list" aria-label="Разделы в раскрытом меню">
+                          <li>Главная</li>
+                          <li>Каталог</li>
+                          <li>О проекте</li>
+                        </ul>
+                      </div>
+                      <p class="diagram-note">Все разделы доступны. Кнопка связи в ряду с меню.</p>
+                    </div>
                   </div>
                 </div>
               </figure>
@@ -2393,23 +2673,31 @@ input {
               <p class="case-field">Инфраструктура</p>
               <h3 id="remote-case-title">Удалённый рабочий стол при активном VPN</h3>
               <figure class="case-comparison" aria-labelledby="remote-before-after">
-                <figcaption id="remote-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <figcaption id="remote-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
                   <div class="comparison-panel comparison-before">
                     <p class="comparison-phase">До</p>
                     <p class="comparison-title">Обычное подключение</p>
-                    <dl class="comparison-values">
-                      <div><dt>VPN</dt><dd>Активен</dd></div>
-                      <div><dt>Удалённый вход</dt><dd>Прерывался до рабочего стола</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <div class="diagram-window">
+                        <p class="diagram-bar">VPN активен</p>
+                        <div class="diagram-display"><span class="diagram-state diagram-state--muted">Вход прерван</span></div>
+                      </div>
+                      <p class="diagram-note">Соединение обрывалось до рабочего стола.</p>
+                    </div>
                   </div>
                   <div class="comparison-panel comparison-after">
                     <p class="comparison-phase">После</p>
                     <p class="comparison-title">Временный маршрут к серверу</p>
-                    <dl class="comparison-values">
-                      <div><dt>VPN</dt><dd>Активен</dd></div>
-                      <div><dt>Удалённый вход</dt><dd>Рабочий стол открыт</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <div class="diagram-window">
+                        <p class="diagram-bar">VPN активен</p>
+                        <div class="diagram-display diagram-display--open">
+                          <span class="diagram-state">Сеанс открыт</span>
+                        </div>
+                      </div>
+                      <p class="diagram-note">Удалённый рабочий стол открылся.</p>
+                    </div>
                   </div>
                 </div>
               </figure>
@@ -2487,23 +2775,32 @@ input {
               <p class="case-field">Цифровая визитка</p>
               <h3 id="qr-case-title">Визитка и портфолио в одном открытии</h3>
               <figure class="case-comparison" aria-labelledby="qr-before-after">
-                <figcaption id="qr-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <figcaption id="qr-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
                   <div class="comparison-panel comparison-before">
                     <p class="comparison-phase">До</p>
                     <p class="comparison-title">Путь через профиль</p>
-                    <dl class="comparison-values">
-                      <div><dt>По QR</dt><dd>Профиль сервиса</dd></div>
-                      <div><dt>Кейсы</dt><dd>Открывались отдельной страницей</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <ol class="diagram-path" role="list" aria-label="Путь после сканирования">
+                        <li>Код QR</li>
+                        <li>Профиль сервиса</li>
+                        <li>Кейсы на другой странице</li>
+                      </ol>
+                    </div>
                   </div>
                   <div class="comparison-panel comparison-after">
                     <p class="comparison-phase">После</p>
                     <p class="comparison-title">Визитка и кейсы вместе</p>
-                    <dl class="comparison-values">
-                      <div><dt>По QR</dt><dd>Прямая визитка</dd></div>
-                      <div><dt>Кнопка «Портфолио»</dt><dd>Девять кейсов на той же странице</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <ol class="diagram-path" role="list" aria-label="Путь после сканирования">
+                        <li>Прямой QR</li>
+                        <li class="diagram-path-card">
+                          <strong>Визитка</strong>
+                          <span class="diagram-mini-action">Портфолио · 9 кейсов</span>
+                        </li>
+                      </ol>
+                      <p class="diagram-note">Кейсы загружаются вместе с визиткой.</p>
+                    </div>
                   </div>
                 </div>
               </figure>
@@ -2585,23 +2882,34 @@ input {
               <p class="case-field">Публикация и пересылка</p>
               <h3 id="preview-case-title">Портрет и описание в превью Telegram</h3>
               <figure class="case-comparison" aria-labelledby="preview-before-after">
-                <figcaption id="preview-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <figcaption id="preview-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
                   <div class="comparison-panel comparison-before">
                     <p class="comparison-phase">До</p>
                     <p class="comparison-title">Только ссылка</p>
-                    <dl class="comparison-values">
-                      <div><dt>В чате</dt><dd>Адрес страницы</dd></div>
-                      <div><dt>Имя и фото</dt><dd>Видны после перехода</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <div class="diagram-window">
+                        <p class="diagram-bar">Сообщение</p>
+                        <div class="diagram-message"><span class="diagram-address">Адрес страницы</span></div>
+                      </div>
+                      <p class="diagram-note">Имя и фото видны после перехода.</p>
+                    </div>
                   </div>
                   <div class="comparison-panel comparison-after">
                     <p class="comparison-phase">После</p>
                     <p class="comparison-title">Превью из одной ссылки</p>
-                    <dl class="comparison-values">
-                      <div><dt>Настройка</dt><dd>Обложка, заголовок и описание</dd></div>
-                      <div><dt>Тестовая пересылка</dt><dd>Портрет и текст видны прямо в чате</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <div class="diagram-window">
+                        <p class="diagram-bar">Тестовая пересылка</p>
+                        <div class="diagram-message">
+                          <div class="diagram-preview">
+                            <span class="diagram-portrait" role="img" aria-label="Место портрета"></span>
+                            <div><strong>Заголовок</strong><span>Описание</span></div>
+                          </div>
+                        </div>
+                      </div>
+                      <p class="diagram-note">Портрет и текст появились прямо в чате.</p>
+                    </div>
                   </div>
                 </div>
               </figure>
@@ -2684,23 +2992,31 @@ input {
               <p class="case-field">Видеопроизводство</p>
               <h3 id="motion-case-title">Вертикальный ролик с озвучкой и анимацией</h3>
               <figure class="case-comparison" aria-labelledby="motion-before-after">
-                <figcaption id="motion-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <figcaption id="motion-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
                   <div class="comparison-panel comparison-before">
                     <p class="comparison-phase">До</p>
                     <p class="comparison-title">Сценарий ролика</p>
-                    <dl class="comparison-values">
-                      <div><dt>Материал</dt><dd>Текст и реплики</dd></div>
-                      <div><dt>Задача</dt><dd>Короткий ролик для телефона</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <div class="diagram-window">
+                        <p class="diagram-bar">Текст и реплики</p>
+                        <div class="diagram-script" aria-hidden="true"></div>
+                      </div>
+                      <p class="diagram-note">Задача — короткий ролик для телефона.</p>
+                    </div>
                   </div>
                   <div class="comparison-panel comparison-after">
                     <p class="comparison-phase">После</p>
                     <p class="comparison-title">Сцены под озвучку</p>
-                    <dl class="comparison-values">
-                      <div><dt>Сборка</dt><dd>Анимация и титры привязаны к голосу</dd></div>
-                      <div><dt>Готовый пилот</dt><dd>MP4 1080 × 1920, около 26 с</dd></div>
-                    </dl>
+                    <div class="case-diagram">
+                      <div class="diagram-export">
+                        <span class="diagram-frame" role="img" aria-label="Вертикальный кадр">9:16</span>
+                        <div class="diagram-export-meta">
+                          <span>Готовый пилот</span><strong>MP4</strong><span>1080 × 1920</span><span>Около 26 с</span>
+                        </div>
+                      </div>
+                      <p class="diagram-note">Анимация и титры привязаны к голосу.</p>
+                    </div>
                   </div>
                 </div>
               </figure>
