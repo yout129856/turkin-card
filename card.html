@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#191a16">
-  <title>Владимир Туркин — визитка</title>
+  <title>Владимир Туркин — визитка и портфолио</title>
   <meta name="description" content="Сайты, интеграции и автоматизация. Портфолио, Telegram и файл контакта.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://yout129856.github.io/turkin-card/card.html">
@@ -20,7 +20,1297 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAD6UlEQVR42sVWS2yUVRQ+5977P2emMx1gsA8FY6VCUgN0ISSoJGqXGo1CWBiDiQZ0Q3SlhoXRFTFujEGjIbozdUEkvogYo0WDhPGBdLApTaTvgm3plJn5H/ee42Jo05QptmmrN/dubv7c7z/n+75zDjY05gxzEGpmhpVbiOg6SiIqw+y7VlvLeiUFrBQGojbUNzhRDmIVhPrelvWPPdiavzjiOmr5EIgQhLp9c8Nn3/ec7R5SzCylyF8c+ejEr+mUa2i5CFLg1HQAAFIKZlYAAMyuY6VTbjrprAgAALiOVU24qt4ys6Ebe/kUGOJZyQhY5bXqAKqmDADmHAaaoy2BWL2cm8qZr4FuyvB8AATQmmJDEtEwMTEA+q6FiMSMCJUwNkSIiABCCAAgIgZgZoHoOtYtARANUTbtr8kkSpU46VuObRtjCn2jhsh1rFibbfc0SynCSBuiShADgufalhRCCM9R+cLAv3AgBJYq0X1tG0998OJTHduDcvnR3W2fvLV/Y+MarU25Ej/7xI5Xnnsk4dlrM4kPX9939PDebMpLePZrz3fsf3zHdCmohrVABMxS4kSxnC8MeK51vmfop/P9f40Vuz4+dOjp3Qff7Ez4zvDV4hvvn7w8PKGEeOmZh8Io/uZMDxEPjl17smObpeS8mjafA2awlHAcpQ3ZtkrX+drQZLFs24oMJT37y67uvyevr61PRKEBYABIeLbnWFfGp7890+M61jyAGjJlBmYWAsNIT40X2+5uRMT3Ok+7jhWEceHSqG1JrWlWWkRsiBmg0De6KJlWtRTHtH1LM+7ZdXDfA191FfLdA66tGEAIXKggSoG8SKNVH+ofnvwh3/fykeM7t975xbsH6tN+rA0iLuQpXpKThcDxqdLA2LWzFy4ffufz9i23v7D3/koQC4HLdfKMK8FS0lIyk/IGx6Z6+69u2rBOKbHUxlc7gkgbbSiItDFUDiIiymWTv/cMxbHBG+hgDMXaxNoYoqXWImzKZbL1iU0bcpk6L+k7B/bs+u3PoaOdp5O+PSuebCbRlEsHka6v86NYLxZAa7rjtnrPtV99+0SkzcM7W1O++0fv8JFjpwyxrSQxE3E65ba1NB47/jMzb21tunBppFgKZS161M3cXhmf/vTkL1FspEDXsbQhrU0q4VpKVH9fCCxeD7871/v1jwUA9BxLKSEXIL9WigQmfUcgMgMxOzYgoCGaSy8iuLblu3bVaLdgvraKiJhmZM1cW+LMbAz//x3tv2qZiCgFyiW6dKGKJAXOVhRVfT4I4+q0tFKDVxDG1eauENEYat/cAAArPjoiIuYa1vmudVdzdpWGX1zt8f0fC4UOAEe1o1MAAAAASUVORK5CYII=">
   <style>
-    :root {
+:root {
+  color-scheme: light;
+  --ink: #25251e;
+  --paper: #f7f3ea;
+  --paper-light: #fffdf8;
+  --stone: #eee9dd;
+  --quiet: #534f45;
+  --rule: #cfc4b2;
+  --control-border: #8e8069;
+  --graphite: #181a16;
+  --panel: #242720;
+  --dark-rule: #525047;
+  --ivory: #faf3e5;
+  --dark-quiet: #d1c8b7;
+  --gold: #ddbd87;
+  --bronze: #6d502b;
+  --focus: #744718;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, "Segoe UI", sans-serif;
+  --measure: 76rem;
+  --gutter: clamp(1rem, 4.7vw, 4.5rem);
+  --section-space: clamp(3.5rem, 8.4vw, 7.25rem);
+  --header-height: 4.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+:where(h1, h2, h3, p, figure, ul, ol, dl, dd, fieldset) {
+  margin: 0;
+}
+
+:where(h1, h2, h3) {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: clamp(2.2rem, 5.3vw, 4.65rem);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.23em;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+:where(main, #expertise, #cases, #contact, .case-study) {
+  scroll-margin-block-start: calc(var(--header-height) + 1rem);
+}
+
+.page-width {
+  width: min(var(--measure), calc(100% - var(--gutter) * 2));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 5;
+  inset: 0.5rem auto auto 1rem;
+  max-inline-size: calc(100% - 2rem);
+  padding: 0.75rem 1rem;
+  transform: translateY(-160%);
+  background: var(--paper-light);
+  color: var(--ink);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header,
+.hero,
+.case-study--featured,
+.contact,
+.site-footer {
+  --focus: #f2d5a3;
+  background-color: var(--graphite);
+  color: var(--ivory);
+}
+
+.site-header {
+  position: sticky;
+  z-index: 3;
+  inset-block-start: 0;
+  border-block-end: 1px solid var(--dark-rule);
+}
+
+.topbar {
+  display: flex;
+  min-block-size: var(--header-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.wordmark {
+  display: inline-flex;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+}
+
+.monogram {
+  display: grid;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  place-items: center;
+  border: 1px solid #8f7a55;
+  color: var(--gold);
+  font: 600 1.27rem/1 var(--serif);
+  letter-spacing: -0.06em;
+}
+
+.wordmark-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.site-nav {
+  display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 clamp(0.6rem, 3vw, 2.8rem);
+}
+
+.site-nav a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  max-inline-size: 100%;
+  font-size: 0.9375rem;
+  color: var(--dark-quiet);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--ivory);
+  text-decoration: underline;
+}
+
+.hero {
+  background-image: radial-gradient(ellipse at 78% 44%, #33382b 0%, var(--graphite) 59%);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.8rem, 6vw, 6.5rem);
+  padding-block: clamp(4.3rem, 9vw, 8.2rem);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--gold);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.identity::before {
+  content: "";
+  flex: 0 0 1.75rem;
+  border-block-start: 1px solid currentColor;
+}
+
+.hero h1 {
+  margin-block-start: 1.25rem;
+  font-size: clamp(2.5rem, 5.8vw, 5.35rem);
+  letter-spacing: -0.041em;
+  line-height: 1.00;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--gold);
+}
+
+.hero-lead {
+  max-inline-size: 49ch;
+  margin-block: 1.65rem 1.8rem;
+  color: var(--dark-quiet);
+  font-size: clamp(1.0625rem, 1.42vw, 1.25rem);
+  line-height: 1.58;
+}
+
+.portrait {
+  position: relative;
+  justify-self: end;
+  inline-size: min(100%, 24.5rem);
+  padding: 0.75rem;
+  border: 1px solid #7d725c;
+}
+
+.portrait::before,
+.portrait::after {
+  position: absolute;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  border: solid var(--gold);
+  pointer-events: none;
+  content: "";
+}
+
+.portrait::before {
+  inset: -1px auto auto -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.portrait::after {
+  inset: auto -1px -1px auto;
+  border-width: 0 1px 1px 0;
+}
+
+.portrait img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.button {
+  display: inline-flex;
+  min-block-size: 3.15rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.15rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.button-primary {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--graphite);
+}
+
+.button-primary:hover {
+  border-color: #f1d4a3;
+  background: #f1d4a3;
+}
+
+.button-secondary {
+  border-color: #8c816f;
+  color: var(--ivory);
+}
+
+.button-secondary:hover {
+  border-color: var(--gold);
+  background: #34372b;
+}
+
+.button:active {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.expertise,
+.cases,
+.workflow,
+.contact {
+  padding-block: var(--section-space);
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 0.64fr);
+  align-items: end;
+  gap: 1rem clamp(1.5rem, 5vw, 5rem);
+}
+
+.section-heading p {
+  max-inline-size: 43ch;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+
+.expertise .section-heading {
+  margin-block-end: clamp(1.9rem, 4vw, 3.3rem);
+}
+
+.expertise-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3.3vw, 3.5rem);
+}
+
+.expertise-item {
+  display: flex;
+  flex-direction: column;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--control-border);
+}
+
+.expertise-item h3,
+.workflow-list h3 {
+  font-size: clamp(1.95rem, 2.8vw, 2.8rem);
+}
+
+.expertise-item p {
+  flex: 1;
+  margin-block-start: 0.65rem;
+  color: var(--quiet);
+}
+
+.expertise-cases,
+.case-index,
+.workflow-list,
+.demo-path,
+.nav-example-links {
+  padding: 0;
+  list-style: none;
+}
+
+.expertise-cases,
+.case-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-block-start: 0.5rem;
+}
+
+.expertise-cases a,
+.case-index a,
+.share-action,
+.site-footer a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  color: var(--bronze);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.expertise-cases a:hover,
+.case-index a:hover,
+.share-action:hover,
+.site-footer a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.cases {
+  border-block: 1px solid var(--rule);
+  background: var(--stone);
+}
+
+.case-index {
+  margin-block: 1.6rem 1.25rem;
+  padding-block-start: 0.25rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.case-index a {
+  color: var(--ink);
+}
+
+.case-study {
+  display: grid;
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 6vw, 5.6rem);
+}
+
+.case-study--featured {
+  padding: clamp(1.75rem, 5.3vw, 4.6rem);
+  border: 1px solid var(--dark-rule);
+  background-image: linear-gradient(135deg, #252920, var(--graphite) 64%);
+}
+
+.cases-grid .case-study {
+  padding-block: clamp(2.6rem, 5.9vw, 5.3rem);
+  border-block-end: 1px solid var(--rule);
+}
+
+.cases-grid .case-study:last-child {
+  padding-block-end: 0;
+  border: 0;
+}
+
+.case {
+  --case-quiet: var(--quiet);
+  --case-rule: var(--control-border);
+  --case-accent: var(--bronze);
+  --case-result-bg: #f8f3e8;
+  overflow-wrap: anywhere;
+}
+
+.case-study--featured .case {
+  --case-quiet: var(--dark-quiet);
+  --case-accent: var(--gold);
+  --case-rule: #756c57;
+  --case-result-bg: #2a2d23;
+}
+
+.case-field {
+  margin-block-end: 0.7rem;
+  color: var(--case-accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.065em;
+}
+
+.case h3 {
+  font-size: clamp(2.3rem, 4.5vw, 4.25rem);
+}
+
+.case-details p {
+  color: var(--case-quiet);
+  line-height: 1.55;
+}
+
+.case-details {
+  margin-block: 0.65rem 0;
+  border-block-end: 1px solid var(--case-rule);
+}
+
+.case-details summary,
+.nav-example-menu summary {
+  display: flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+:where(.case-details, .nav-example-menu) summary::-webkit-details-marker {
+  display: none;
+}
+
+:where(.case-details, .nav-example-menu) summary::after {
+  content: "";
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  margin-inline-end: 0.15rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translateY(-0.12rem);
+  transition: transform 150ms ease-out;
+}
+
+:where(.case-details, .nav-example-menu)[open] summary::after {
+  transform: rotate(225deg) translateY(-0.12rem);
+}
+
+.case-details summary:hover {
+  color: var(--case-accent);
+}
+
+.case-details p {
+  padding: 0 0 0.8rem;
+}
+
+.share-action {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.case-study--featured .share-action,
+.contact .share-action,
+.site-footer a {
+  color: var(--gold);
+}
+
+.share-feedback:not(:empty) {
+  display: block;
+  margin-block-end: 0.3rem;
+  font-size: 0.875rem;
+}
+
+.share-address {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 34rem;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--control-border);
+  border-radius: 0.15rem;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.case-demo {
+  --demo-quiet: var(--quiet);
+  --demo-rule: var(--rule);
+  --option-border: var(--control-border);
+  --option-selected: #6e5131;
+  --option-fill: #efe4d2;
+  --radio: #6e5131;
+  min-inline-size: 0;
+  padding: clamp(1.1rem, 3.25vw, 2.5rem);
+  border: 1px solid var(--rule);
+  background: var(--paper-light);
+  overflow-wrap: anywhere;
+}
+
+.registration-demo {
+  --demo-quiet: var(--dark-quiet);
+  --demo-rule: #5c5a4e;
+  --option-border: #928773;
+  --option-selected: var(--gold);
+  --option-fill: #3e3b2c;
+  --radio: var(--gold);
+  border-color: #615c4e;
+  background: var(--panel);
+}
+
+.demo-caption strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(1.95rem, 3.7vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.demo-path {
+  display: grid;
+  grid-template-columns: 0.65fr 1.12fr 1fr;
+  gap: 0.65rem;
+  margin-block: 1.1rem 0.15rem;
+  padding-block: 0.7rem;
+  border-block: 1px solid var(--demo-rule);
+}
+
+.demo-path li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--dark-quiet);
+  font-size: 0.875rem;
+  line-height: 1.28;
+}
+
+.demo-path li:not(:last-child)::after {
+  content: "→";
+  margin-inline-start: auto;
+  color: var(--gold);
+}
+
+.demo-controls {
+  min-inline-size: 0;
+  margin-block-start: 1.15rem;
+  padding: 0;
+  border: 0;
+}
+
+.demo-controls legend,
+.demo-outcome-label {
+  margin-block-end: 0.45rem;
+  padding: 0;
+  color: var(--demo-quiet);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.demo-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.demo-options--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.demo-option {
+  display: flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.58rem;
+  border: 1px solid var(--option-border);
+  border-radius: 0.14rem;
+  font-size: 0.875rem;
+  line-height: 1.32;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.demo-option span {
+  overflow-wrap: anywhere;
+}
+
+.demo-option input {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  accent-color: var(--radio);
+}
+
+.demo-option:hover,
+.demo-option:has(:checked) {
+  border-color: var(--option-selected);
+  background: var(--option-fill);
+}
+
+.demo-option:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.demo-outcome {
+  margin-block-start: 1.1rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--demo-rule);
+}
+
+.registration-ticket {
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-inline-start: 2px solid var(--gold);
+  background: #323326;
+}
+
+.registration-demo[data-registration-state="confirmed"] .registration-ticket {
+  border-color: #bad0a0;
+  background: #2d3829;
+}
+
+.demo-status-text {
+  font-weight: 700;
+  line-height: 1.38;
+}
+
+.demo-explanation,
+.demo-context {
+  margin-block-start: 0.3rem;
+  color: var(--demo-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.demo-fallback {
+  margin-block-start: 0.75rem;
+}
+
+.sample-card {
+  margin-block-start: 1.2rem;
+  padding: 1rem;
+  border: 1px solid #c8c7b5;
+  background: #eeefe4;
+}
+
+.sample-card dt,
+.demo-records dt {
+  color: var(--quiet);
+  font-size: 0.875rem;
+}
+
+.sample-card dd {
+  margin-block-start: 0.18rem;
+  font-weight: 650;
+}
+
+.sample-card-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 0.7rem;
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid #b9bdab;
+}
+
+.sample-card-source dd {
+  color: #405537;
+  font-size: 0.875rem;
+}
+
+.data-demo[data-demo-state="unavailable"] .sample-card-source dd {
+  color: var(--bronze);
+}
+
+.nav-example {
+  margin-block-start: 1.15rem;
+  padding: 0.65rem;
+  border: 1px solid #c8bfaf;
+  background: #eae7de;
+}
+
+.nav-example-frame {
+  display: flex;
+  flex-wrap: wrap;
+  min-block-size: 3.4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #b6baa9;
+  background: #f8f9f3;
+  font-size: 0.875rem;
+}
+
+.nav-example-frame--compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+  align-items: start;
+  inline-size: min(100%, 19rem);
+  margin-inline: auto;
+}
+
+.nav-example-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.18rem 0.8rem;
+  line-height: 1.35;
+}
+
+.nav-example-contact {
+  padding: 0.35rem 0.45rem;
+  background: #e1e8d9;
+  color: #354731;
+  font-weight: 700;
+}
+
+.nav-example-frame--compact .nav-example-contact {
+  align-self: start;
+  justify-self: start;
+  margin-block-start: 0.3rem;
+}
+
+.nav-example-menu .nav-example-links {
+  flex-direction: column;
+  padding-block-end: 0.45rem;
+}
+
+.ai-demo {
+  background: #f8f3eb;
+}
+
+.ai-demo .demo-context {
+  margin-block-start: 0.6rem;
+}
+
+.demo-records {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 0.5rem;
+  margin-block-start: 0.8rem;
+}
+
+.demo-records div {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-light);
+}
+
+.demo-records dd {
+  color: #3a5237;
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.demo-records .record-cancelled {
+  color: #795032;
+}
+
+.workflow-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  gap: clamp(1.8rem, 7vw, 7.25rem);
+}
+
+.workflow .section-heading {
+  display: block;
+}
+
+.workflow .section-heading p {
+  margin-block-start: 1rem;
+}
+
+.workflow-list li {
+  padding-block: 1rem 1.25rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.workflow-list li:last-of-type {
+  padding-block-end: 0;
+}
+
+.workflow-list p {
+  margin-block-start: 0.55rem;
+  color: var(--quiet);
+}
+
+.contact {
+  background-image: radial-gradient(ellipse at 75% 70%, #2e3328, var(--graphite) 68%);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  gap: 1.6rem clamp(2rem, 8vw, 7rem);
+  align-items: center;
+}
+
+.contact-copy p {
+  max-inline-size: 46ch;
+  margin-block-start: 1rem;
+  color: var(--dark-quiet);
+  font-size: 1.0625rem;
+}
+
+.contact-sharing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0 1.25rem;
+  margin-block-start: 1rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--dark-rule);
+}
+
+.contact-sharing .share-control {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.site-footer {
+  border-block-start: 1px solid var(--dark-rule);
+}
+
+.footer-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  padding-block: 0.75rem;
+  color: var(--dark-quiet);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 56rem) {
+  .hero-layout {
+    gap: 2.3rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.1rem, 7.2vw, 4.1rem);
+  }
+
+  .hero-layout,
+  .case-study {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  }
+
+  .section-heading,
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo-options--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 44rem) {
+  :root {
+    --header-height: 3.9rem;
+  }
+
+  .wordmark-name {
+    display: none;
+  }
+
+  .site-header {
+    position: relative;
+  }
+
+  :where(main, #expertise, #cases, #contact, .case-study) {
+    scroll-margin-block-start: 1rem;
+  }
+
+  .site-nav {
+    gap: 0 clamp(0.6rem, 4vw, 1.45rem);
+  }
+
+  .site-nav a {
+    font-size: 0.875rem;
+  }
+
+  .hero-layout,
+  .case-study,
+  .workflow-layout,
+  .expertise-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-layout {
+    gap: 1.8rem;
+    padding-block: clamp(2.7rem, 9vw, 4.5rem);
+  }
+
+  .hero h1 {
+    margin-block-start: 0.9rem;
+    font-size: clamp(2.7rem, 10.7vw, 4.75rem);
+    line-height: 0.91;
+  }
+
+  .hero-lead {
+    margin-block: 1.02rem 1.3rem;
+  }
+
+  .portrait {
+    justify-self: start;
+    inline-size: min(100%, 19rem);
+    padding: 0.56rem;
+  }
+
+  .actions .button {
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .expertise-list {
+    gap: 1.1rem;
+  }
+
+  .case-study {
+    gap: 1.3rem;
+  }
+
+  .case-study--featured {
+    padding: clamp(14px, 4vw, 24px);
+  }
+
+  .case-demo {
+    padding: clamp(12px, 4vw, 24px);
+  }
+
+  .case-result,
+  .registration-ticket,
+  .sample-card,
+  .nav-example,
+  .nav-example-frame,
+  .demo-records div {
+    padding-inline: min(1rem, 3.2vw);
+  }
+
+  .demo-options {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+
+  .demo-options--three {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr));
+  }
+
+  .workflow-list li:first-child {
+    padding-block-start: 1.25rem;
+  }
+}
+
+@media (max-width: 25rem) {
+  .identity {
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .identity::before {
+    flex-basis: 1rem;
+  }
+
+  .registration-demo .demo-options,
+  .demo-options--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .registration-demo .demo-path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .registration-demo .demo-path li:not(:last-child)::after {
+    content: "↓";
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 22rem) {
+  .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: min(100%, 19rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .demo-option,
+  :where(.case-details, .nav-example-menu) summary::after {
+    transition: none;
+  }
+}
+
+/* The case index pairs each topic with its demonstrated outcome. */
+:where(h1, h2, h3) {
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.hero h1 {
+  text-wrap: balance;
+}
+
+.case-index {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: 1.8rem 2.7rem;
+  padding: 0;
+  border: 0;
+}
+
+.case-index a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: flex-start;
+  min-block-size: 6.8rem;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--rule);
+  border-block-start: 2px solid #886847;
+  background: var(--paper-light);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.case-index a:hover {
+  border-color: #967450;
+  background-color: #fff9ed;
+}
+
+.case-index strong {
+  font: 400 clamp(1.12rem, 2.1vw, 1.55rem)/1.16 var(--serif);
+}
+
+.case-index span {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 450;
+  line-height: 1.4;
+}
+
+.case-study {
+  scroll-margin-block-start: calc(var(--header-height) + 1.2rem);
+}
+
+@media (max-width: 43rem) {
+  .case-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .case-index a {
+    min-block-size: 6.1rem;
+    padding-inline: 0.7rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .case-index {
+    grid-template-columns: 1fr;
+  }
+  .case-index a {
+    min-block-size: 4.6rem;
+  }
+}
+
+@media (max-width: 43rem) {
+  .hero h1 {
+    margin-block-start: 0.85rem;
+    font-size: clamp(1.9rem, 9.15vw, 3.1rem);
+    letter-spacing: -0.047em;
+    line-height: 1.06;
+  }
+
+  .hero h1 span {
+    white-space: nowrap;
+  }
+
+  .hero-lead {
+    margin-block: 1.1rem 1.35rem;
+  }
+
+  .hero .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero .button {
+    justify-content: center;
+  }
+}
+
+.case-study .demo-caption strong {
+  font-size: clamp(1.45rem, 2.7vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.case-evidence {
+  margin-block-start: 1.25rem;
+  display: grid;
+}
+
+.case-stage {
+  display: grid;
+  grid-template-columns: minmax(5.4rem, 0.28fr) minmax(0, 1fr);
+  gap: 0.85rem;
+  padding: 0.95rem 0.25rem;
+  border-block-start: 1px solid var(--case-rule);
+}
+
+.case-stage dt {
+  color: var(--case-accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
+.case-stage dd > strong {
+  display: block;
+  font: 400 clamp(1.2rem, 2vw, 1.48rem)/1.16 var(--serif);
+}
+
+.case-stage dd > p {
+  margin-block-start: 0.36rem;
+  color: var(--case-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.case-stage--result {
+  padding-inline: 0.85rem;
+  border-inline-start: 2px solid var(--case-accent);
+  background: var(--case-result-bg);
+}
+
+.case-mock {
+  margin-block-start: 0.9rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-light);
+  color: var(--ink);
+}
+
+.mock-identifier,
+.mock-url {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.mock-draft {
+  padding-block: 0.7rem 0.2rem;
+  color: var(--quiet);
+}
+
+.mock-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0;
+  margin-block-start: 0.55rem;
+  list-style: none;
+}
+
+.mock-actions li {
+  padding: 0.46rem 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--stone);
+  font-size: 0.8125rem;
+}
+
+.mock-actions li:first-child {
+  grid-column: 1 / -1;
+  background: var(--graphite);
+  border-color: var(--graphite);
+  color: var(--ivory);
+  font-weight: 650;
+}
+
+.mock-url {
+  color: var(--bronze);
+  overflow-wrap: anywhere;
+}
+
+.mock-preview {
+  margin-block-start: 0.45rem;
+  border: 1px solid var(--rule);
+}
+
+.mock-preview-art {
+  padding: 1.3rem 0.7rem;
+  background: linear-gradient(125deg, var(--graphite), #3c382b);
+  color: var(--gold);
+  font: 400 1.12rem/1.2 var(--serif);
+}
+
+.mock-preview-copy {
+  padding: 0.65rem 0.7rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.mock-preview-copy p {
+  color: var(--quiet);
+  margin-block-start: 0.2rem;
+}
+
+@media (max-width: 29rem) {
+  .case-stage {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+    padding-block: 0.75rem;
+  }
+
+  .mock-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+    html { scroll-behavior: auto; }
+
+    .quick-hero {
       color-scheme: dark;
       --background: #191a16;
       --panel: #24251e;
@@ -32,11 +1322,8 @@
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
 
-    body {
+    .quick-hero {
       display: grid;
       min-height: 100vh;
       min-height: 100svh;
@@ -47,7 +1334,7 @@
       color: var(--text);
     }
 
-    .card {
+    .quick-card {
       width: min(100%, 28rem);
       padding: clamp(1.05rem, 5.4vw, 2rem);
       border: 1px solid var(--line);
@@ -56,12 +1343,12 @@
       box-shadow: 0 1.4rem 4rem #100e0a40;
     }
 
-    .intro {
+    .quick-intro {
       margin-bottom: 1.35rem;
       text-align: center;
     }
 
-    .portrait {
+    .quick-portrait {
       display: block;
       width: 7rem;
       height: 7rem;
@@ -72,13 +1359,13 @@
       object-fit: cover;
     }
 
-    h1 {
+    .quick-intro h1 {
       margin: 0;
       font: 400 clamp(1.85rem, 8vw, 2.8rem)/1.08 Georgia, "Times New Roman", serif;
       letter-spacing: -0.035em;
     }
 
-    .intro p {
+    .quick-intro p {
       max-width: 24rem;
       margin: 0.5rem auto 0;
       color: var(--muted);
@@ -86,13 +1373,13 @@
       line-height: 1.48;
     }
 
-    .actions {
+    .quick-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.6rem;
     }
 
-    .actions a {
+    .quick-actions a {
       display: flex;
       min-height: 3.2rem;
       align-items: center;
@@ -108,7 +1395,7 @@
       text-decoration: none;
     }
 
-    .actions a:first-child {
+    .quick-actions a:first-child {
       grid-column: 1 / -1;
       min-height: 3.45rem;
       border-color: var(--accent);
@@ -117,34 +1404,692 @@
       font-size: 1rem;
     }
 
-    .actions a:focus-visible {
+    .quick-actions a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
 
     @media (hover: hover) {
-      .actions a:hover {
+      .quick-actions a:hover {
         border-color: var(--accent);
       }
 
-      .actions a:first-child:hover {
+      .quick-actions a:first-child:hover {
         background: #f0d7ae;
       }
     }
   </style>
 </head>
-<body>
-  <main class="card">
-    <header class="intro">
-      <img class="portrait" src="data:image/webp;base64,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" width="192" height="192" alt="Портрет Владимира Туркина">
-      <h1>Владимир Туркин</h1>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <main id="main" tabindex="-1">
+    <section class="quick-hero" aria-labelledby="quick-title">
+      <div class="quick-card">
+    <header class="quick-intro">
+      <img class="quick-portrait" src="data:image/webp;base64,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" width="192" height="192" alt="Портрет Владимира Туркина">
+      <h1 id="quick-title">Владимир Туркин</h1>
       <p>Сайты, интеграции и автоматизация</p>
     </header>
-    <nav class="actions" aria-label="Портфолио и контакты">
-      <a href="./#cases">Портфолио · 6 кейсов</a>
+    <nav class="quick-actions" aria-label="Портфолио и контакты">
+      <a href="#cases">Портфолио · 6 кейсов</a>
       <a href="https://t.me/wturkin">Написать в Telegram</a>
       <a href="./contact.vcf">Добавить в контакты</a>
     </nav>
+        </div>
+    </section>
+
+    <section id="cases" class="cases" aria-labelledby="cases-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <h2 id="cases-title">Избранные работы</h2>
+          <p>Шесть обезличенных работ. В каждой видно, с чего началась задача, что я сделал и какой результат проверил.</p>
+        </div>
+        <nav class="case-index" aria-label="Перейти к кейсу">
+          <a href="#case-registration"><strong>Запись и лист ожидания</strong><span>Статус меняется в открытой вкладке</span></a>
+          <a href="#case-data"><strong>Данные в карточке</strong><span>Проверенные значения при сбое</span></a>
+          <a href="#case-navigation"><strong>Меню сайта</strong><span>Все разделы доступны на узком экране</span></a>
+          <a href="#case-ai"><strong>Команда ассистенту</strong><span>Отменяется выбранный перенос</span></a>
+          <a href="#case-qr"><strong>Визитка по QR</strong><span>Работы, чат и контакт на одном экране</span></a>
+          <a href="#case-preview"><strong>Превью в Telegram</strong><span>Портрет и текст в карточке ссылки</span></a>
+        </nav>
+        <div class="case-study case-study--featured" id="case-registration">
+          <article class="case" aria-labelledby="registration-title">
+            <p class="case-field">Регистрация и CRM</p>
+            <h3 id="registration-title">Запись с листом ожидания</h3>
+            <dl class="case-evidence">
+              <div class="case-stage">
+                <dt>Было</dt>
+                <dd>
+                  <strong>Запись через две формы</strong>
+                  <p>Заявки нужно было учитывать в одном списке, а каждому участнику сразу показывать его статус.</p>
+                </dd>
+              </div>
+              <div class="case-stage">
+                <dt>Что сделал</dt>
+                <dd>
+                  <strong>Свёл заявки в один реестр</strong>
+                  <p>Связал обе формы с CRM и учётом мест. Страница подтверждения получает статус из общей записи.</p>
+                </dd>
+              </div>
+              <div class="case-stage case-stage--result">
+                <dt>Результат</dt>
+                <dd>
+                  <strong>Статус меняется в той же вкладке</strong>
+                  <p>Если места закончились, участник видит лист ожидания. После подтверждения той же заявки страница показывает, что место получено.</p>
+                </dd>
+              </div>
+            </dl>
+            <details class="case-details">
+              <summary>Обе формы и смена статуса</summary>
+              <p>Провёл контрольные заявки через обе формы и сверил записи в CRM и реестре. После подтверждения места проверил, что статус обновился в той же вкладке.</p>
+            </details>
+            <div class="share-control" data-share-control>
+              <a class="share-action" href="#case-registration" data-share-link>Ссылка на кейс</a>
+              <button class="share-action" type="button" data-share-copy aria-describedby="registration-title" hidden>Скопировать ссылку на кейс</button>
+              <span class="share-feedback" data-share-feedback role="status"></span>
+              <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о регистрации" readonly hidden>
+            </div>
+          </article>
+
+          <figure class="case-demo registration-demo" data-registration-demo data-registration-state="waiting">
+            <figcaption class="demo-caption">
+              <strong>От заявки до статуса</strong>
+            </figcaption>
+            <ol class="demo-path" role="list" aria-label="Путь заявки">
+              <li>Форма</li>
+              <li>CRM и учёт мест</li>
+              <li>Страница статуса</li>
+            </ol>
+            <fieldset class="demo-controls" hidden>
+              <legend>Что происходит с местом</legend>
+              <div class="demo-options">
+                <label class="demo-option">
+                  <input type="radio" name="registration-state" value="waiting" checked
+                    data-status="В листе ожидания"
+                    data-explanation="Заявка сохранена. Участник ждёт свободного места.">
+                  <span>Места заняты</span>
+                </label>
+                <label class="demo-option">
+                  <input type="radio" name="registration-state" value="confirmed"
+                    data-status="Запись подтверждена"
+                    data-explanation="После подтверждения места новый статус появляется в открытой вкладке.">
+                  <span>Место подтверждено</span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="demo-outcome registration-ticket" role="status" aria-atomic="true">
+              <p class="demo-outcome-label">Страница участника</p>
+              <p class="demo-status-text" data-demo-status>В листе ожидания</p>
+              <p class="demo-explanation" data-demo-explanation>Заявка сохранена. Участник ждёт свободного места.</p>
+            </div>
+            <noscript>
+              <p class="demo-explanation demo-fallback">После подтверждения места статус меняется в открытой вкладке.</p>
+            </noscript>
+          </figure>
+        </div>
+
+        <div class="cases-grid">
+          <div class="case-study" id="case-data">
+            <article class="case" aria-labelledby="data-case-title">
+              <p class="case-field">Интеграция данных</p>
+              <h3 id="data-case-title">Корректные данные в карточке</h3>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>Условия на сайте расходились с источником</strong>
+                    <p>На странице отображалось значение, которое отличалось от актуальных данных поставщика.</p>
+                  </dd>
+                </div>
+                <div class="case-stage">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Привязал обновление к нужной карточке</strong>
+                    <p>Сопоставил поле поставщика с записью сайта и проверял, к какой карточке относится полученный ответ.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>На сайте появилось корректное значение</strong>
+                    <p>В отдельном тесте при недоступном источнике карточка показывала последнее подтверждённое значение.</p>
+                  </dd>
+                </div>
+              </dl>
+              <details class="case-details">
+                <summary>Сверка карточки и тест сбоя</summary>
+                <p>Точечно запустил обновление и сверил значение на публичной странице. Сохранение прежних данных при сбое проверил отдельными тестами.</p>
+              </details>
+              <div class="share-control" data-share-control>
+                <a class="share-action" href="#case-data" data-share-link>Ссылка на кейс</a>
+                <button class="share-action" type="button" data-share-copy aria-describedby="data-case-title" hidden>Скопировать ссылку на кейс</button>
+                <span class="share-feedback" data-share-feedback role="status"></span>
+                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о данных" readonly hidden>
+              </div>
+            </article>
+
+            <figure class="case-demo data-demo" data-case-demo data-demo-state="available">
+              <figcaption class="demo-caption">
+                <strong>Что видит посетитель при сбое</strong>
+              </figcaption>
+              <fieldset class="demo-controls" hidden>
+                <legend>Доступность источника</legend>
+                <div class="demo-options">
+                  <label class="demo-option">
+                    <input type="radio" name="data-source-state" value="available" checked
+                      data-status="Данные обновлены"
+                      data-explanation="Ответ поставщика относится к этой записи. Карточка показывает полученное значение.">
+                    <span>Источник доступен</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="data-source-state" value="unavailable"
+                      data-status="Последнее значение сохранено"
+                      data-explanation="Источник недоступен. Карточка показывает данные последнего успешного обновления.">
+                    <span>Источник недоступен</span>
+                  </label>
+                </div>
+              </fieldset>
+              <dl class="sample-card" aria-label="Условный пример данных в карточке">
+                <div>
+                  <dt>Условия посещения</dt>
+                  <dd>По предварительной записи</dd>
+                </div>
+                <div class="sample-card-source">
+                  <dt>Источник данных</dt>
+                  <dd data-demo-view="available">Получено от поставщика</dd>
+                  <dd data-demo-view="unavailable" hidden>Из последнего обновления</dd>
+                </div>
+              </dl>
+              <div class="demo-outcome" role="status" aria-atomic="true">
+                <p class="demo-outcome-label">Данные в карточке</p>
+                <p class="demo-status-text" data-demo-status>Данные обновлены</p>
+                <p class="demo-explanation" data-demo-explanation>Ответ поставщика относится к этой записи. Карточка показывает полученное значение.</p>
+              </div>
+              <noscript>
+                <p class="demo-explanation demo-fallback">При сбое карточка показывает данные последнего успешного обновления.</p>
+              </noscript>
+            </figure>
+          </div>
+
+          <div class="case-study" id="case-navigation">
+            <article class="case" aria-labelledby="navigation-case-title">
+              <p class="case-field">Веб-интерфейс</p>
+              <h3 id="navigation-case-title">Меню на узком и широком экранах</h3>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>Часть разделов пропадала из меню</strong>
+                    <p>На некоторых ширинах пользователи теряли пункты навигации. При прокрутке смещалась кнопка связи.</p>
+                  </dd>
+                </div>
+                <div class="case-stage">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Настроил оба режима меню</strong>
+                    <p>Доработал шапку и переключение между мобильным и широким меню. Проверил переходы и работу с клавиатуры.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>До разделов можно добраться в обоих режимах</strong>
+                    <p>На проверенных ширинах все пункты доступны. Кнопка связи выровнена со ссылками при прокрутке.</p>
+                  </dd>
+                </div>
+              </dl>
+              <details class="case-details">
+                <summary>Ширина, прокрутка и клавиатура</summary>
+                <p>Проверил несколько типов страниц, варианты ширины экрана, прокрутку и управление с клавиатуры.</p>
+              </details>
+              <div class="share-control" data-share-control>
+                <a class="share-action" href="#case-navigation" data-share-link>Ссылка на кейс</a>
+                <button class="share-action" type="button" data-share-copy aria-describedby="navigation-case-title" hidden>Скопировать ссылку на кейс</button>
+                <span class="share-feedback" data-share-feedback role="status"></span>
+                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о навигации" readonly hidden>
+              </div>
+            </article>
+
+            <figure class="case-demo navigation-demo" data-case-demo data-demo-state="wide">
+              <figcaption class="demo-caption">
+                <strong>Как меняется шапка</strong>
+              </figcaption>
+              <fieldset class="demo-controls demo-controls--navigation" hidden>
+                <legend>Ширина экрана</legend>
+                <div class="demo-options">
+                  <label class="demo-option">
+                    <input type="radio" name="navigation-layout" value="wide" checked
+                      data-status="Разделы видны в шапке"
+                      data-explanation="На широком экране список разделов расположен рядом с контактом.">
+                    <span>Широкий экран</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="navigation-layout" value="narrow"
+                      data-status="Разделы доступны в меню"
+                      data-explanation="В узкой версии контакт виден в шапке, а разделы открываются кнопкой «Меню».">
+                    <span>Узкий экран</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="nav-example" aria-label="Условная шапка сайта" role="group">
+                <div class="nav-example-frame" data-demo-view="wide">
+                  <ul class="nav-example-links" role="list">
+                    <li>Главная</li>
+                    <li>Каталог</li>
+                    <li>О проекте</li>
+                  </ul>
+                  <span class="nav-example-contact">Контакт</span>
+                </div>
+                <div class="nav-example-frame nav-example-frame--compact" data-demo-view="narrow" hidden>
+                  <span class="nav-example-contact">Контакт</span>
+                  <details class="nav-example-menu" data-demo-menu>
+                    <summary>Меню</summary>
+                    <ul class="nav-example-links" role="list">
+                      <li>Главная</li>
+                      <li>Каталог</li>
+                      <li>О проекте</li>
+                    </ul>
+                  </details>
+                </div>
+              </div>
+              <div class="demo-outcome" role="status" aria-atomic="true">
+                <p class="demo-outcome-label">Посетитель видит</p>
+                <p class="demo-status-text" data-demo-status>Разделы видны в шапке</p>
+                <p class="demo-explanation" data-demo-explanation>На широком экране список разделов расположен рядом с контактом.</p>
+              </div>
+              <noscript>
+                <p class="demo-explanation demo-fallback">На узком экране разделы доступны в раскрывающемся меню.</p>
+              </noscript>
+            </figure>
+          </div>
+
+          <div class="case-study" id="case-ai">
+            <article class="case" aria-labelledby="ai-case-title">
+              <p class="case-field">ИИ и тестирование</p>
+              <h3 id="ai-case-title">Точная отмена в диалоге</h3>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>Два переноса на одно время</strong>
+                    <p>Ассистенту нужно было понять, какую именно встречу имеет в виду команда отмены.</p>
+                  </dd>
+                </div>
+                <div class="case-stage">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Связал отмену с конкретной репликой</strong>
+                    <p>Перед действием ассистент проверял, к какому переносу относятся указанная дата и предмет команды.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>На тестах отменялся выбранный перенос</strong>
+                    <p>Когда данные команды расходились, ассистент приостанавливал действие и сохранял обе записи.</p>
+                  </dd>
+                </div>
+              </dl>
+              <details class="case-details">
+                <summary>Две реплики и противоречие</summary>
+                <p>Сравнил два теста, в которых менялась только ссылка на реплику. Отдельно проверил противоречивую ссылку и восстановление исходной версии на копии.</p>
+              </details>
+              <div class="share-control" data-share-control>
+                <a class="share-action" href="#case-ai" data-share-link>Ссылка на кейс</a>
+                <button class="share-action" type="button" data-share-copy aria-describedby="ai-case-title" hidden>Скопировать ссылку на кейс</button>
+                <span class="share-feedback" data-share-feedback role="status"></span>
+                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс об ИИ-ассистенте" readonly hidden>
+              </div>
+            </article>
+
+            <figure class="case-demo ai-demo" data-case-demo data-demo-state="cancel-a">
+              <figcaption class="demo-caption">
+                <strong>Какой перенос отменится</strong>
+              </figcaption>
+              <p class="demo-context">Два переноса назначены на одно время.</p>
+              <fieldset class="demo-controls" hidden>
+                <legend>Ссылка в команде отмены</legend>
+                <div class="demo-options demo-options--three">
+                  <label class="demo-option">
+                    <input type="radio" name="cancellation-state" value="cancel-a" checked
+                      data-status="Отменён перенос А"
+                      data-explanation="Ссылка указывает на реплику о переносе А. Соседний срок сохраняется.">
+                    <span>Реплика А</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="cancellation-state" value="cancel-b"
+                      data-status="Отменён перенос Б"
+                      data-explanation="Ссылка указывает на реплику о переносе Б. Соседний срок сохраняется.">
+                    <span>Реплика Б</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="cancellation-state" value="conflict"
+                      data-status="Действие приостановлено"
+                      data-explanation="Ссылка противоречит дате или предмету команды. Оба переноса сохранены.">
+                    <span>Противоречие</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="demo-outcome" role="status" aria-atomic="true">
+                <p class="demo-outcome-label">Решение ассистента</p>
+                <p class="demo-status-text" data-demo-status>Отменён перенос А</p>
+                <p class="demo-explanation" data-demo-explanation>Ссылка указывает на реплику о переносе А. Соседний срок сохраняется.</p>
+                <dl class="demo-records" data-demo-view="cancel-a">
+                  <div><dt>Перенос А</dt><dd class="record-cancelled">Отменён</dd></div>
+                  <div><dt>Перенос Б</dt><dd>Сохранён</dd></div>
+                </dl>
+                <dl class="demo-records" data-demo-view="cancel-b" hidden>
+                  <div><dt>Перенос А</dt><dd>Сохранён</dd></div>
+                  <div><dt>Перенос Б</dt><dd class="record-cancelled">Отменён</dd></div>
+                </dl>
+                <dl class="demo-records" data-demo-view="conflict" hidden>
+                  <div><dt>Перенос А</dt><dd>Сохранён</dd></div>
+                  <div><dt>Перенос Б</dt><dd>Сохранён</dd></div>
+                </dl>
+              </div>
+              <noscript>
+                <p class="demo-explanation demo-fallback">При противоречивой ссылке оба переноса сохраняются.</p>
+              </noscript>
+            </figure>
+          </div>
+          <div class="case-study" id="case-qr">
+            <article class="case" aria-labelledby="qr-case-title">
+              <p class="case-field">Цифровая визитка</p>
+              <h3 id="qr-case-title">Контакт из печатного QR</h3>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>Печатный QR вёл в черновик профиля</strong>
+                    <p>Карты уже были напечатаны. Посетителю по тому же коду нужны были работы и способы связи.</p>
+                  </dd>
+                </div>
+                <div class="case-stage">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Собрал три действия на первом экране</strong>
+                    <p>Поставил портфолио первой кнопкой. Рядом разместил Telegram и сохранение контакта с полным именем и двумя ссылками.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>Та же карта открывает актуальную визитку</strong>
+                    <p>После сканирования посетитель сразу видит портфолио, Telegram и сохранение контакта.</p>
+                  </dd>
+                </div>
+              </dl>
+              <details class="case-details">
+                <summary>Как проверил переход</summary>
+                <p>Открыл страницу по напечатанному QR, проверил назначения трёх кнопок и сверил опубликованный файл контакта.</p>
+              </details>
+              <div class="share-control" data-share-control>
+                <a class="share-action" href="#case-qr" data-share-link>Ссылка на кейс</a>
+                <button class="share-action" type="button" data-share-copy aria-describedby="qr-case-title" hidden>Скопировать ссылку на кейс</button>
+                <span class="share-feedback" data-share-feedback role="status"></span>
+                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о визитке" readonly hidden>
+              </div>
+            </article>
+            <figure class="case-demo" data-case-demo data-demo-state="ready">
+              <figcaption class="demo-caption"><strong>Страница до и после</strong></figcaption>
+              <fieldset class="demo-controls" hidden>
+                <legend>Вид после сканирования</legend>
+                <div class="demo-options">
+                  <label class="demo-option">
+                    <input type="radio" name="qr-card-state" value="draft"
+                      data-status="Черновой профиль" data-explanation="По коду открывается общая страница профиля.">
+                    <span>До настройки</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="qr-card-state" value="ready" checked
+                      data-status="Готовая визитка" data-explanation="Посетитель видит работы и выбирает, как связаться.">
+                    <span>После настройки</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="demo-outcome" role="status" aria-atomic="true">
+                <p class="demo-status-text" data-demo-status>Готовая визитка</p>
+                <p class="demo-explanation" data-demo-explanation>Посетитель видит работы и выбирает, как связаться.</p>
+                <div class="case-mock" data-demo-view="draft" hidden>
+                  <p class="mock-identifier">Профиль</p>
+                  <p class="mock-draft">Без имени</p>
+                </div>
+                <div class="case-mock" data-demo-view="ready">
+                  <p class="mock-identifier">Профиль · QR</p>
+                  <ul class="mock-actions" role="list">
+                    <li>Открыть портфолио</li>
+                    <li>Написать</li>
+                    <li>Сохранить контакт</li>
+                  </ul>
+                </div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="case-study" id="case-preview">
+            <article class="case" aria-labelledby="preview-case-title">
+              <p class="case-field">Публикация и пересылка</p>
+              <h3 id="preview-case-title">Карточка ссылки в Telegram</h3>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>В чате была обычная ссылка</strong>
+                    <p>В тестовой пересылке визитки получатель видел адрес. Чтобы узнать, чей это профиль, нужно было открыть страницу.</p>
+                  </dd>
+                </div>
+                <div class="case-stage">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Подготовил карточку для Telegram</strong>
+                    <p>Собрал обложку с портретом и указал на странице, что показать в заголовке и описании.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>Telegram собрал превью из одной ссылки</strong>
+                    <p>В тестовом сообщении отобразились обложка, заголовок и описание. Получатель видит контекст прямо в чате.</p>
+                  </dd>
+                </div>
+              </dl>
+              <details class="case-details">
+                <summary>Что увидел получатель</summary>
+                <p>Отдельно проверил обложку на сайте и в сообщении. После обновления файла Telegram ещё показывал сохранённую версию предпросмотра.</p>
+              </details>
+              <div class="share-control" data-share-control>
+                <a class="share-action" href="#case-preview" data-share-link>Ссылка на кейс</a>
+                <button class="share-action" type="button" data-share-copy aria-describedby="preview-case-title" hidden>Скопировать ссылку на кейс</button>
+                <span class="share-feedback" data-share-feedback role="status"></span>
+                <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о превью" readonly hidden>
+              </div>
+            </article>
+            <figure class="case-demo" data-case-demo data-demo-state="rich">
+              <figcaption class="demo-caption"><strong>Что видит получатель</strong></figcaption>
+              <fieldset class="demo-controls" hidden>
+                <legend>Вид сообщения</legend>
+                <div class="demo-options">
+                  <label class="demo-option">
+                    <input type="radio" name="preview-link-state" value="plain"
+                      data-status="Обычный адрес" data-explanation="Контекст становится виден после перехода.">
+                    <span>Обычная ссылка</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="preview-link-state" value="rich" checked
+                      data-status="Карточка ссылки" data-explanation="Обложка и описание видны прямо в сообщении.">
+                    <span>С предпросмотром</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="demo-outcome" role="status" aria-atomic="true">
+                <p class="demo-status-text" data-demo-status>Карточка ссылки</p>
+                <p class="demo-explanation" data-demo-explanation>Обложка и описание видны прямо в сообщении.</p>
+                <div class="case-mock link-mock" data-demo-view="plain" hidden>
+                  <p class="mock-url">example.org/portfolio</p>
+                </div>
+                <div class="case-mock link-mock" data-demo-view="rich">
+                  <p class="mock-url">example.org/portfolio</p>
+                  <div class="mock-preview">
+                    <div class="mock-preview-art">Обложка с портретом</div>
+                    <div class="mock-preview-copy">
+                      <strong>Портфолио специалиста</strong>
+                      <p>Работы, результаты и способы связи</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise" class="expertise" aria-labelledby="expertise-title">
+      <div class="page-width expertise-layout">
+        <div class="section-heading">
+          <h2 id="expertise-title">С чем ко мне обращаются</h2>
+          <p>Можно прийти с новым проектом или с конкретной задачей на уже работающем сайте.</p>
+        </div>
+        <div class="expertise-list">
+          <article class="expertise-item">
+            <h3>Сайты и интерфейсы</h3>
+            <p>Запускаю лендинги, дорабатываю каталоги и формы. Работаю с Tilda и Битрикс. Проверяю, как посетитель находит нужный раздел и заполняет форму на телефоне и компьютере.</p>
+            <ul class="expertise-cases" role="list" aria-label="Примеры работы с интерфейсами">
+              <li><a href="#case-navigation">Кейс о навигации</a></li>
+            </ul>
+          </article>
+          <article class="expertise-item">
+            <h3>Интеграции и данные</h3>
+            <p>Связываю формы с CRM и реестрами. Настраиваю статусы заявок и обновление данных через API. Проверяю, что результат попадает в нужную запись.</p>
+            <ul class="expertise-cases" role="list" aria-label="Примеры работы с интеграциями и данными">
+              <li><a href="#case-registration">Кейс о записи</a></li>
+              <li><a href="#case-data">Кейс о данных</a></li>
+            </ul>
+          </article>
+          <article class="expertise-item">
+            <h3>ИИ и автоматизация</h3>
+            <p>Описываю правила для повторяемых операций и ИИ-ассистентов. На тестовых данных проверяю точность выполнения команд, остановку при противоречии и возврат к исходному состоянию.</p>
+            <ul class="expertise-cases" role="list" aria-label="Примеры работы с автоматизацией">
+              <li><a href="#case-ai">Кейс об отмене действия</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow" aria-labelledby="workflow-title">
+      <div class="page-width workflow-layout">
+        <div class="section-heading">
+          <h2 id="workflow-title">Как веду задачу</h2>
+          <p>В начале договариваемся, что должно измениться и по каким признакам примем работу.</p>
+        </div>
+        <ol class="workflow-list" role="list">
+          <li>
+            <h3>Описываю результат</h3>
+            <p>Фиксирую, что увидит пользователь и где окажутся данные. Для регистрации это статус на сайте и запись в CRM.</p>
+          </li>
+          <li>
+            <h3>Проверяю весь путь</h3>
+            <p>Проверяю действие в интерфейсе, ответ системы и итоговую запись. Для важных сценариев отдельно проверяю, что происходит при сбое.</p>
+          </li>
+          <li>
+            <h3>Проверяю после выпуска</h3>
+            <p>Для важных правок заранее сохраняю точку возврата. После выпуска повторяю ключевой сценарий на рабочей версии.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="page-width contact-layout">
+        <div class="contact-copy">
+          <h2 id="contact-title">Обсудим задачу</h2>
+          <p>Напишите, что хотите запустить или исправить. Для первого разговора хватит пары строк о задаче и ссылки на сайт, если она есть.</p>
+        </div>
+        <div class="contact-actions">
+          <div class="actions">
+            <a class="button button-primary" href="https://t.me/wturkin">Написать в Telegram</a>
+            <a class="button button-secondary" href="./contact.vcf" download="Туркин Владимир Владимирович.vcf">Сохранить контакт</a>
+          </div>
+          <div class="contact-sharing">
+            <a class="share-action" href="https://t.me/share/url?url=https%3A%2F%2Fyout129856.github.io%2Fturkin-card%2Fcard.html">Поделиться в Telegram</a>
+            <div class="share-control" data-share-control>
+              <a class="share-action" href="./card.html" data-share-link>Ссылка на визитку</a>
+              <button class="share-action" type="button" data-share-copy hidden>Скопировать ссылку на визитку</button>
+              <span class="share-feedback" data-share-feedback role="status"></span>
+              <input class="share-address" type="text" data-share-address aria-label="Ссылка на визитку" readonly hidden>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-layout">
+      <span>Владимир Туркин</span>
+      <a href="https://idotvip.ru/Internet">Основная визитка в IDOT</a>
+    </div>
+  </footer>
+  <script>
+const caseDemos = document.querySelectorAll("[data-registration-demo], [data-case-demo]");
+
+for (const demo of caseDemos) {
+  const controls = demo.querySelector(".demo-controls");
+  const status = demo.querySelector("[data-demo-status]");
+  const explanation = demo.querySelector("[data-demo-explanation]");
+  const views = demo.querySelectorAll("[data-demo-view]");
+  const menu = demo.querySelector("[data-demo-menu]");
+  const stateAttribute = demo.hasAttribute("data-registration-demo")
+    ? "registrationState"
+    : "demoState";
+
+  function showState(choice) {
+    const state = choice.value;
+    demo.dataset[stateAttribute] = state;
+    if (menu) {
+      menu.open = false;
+    }
+    for (const view of views) {
+      view.hidden = view.dataset.demoView !== state;
+    }
+    status.textContent = choice.dataset.status;
+    explanation.textContent = choice.dataset.explanation;
+  }
+
+  showState(controls.querySelector("input:checked"));
+  controls.addEventListener("change", event => showState(event.target));
+  controls.hidden = false;
+}
+
+const canonicalPage = document.querySelector('link[rel="canonical"]').href;
+
+for (const control of document.querySelectorAll("[data-share-control]")) {
+  const link = control.querySelector("[data-share-link]");
+  const button = control.querySelector("[data-share-copy]");
+  const feedback = control.querySelector("[data-share-feedback]");
+  const address = control.querySelector("[data-share-address]");
+  const url = new URL(link.getAttribute("href"), canonicalPage).href;
+
+  address.value = url;
+  button.addEventListener("click", async () => {
+    feedback.textContent = "";
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      address.hidden = false;
+      address.focus();
+      address.select();
+      feedback.textContent = "Адрес выделен для копирования.";
+      return;
+    }
+    address.hidden = true;
+    feedback.textContent = "Ссылка скопирована.";
+  });
+
+  link.hidden = true;
+  button.hidden = false;
+}
+  </script>
 </body>
 </html>
