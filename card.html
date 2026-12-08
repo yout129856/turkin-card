@@ -375,16 +375,9 @@ input {
   font-size: clamp(1.95rem, 2.8vw, 2.8rem);
 }
 
-.expertise-item p {
-  flex: 1;
-  margin-block-start: 0.65rem;
-  color: var(--quiet);
-}
-
 .expertise-cases,
 .case-index,
 .workflow-list,
-.demo-path,
 .nav-example-links {
   padding: 0;
   list-style: none;
@@ -531,6 +524,27 @@ input {
 }
 .case-notes { grid-area: notes; }
 
+@media (min-width: 57rem) {
+  .case {
+    grid-template-areas: "summary example" "comparison example" "notes notes";
+  }
+
+  .case-notes {
+    display: grid;
+    grid-template-columns: minmax(0, 0.93fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(1.5rem, 6vw, 5.6rem);
+  }
+
+  .case-notes .case-proof {
+    margin-block-start: 1.25rem;
+  }
+
+  .case-notes .case-nav-actions {
+    grid-column: 1 / -1;
+  }
+}
+
 .case-shortcuts {
   display: none;
   grid-template-columns: minmax(0, 1fr) max-content;
@@ -604,10 +618,12 @@ input {
   gap: 0.3rem;
   margin-block-start: 0.9rem;
   padding: 0.85rem 0.85rem 0.85rem 1rem;
-  border-inline-start: 1px solid var(--case-rule);
+  border-inline-start: 2px solid var(--case-accent);
+  background: var(--case-result-bg);
 }
 
-.case-proof strong {
+.case-proof h4 {
+  margin: 0;
   color: var(--case-accent);
   font-size: 0.8125rem;
   letter-spacing: 0.045em;
@@ -811,8 +827,13 @@ input {
   --option-selected: var(--gold);
   --option-fill: #3e3b2c;
   --radio: var(--gold);
+  --focus: var(--gold);
   border-color: #615c4e;
   background: var(--panel);
+}
+
+.registration-demo .demo-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .demo-caption strong {
@@ -823,31 +844,6 @@ input {
   letter-spacing: -0.035em;
   line-height: 1;
   overflow-wrap: anywhere;
-}
-
-.demo-path {
-  display: grid;
-  grid-template-columns: 0.65fr 1.12fr 1fr;
-  gap: 0.65rem;
-  margin-block: 1.1rem 0.15rem;
-  padding-block: 0.7rem;
-  border-block: 1px solid var(--demo-rule);
-}
-
-.demo-path li {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--dark-quiet);
-  font-size: 0.875rem;
-  line-height: 1.28;
-}
-
-.demo-path li:not(:last-child)::after {
-  content: "→";
-  margin-inline-start: auto;
-  color: var(--gold);
 }
 
 .demo-controls {
@@ -920,15 +916,43 @@ input {
 }
 
 .registration-ticket {
-  padding: 0.9rem 1rem;
-  border: 0;
-  border-inline-start: 2px solid var(--gold);
-  background: #323326;
+  --ticket-accent: #755123;
+  padding: clamp(0.85rem, 2.7vw, 1.25rem);
+  border: 1px solid var(--ticket-accent);
+  border-inline-start-width: 3px;
+  border-radius: 0.18rem;
+  background: #f8f1e3;
+  color: var(--ink);
 }
 
 .registration-demo[data-registration-state="confirmed"] .registration-ticket {
-  border-color: #bad0a0;
-  background: #2d3829;
+  --ticket-accent: #405b2d;
+  background: #f2f4e8;
+}
+
+.registration-ticket .demo-outcome-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ticket-accent);
+}
+
+.registration-ticket .demo-outcome-label::before {
+  content: "";
+  flex: none;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.registration-ticket .demo-status-text {
+  font: 600 clamp(1.5rem, 2.6vw, 2.25rem)/1.08 var(--serif);
+  letter-spacing: -0.025em;
+}
+
+.registration-ticket .demo-explanation {
+  color: var(--quiet);
 }
 
 .demo-status-text {
@@ -948,11 +972,50 @@ input {
   margin-block-start: 0.75rem;
 }
 
+.knowledge-demo .demo-records {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-block-start: 0.6rem;
+  border: 1px solid var(--rule);
+}
+
+.knowledge-demo .demo-records div {
+  border: 0;
+  background: var(--case-result-bg);
+}
+
+.knowledge-demo .demo-records div + div {
+  border-inline-start: 1px solid var(--rule);
+}
+
+.knowledge-demo .demo-records dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.45rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.knowledge-demo .demo-records strong {
+  color: var(--bronze);
+  font: 600 clamp(1.75rem, 4vw, 2.6rem)/1 var(--serif);
+}
+
 .sample-card {
-  margin-block-start: 1.2rem;
-  padding: 1rem;
-  border: 1px solid #c8c7b5;
-  background: #eeefe4;
+  --sample-accent: #405537;
+  padding: clamp(0.9rem, 2.8vw, 1.2rem);
+  border: 1px solid #abb19c;
+  border-inline-start: 3px solid var(--sample-accent);
+  border-radius: 0.18rem;
+  background: #eef1e7;
+}
+
+.data-demo[data-demo-state="unavailable"] .sample-card {
+  --sample-accent: var(--bronze);
+  border-color: #c4ac86;
+  border-inline-start-color: var(--sample-accent);
+  background: #f7efe1;
 }
 
 .sample-card dt,
@@ -962,35 +1025,31 @@ input {
 }
 
 .sample-card dd {
-  margin-block-start: 0.18rem;
-  font-weight: 650;
+  margin-block-start: 0.28rem;
+  font: 600 clamp(1.45rem, 2.55vw, 2.1rem)/1.12 var(--serif);
 }
 
 .sample-card-source {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.15rem 0.7rem;
-  margin-block-start: 0.75rem;
-  padding-block-start: 0.65rem;
-  border-block-start: 1px solid #b9bdab;
+  margin-block-start: 0.65rem;
+  padding-block-start: 0.6rem;
+  border-block-start: 1px solid var(--rule);
 }
 
-.sample-card-source dd {
-  color: #405537;
+.sample-card .demo-status-text {
+  color: var(--sample-accent);
   font-size: 0.875rem;
 }
 
-.data-demo[data-demo-state="unavailable"] .sample-card-source dd {
-  color: var(--bronze);
+.sample-card .demo-explanation {
+  font-size: 0.875rem;
 }
 
 .nav-example {
   margin-block-start: 1.15rem;
   padding: 0.65rem;
   border: 1px solid #c8bfaf;
-  background: #eae7de;
+  border-radius: 0.18rem;
+  background: #eee8db;
 }
 
 .nav-example-frame {
@@ -1006,9 +1065,17 @@ input {
   font-size: 0.875rem;
 }
 
+.nav-example-size {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  color: var(--quiet);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
 .nav-example-frame--compact {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: start;
   inline-size: min(100%, 19rem);
   margin-inline: auto;
@@ -1030,7 +1097,7 @@ input {
 
 .nav-example-frame--compact .nav-example-contact {
   align-self: start;
-  justify-self: start;
+  justify-self: end;
   margin-block-start: 0.3rem;
 }
 
@@ -1044,7 +1111,48 @@ input {
 }
 
 .ai-demo .demo-context {
-  margin-block-start: 0.6rem;
+  margin-block-start: 0.48rem;
+}
+
+.ai-demo .demo-controls,
+.ai-demo .demo-outcome {
+  margin-block-start: 0.75rem;
+}
+
+.ai-command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12rem 0.55rem;
+  margin-block-end: 0.6rem;
+  padding: 0.48rem 0.65rem;
+  border-inline-start: 2px solid var(--bronze);
+  background: #eee5d7;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.ai-command span {
+  color: var(--bronze);
+  font-weight: 700;
+}
+
+.ai-command q {
+  quotes: "«" "»";
+}
+
+.ai-demo .demo-records {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 44rem) {
+  .ai-demo .demo-options--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-demo .demo-option:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 .demo-records {
@@ -1070,12 +1178,69 @@ input {
   color: #795032;
 }
 
+.remote-window {
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 0.18rem;
+  background: #eef1e7;
+}
+
+.remote-demo[data-demo-state="before"] .remote-window {
+  background: #f7efe1;
+}
+
+.remote-window-bar {
+  padding: 0.45rem 0.8rem;
+  background: var(--graphite);
+  color: var(--ivory);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.remote-window-body {
+  padding: 0.8rem;
+}
+
+.remote-window .demo-status-text {
+  font: 600 clamp(1.34rem, 2.1vw, 1.8rem)/1.12 var(--serif);
+}
+
+.motion-layers > div {
+  display: grid;
+  grid-template-columns: minmax(3.6rem, 0.54fr) minmax(0, 1fr);
+  gap: 0.35rem;
+  padding-block: 0.34rem;
+  border-block-end: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.motion-layers dt {
+  color: var(--quiet);
+}
+
+.motion-layers dd {
+  font-weight: 650;
+}
+
+.motion-export {
+  display: grid;
+  grid-template-columns: minmax(0, 4.2rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.motion-export .motion-layers > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.12rem;
+}
+
 .motion-format {
   display: grid;
-  inline-size: min(100%, 7.3rem);
+  inline-size: 100%;
   aspect-ratio: 9 / 16;
   place-items: center;
-  margin: 0.95rem auto;
+  margin: 0;
   border: 1px solid #8a795c;
   box-shadow: inset 0 0 0 0.32rem #292b23;
   background: linear-gradient(155deg, #3e4337, #20231c 72%);
@@ -1309,19 +1474,8 @@ input {
     flex-basis: 1rem;
   }
 
-  .registration-demo .demo-options,
   .demo-options--three {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .registration-demo .demo-path {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.4rem;
-  }
-
-  .registration-demo .demo-path li:not(:last-child)::after {
-    content: "↓";
-    margin-inline-start: 0;
   }
 }
 
@@ -1467,11 +1621,6 @@ input {
 
   .expertise-item h3 {
     font-size: clamp(1.46rem, 6.2vw, 2rem);
-  }
-
-  .expertise-item p {
-    margin-block-start: 0.42rem;
-    line-height: 1.45;
   }
 
   .expertise-cases {
@@ -2212,9 +2361,13 @@ input {
   font-weight: 650;
 }
 
-.mock-draft {
-  padding-block: 0.7rem 0.2rem;
-  color: var(--quiet);
+.case-mock .diagram-path {
+  --diagram-surface: var(--paper-light);
+}
+
+.mock-preview-art .diagram-portrait {
+  --diagram-surface: var(--paper);
+  flex: none;
 }
 
 .mock-actions {
@@ -2252,7 +2405,10 @@ input {
 }
 
 .mock-preview-art {
-  padding: 1.3rem 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.7rem;
   background: linear-gradient(125deg, var(--graphite), #3c382b);
   color: var(--gold);
   font: 400 1.12rem/1.2 var(--serif);
@@ -2428,21 +2584,33 @@ input {
       transform: rotate(45deg);
     }
 
-    .quick-email {
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 0.55rem;
+      margin-block-start: 0.4rem;
+    }
+
+    .quick-links a {
       display: flex;
       width: max-content;
       max-width: 100%;
       min-height: 2.75rem;
       align-items: center;
-      margin-block-start: 0.4rem;
       color: var(--accent);
       font-size: 0.875rem;
       text-underline-offset: 0.28em;
       overflow-wrap: anywhere;
     }
 
+    .quick-task {
+      font-weight: 650;
+    }
+
     .quick-actions a:focus-visible,
-    .quick-email:focus-visible {
+    .quick-links a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
@@ -2472,14 +2640,17 @@ input {
             <p class="quick-role">Сайты и автоматизация</p>
           </div>
         </header>
-        <p class="quick-lead">Связываю формы с CRM, настраиваю статусы и обновления на сайте.</p>
+        <p class="quick-lead">Настраиваю путь от заявки на сайте до записи в CRM и статуса для клиента.</p>
         <nav class="quick-actions" aria-label="Портфолио и контакты">
           <a href="#cases">Портфолио · 9 кейсов</a>
           <a href="https://t.me/wturkin">Telegram</a>
           <a href="./contact.vcf">Добавить в контакты</a>
         </nav>
-        <a class="quick-email" href="mailto:vvt97@internet.ru" aria-label="Написать на почту vvt97@internet.ru">vvt97@internet.ru</a>
+        <div class="quick-links">
+          <a class="quick-task" href="#expertise">Кейсы по задаче</a>
+          <a class="quick-email" href="mailto:vvt97@internet.ru" aria-label="Написать на почту vvt97@internet.ru">vvt97@internet.ru</a>
         </div>
+      </div>
     </section>
 
     <section id="cases" class="cases" aria-labelledby="cases-title">
@@ -2491,13 +2662,13 @@ input {
         <nav class="case-index" aria-label="Перейти к кейсу">
           <a href="#case-registration">
             <strong>Запись и лист ожидания</strong>
-            <span class="case-index-action">Собрал заявки из двух форм</span>
-            <span class="case-index-result">Статус меняется в той же вкладке</span>
+            <span class="case-index-action">Собрал заявки в одном реестре</span>
+            <span class="case-index-result">Подтверждение в той же вкладке</span>
           </a>
           <a href="#case-knowledge">
             <strong>База знаний</strong>
-            <span class="case-index-action">Связал документы с каталогом</span>
-            <span class="case-index-result">Один комплект при повторе</span>
+            <span class="case-index-action">Присвоил результату постоянный ID</span>
+            <span class="case-index-result">1 оригинал и 1 карточка после повтора</span>
           </a>
           <a href="#case-data">
             <strong>Данные в карточке</strong>
@@ -2543,52 +2714,47 @@ input {
               <dl class="case-highlights">
                 <div>
                   <dt>Что сделал</dt>
-                  <dd>Связал формы с CRM и учётом мест</dd>
+                  <dd>Настроил общий учёт мест для двух форм</dd>
                 </div>
                 <div>
                   <dt>Результат</dt>
-                  <dd>Статус меняется в открытой вкладке</dd>
+                  <dd>Подтверждение в той же вкладке</dd>
                 </div>
               </dl>
               <div class="case-shortcuts">
-                <a class="case-try" href="#demo-registration">Сценарий заявки</a>
+                <a class="case-try" href="#demo-registration">Пример записи</a>
                 <a class="case-scheme-link" href="#comparison-registration">До и после</a>
               </div>
             </header>
 
             <figure id="demo-registration" tabindex="-1" class="case-demo registration-demo" data-registration-demo data-registration-state="waiting">
               <figcaption class="demo-caption">
-                <strong>От заявки до статуса</strong>
+                <strong>Запись глазами участника</strong>
               </figcaption>
-              <ol class="demo-path" role="list" aria-label="Путь заявки">
-                <li>Форма</li>
-                <li>CRM и учёт мест</li>
-                <li>Страница статуса</li>
-              </ol>
               <fieldset class="demo-controls" hidden>
-                <legend>Что происходит с местом</legend>
+                <legend>Выберите ситуацию</legend>
                 <div class="demo-options">
                   <label class="demo-option">
                     <input type="radio" name="registration-state" value="waiting" checked
                       data-status="В листе ожидания"
-                      data-explanation="Заявка сохранена. Участник ждёт свободного места.">
-                    <span>Места заняты</span>
+                      data-explanation="Заявка принята. Место пока не выделено.">
+                    <span>Мест нет</span>
                   </label>
                   <label class="demo-option">
                     <input type="radio" name="registration-state" value="confirmed"
                       data-status="Запись подтверждена"
-                      data-explanation="После подтверждения места новый статус появляется в открытой вкладке.">
-                    <span>Место подтверждено</span>
+                      data-explanation="Место за вами. Статус обновился в этой вкладке.">
+                    <span>Место выделено</span>
                   </label>
                 </div>
               </fieldset>
               <div class="demo-outcome registration-ticket" role="status" aria-atomic="true">
                 <p class="demo-outcome-label">Страница участника</p>
                 <p class="demo-status-text" data-demo-status>В листе ожидания</p>
-                <p class="demo-explanation" data-demo-explanation>Заявка сохранена. Участник ждёт свободного места.</p>
+                <p class="demo-explanation" data-demo-explanation>Заявка принята. Место пока не выделено.</p>
               </div>
               <noscript>
-                <p class="demo-explanation demo-fallback">После подтверждения места статус меняется в открытой вкладке.</p>
+                <p class="demo-explanation demo-fallback">После выделения места та же вкладка покажет «Запись подтверждена».</p>
               </noscript>
             </figure>
 
@@ -2597,18 +2763,18 @@ input {
               <div class="comparison-grid">
                 <div class="comparison-panel comparison-before">
                   <p class="comparison-phase">До</p>
-                  <p class="comparison-title">Две точки входа</p>
+                  <p class="comparison-title">Заявки из двух форм</p>
                   <div class="case-diagram">
                     <ul class="diagram-forms" role="list" aria-label="Формы приёма заявок">
                       <li>Форма А</li>
                       <li>Форма Б</li>
                     </ul>
-                    <p class="diagram-limit">Один лимит мест на обе формы</p>
+                    <p class="diagram-limit">Места нужно считать вместе</p>
                   </div>
                 </div>
                 <div class="comparison-panel comparison-after">
                   <p class="comparison-phase">После</p>
-                  <p class="comparison-title">Общий учёт и статус</p>
+                  <p class="comparison-title">Один реестр и статус</p>
                   <div class="case-diagram">
                     <ul class="diagram-forms diagram-forms--merge" role="list" aria-label="Формы, связанные с реестром">
                       <li>Форма А</li>
@@ -2631,29 +2797,29 @@ input {
                   <dt>Было</dt>
                   <dd>
                     <strong>Две формы и один лимит мест</strong>
-                    <p>Заявки из обеих форм нужно было учитывать вместе и показывать каждому участнику его статус.</p>
+                    <p>Лимит мест был общим. Нужно было учитывать заявки вместе и показывать участнику статус его записи.</p>
                   </dd>
                 </div>
                 <div class="case-stage">
                   <dt>Как устроено</dt>
                   <dd>
-                    <p>Обе формы передают заявки в общий реестр. Страница участника получает статус из его записи.</p>
+                    <p>Свёл заявки из двух форм в общий реестр и связал учёт мест со страницей участника.</p>
                   </dd>
                 </div>
                 <div class="case-stage">
                   <dt>Что изменилось</dt>
                   <dd>
-                    <p>Когда места заняты, участник видит лист ожидания. После подтверждения та же страница показывает, что место получено.</p>
+                    <p>Когда места заняты, заявка остаётся в листе ожидания. После выделения места статус меняется на «Запись подтверждена» прямо в открытой вкладке.</p>
                   </dd>
                 </div>
               </dl>
-              <aside class="case-proof" aria-label="Как проверил">
-                <strong>Как проверил</strong>
+              <div class="case-proof">
+                <h4>Как проверил</h4>
                 <dl class="case-checks">
-                  <div><dt>Учёт заявок</dt><dd>Провёл заявки через обе формы и сверил записи в CRM и реестре.</dd></div>
-                  <div><dt>Статус участника</dt><dd>Подтвердил место и увидел новый статус в той же открытой вкладке.</dd></div>
+                  <div><dt>Две формы</dt><dd>Провёл заявки через обе формы и сверил записи в CRM и реестре.</dd></div>
+                  <div><dt>Та же вкладка</dt><dd>Подтвердил место и проверил, что открытая страница участника показала новый статус.</dd></div>
                 </dl>
-              </aside>
+              </div>
               <div class="case-nav-actions">
                 <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
                 <a class="case-return" href="#cases">К списку кейсов</a>
@@ -2673,50 +2839,50 @@ input {
             <article class="case" aria-labelledby="knowledge-case-title">
               <header class="case-summary">
                 <p class="case-field">Автоматизация и данные</p>
-                <h3 id="knowledge-case-title">Один оригинал при повторном сохранении</h3>
+                <h3 id="knowledge-case-title">Один комплект в каталоге</h3>
                 <dl class="case-highlights">
                   <div>
                     <dt>Что сделал</dt>
-                    <dd>Связал документ, карточку и запись</dd>
+                    <dd>Присвоил результату постоянный ID</dd>
                   </div>
                   <div>
                     <dt>Результат</dt>
-                    <dd>В контрольном повторе остался один комплект</dd>
+                    <dd>В повторной проверке остался один комплект</dd>
                   </div>
                 </dl>
                 <div class="case-shortcuts">
-                  <a class="case-try" href="#demo-knowledge">Повторное сохранение</a>
+                  <a class="case-try" href="#demo-knowledge">Пример повтора</a>
                   <a class="case-scheme-link" href="#comparison-knowledge">До и после</a>
                 </div>
               </header>
 
-              <figure id="demo-knowledge" tabindex="-1" class="case-demo" data-case-demo data-demo-state="repeat">
-                <figcaption class="demo-caption"><strong>Что происходит при сохранении</strong></figcaption>
+              <figure id="demo-knowledge" tabindex="-1" class="case-demo knowledge-demo" data-case-demo data-demo-state="repeat">
+                <figcaption class="demo-caption"><strong>Что осталось в каталоге</strong></figcaption>
                 <fieldset class="demo-controls" hidden>
-                  <legend>Выберите запуск</legend>
+                  <legend>Сохранение результата</legend>
                   <div class="demo-options">
                     <label class="demo-option">
                       <input type="radio" name="knowledge-state" value="first"
-                        data-status="Запись появилась в каталоге" data-explanation="Оригинал сохраняется вместе с карточкой. Из каталога можно перейти к документу.">
-                      <span>Первое сохранение</span>
+                        data-status="Комплект добавлен" data-explanation="По карточке можно открыть оригинал.">
+                      <span>Первый запуск</span>
                     </label>
                     <label class="demo-option">
                       <input type="radio" name="knowledge-state" value="repeat" checked
-                        data-status="В каталоге один комплект файлов" data-explanation="Тот же идентификатор ведёт к уже сохранённому результату.">
-                      <span>Повторный запуск</span>
+                        data-status="Найден тот же комплект" data-explanation="Постоянный ID ведёт к уже сохранённому результату.">
+                      <span>Повтор</span>
                     </label>
                   </div>
                 </fieldset>
                 <div class="demo-outcome" role="status" aria-atomic="true">
-                  <p class="demo-status-text" data-demo-status>В каталоге один комплект файлов</p>
-                  <p class="demo-explanation" data-demo-explanation>Тот же идентификатор ведёт к уже сохранённому результату.</p>
+                  <p class="demo-status-text" data-demo-status>Найден тот же комплект</p>
+                  <p class="demo-explanation" data-demo-explanation>Постоянный ID ведёт к уже сохранённому результату.</p>
                   <dl class="demo-records" data-demo-view="first" hidden>
-                    <div><dt>Оригинал</dt><dd>Создан</dd></div>
-                    <div><dt>Карточка</dt><dd>Создана</dd></div>
+                    <div><dt>Оригинал</dt><dd><strong>1</strong> Новый файл</dd></div>
+                    <div><dt>Карточка</dt><dd><strong>1</strong> Новая запись</dd></div>
                   </dl>
                   <dl class="demo-records" data-demo-view="repeat">
-                    <div><dt>Оригинал</dt><dd>Тот же файл</dd></div>
-                    <div><dt>Карточка</dt><dd>Та же запись</dd></div>
+                    <div><dt>Оригинал</dt><dd><strong>1</strong> Тот же файл</dd></div>
+                    <div><dt>Карточка</dt><dd><strong>1</strong> Та же запись</dd></div>
                   </dl>
                 </div>
               </figure>
@@ -2773,13 +2939,13 @@ input {
                     </dd>
                   </div>
                 </dl>
-                <aside class="case-proof" aria-label="Как проверил">
-                  <strong>Как проверил</strong>
+                <div class="case-proof">
+                  <h4>Как проверил</h4>
                   <dl class="case-checks">
                     <div><dt>Контрольный повтор</dt><dd>Повторил сохранение. В каталоге остались один оригинал и одна карточка.</dd></div>
                     <div><dt>Второй компьютер</dt><dd>Сверил каталог со второго компьютера и проверил контрольные суммы файлов из облака.</dd></div>
                   </dl>
-                </aside>
+                </div>
                 <div class="case-nav-actions">
                   <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
                   <a class="case-return" href="#cases">К списку кейсов</a>
@@ -2802,11 +2968,11 @@ input {
                 <dl class="case-highlights">
                   <div>
                     <dt>Что сделал</dt>
-                    <dd>Добавил проверку записи перед обновлением</dd>
+                    <dd>Добавил сверку ответа с карточкой</dd>
                   </div>
                   <div>
                     <dt>Результат</dt>
-                    <dd>Значение на сайте совпало с источником</dd>
+                    <dd>В проверке сайт показал значение поставщика</dd>
                   </div>
                 </dl>
                 <div class="case-shortcuts">
@@ -2817,40 +2983,34 @@ input {
 
               <figure id="demo-data" tabindex="-1" class="case-demo data-demo" data-case-demo data-demo-state="available">
                 <figcaption class="demo-caption">
-                  <strong>Что видит посетитель при сбое</strong>
+                  <strong>Что видит посетитель</strong>
                 </figcaption>
                 <fieldset class="demo-controls" hidden>
-                  <legend>Доступность источника</legend>
+                  <legend>Ответ источника</legend>
                   <div class="demo-options">
                     <label class="demo-option">
                       <input type="radio" name="data-source-state" value="available" checked
                         data-status="Данные обновлены"
-                        data-explanation="Ответ поставщика относится к этой записи. Карточка показывает полученное значение.">
-                      <span>Источник доступен</span>
+                        data-explanation="Поставщик ответил, и данные относятся к этой карточке.">
+                      <span>Есть ответ</span>
                     </label>
                     <label class="demo-option">
                       <input type="radio" name="data-source-state" value="unavailable"
-                        data-status="Последнее значение сохранено"
-                        data-explanation="Источник недоступен. Карточка показывает данные последнего успешного обновления.">
-                      <span>Источник недоступен</span>
+                        data-status="Значение сохранено"
+                        data-explanation="Источник не ответил. Видно последнее подтверждённое значение.">
+                      <span>Нет ответа</span>
                     </label>
                   </div>
                 </fieldset>
-                <dl class="sample-card" aria-label="Условный пример данных в карточке">
-                  <div>
+                <div class="demo-outcome sample-card" role="status" aria-atomic="true">
+                  <dl aria-label="Условный пример данных в карточке">
                     <dt>Условия посещения</dt>
                     <dd>По предварительной записи</dd>
-                  </div>
+                  </dl>
                   <div class="sample-card-source">
-                    <dt>Источник данных</dt>
-                    <dd data-demo-view="available">Получено от поставщика</dd>
-                    <dd data-demo-view="unavailable" hidden>Из последнего обновления</dd>
+                    <p class="demo-status-text" data-demo-status>Данные обновлены</p>
+                    <p class="demo-explanation" data-demo-explanation>Поставщик ответил, и данные относятся к этой карточке.</p>
                   </div>
-                </dl>
-                <div class="demo-outcome" role="status" aria-atomic="true">
-                  <p class="demo-outcome-label">Данные в карточке</p>
-                  <p class="demo-status-text" data-demo-status>Данные обновлены</p>
-                  <p class="demo-explanation" data-demo-explanation>Ответ поставщика относится к этой записи. Карточка показывает полученное значение.</p>
                 </div>
                 <noscript>
                   <p class="demo-explanation demo-fallback">При сбое карточка показывает данные последнего успешного обновления.</p>
@@ -2908,13 +3068,13 @@ input {
                     </dd>
                   </div>
                 </dl>
-                <aside class="case-proof" aria-label="Как проверил">
-                  <strong>Как проверил</strong>
+                <div class="case-proof">
+                  <h4>Как проверил</h4>
                   <dl class="case-checks">
                     <div><dt>Публичная карточка</dt><dd>Обновил одну карточку и сравнил опубликованное значение с источником.</dd></div>
                     <div><dt>Тест недоступности</dt><dd>Отдельно проверил, что при недоступном источнике сохраняется последнее подтверждённое значение.</dd></div>
                   </dl>
-                </aside>
+                </div>
                 <div class="case-nav-actions">
                   <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
                   <a class="case-return" href="#cases">К списку кейсов</a>
@@ -2933,15 +3093,15 @@ input {
             <article class="case" aria-labelledby="ai-case-title">
               <header class="case-summary">
                 <p class="case-field">ИИ и тестирование</p>
-                <h3 id="ai-case-title">Отмена нужного переноса в диалоге</h3>
+                <h3 id="ai-case-title">Отмена переноса по реплике</h3>
                 <dl class="case-highlights">
                   <div>
                     <dt>Что сделал</dt>
-                    <dd>Связал команду с конкретной репликой</dd>
+                    <dd>Связал отмену с репликой, датой и предметом</dd>
                   </div>
                   <div>
                     <dt>Результат</dt>
-                    <dd>В тестах отменялся выбранный перенос</dd>
+                    <dd>При противоречии обе записи сохранились</dd>
                   </div>
                 </dl>
                 <div class="case-shortcuts">
@@ -2952,36 +3112,38 @@ input {
 
               <figure id="demo-ai" tabindex="-1" class="case-demo ai-demo" data-case-demo data-demo-state="cancel-a">
                 <figcaption class="demo-caption">
-                  <strong>Какой перенос отменится</strong>
+                  <strong>Что сделает ассистент</strong>
                 </figcaption>
                 <p class="demo-context">Два переноса назначены на одно время.</p>
                 <fieldset class="demo-controls" hidden>
-                  <legend>Ссылка в команде отмены</legend>
+                  <legend>Выберите сценарий отмены</legend>
                   <div class="demo-options demo-options--three">
                     <label class="demo-option">
                       <input type="radio" name="cancellation-state" value="cancel-a" checked
                         data-status="Отменён перенос А"
-                        data-explanation="Ссылка указывает на реплику о переносе А. Соседний срок сохраняется.">
+                        data-explanation="Совпали реплика и содержание команды. Перенос Б остался.">
                       <span>Реплика А</span>
                     </label>
                     <label class="demo-option">
                       <input type="radio" name="cancellation-state" value="cancel-b"
                         data-status="Отменён перенос Б"
-                        data-explanation="Ссылка указывает на реплику о переносе Б. Соседний срок сохраняется.">
+                        data-explanation="Совпали реплика и содержание команды. Перенос А остался.">
                       <span>Реплика Б</span>
                     </label>
                     <label class="demo-option">
                       <input type="radio" name="cancellation-state" value="conflict"
                         data-status="Действие приостановлено"
-                        data-explanation="Ссылка противоречит дате или предмету команды. Оба переноса сохранены.">
+                        data-explanation="Реплика указывает на А, а команда просит отменить Б. Обе записи остались.">
                       <span>Противоречие</span>
                     </label>
                   </div>
                 </fieldset>
                 <div class="demo-outcome" role="status" aria-atomic="true">
-                  <p class="demo-outcome-label">Решение ассистента</p>
+                  <p class="ai-command" data-demo-view="cancel-a"><span>Ответ на реплику А</span><q>Отмени этот перенос</q></p>
+                  <p class="ai-command" data-demo-view="cancel-b" hidden><span>Ответ на реплику Б</span><q>Отмени этот перенос</q></p>
+                  <p class="ai-command" data-demo-view="conflict" hidden><span>Ответ на реплику А</span><q>Отмени перенос Б</q></p>
                   <p class="demo-status-text" data-demo-status>Отменён перенос А</p>
-                  <p class="demo-explanation" data-demo-explanation>Ссылка указывает на реплику о переносе А. Соседний срок сохраняется.</p>
+                  <p class="demo-explanation" data-demo-explanation>Совпали реплика и содержание команды. Перенос Б остался.</p>
                   <dl class="demo-records" data-demo-view="cancel-a">
                     <div><dt>Перенос А</dt><dd class="record-cancelled">Отменён</dd></div>
                     <div><dt>Перенос Б</dt><dd>Сохранён</dd></div>
@@ -3055,10 +3217,13 @@ input {
                     </dd>
                   </div>
                 </dl>
-                <aside class="case-proof" aria-label="Как проверил">
-                  <strong>Как проверил</strong>
-                  <p>Выполнил тесты с двумя ссылками на реплики и с противоречивой командой. На копии отдельно проверил восстановление исходного состояния.</p>
-                </aside>
+                <div class="case-proof">
+                  <h4>Как проверил</h4>
+                  <dl class="case-checks">
+                    <div><dt>Три команды</dt><dd>Проверил отмену по каждой реплике и команду с противоречием.</dd></div>
+                    <div><dt>Возврат</dt><dd>Отдельно восстановил исходное состояние на копии.</dd></div>
+                  </dl>
+                </div>
                 <div class="case-nav-actions">
                   <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
                   <a class="case-return" href="#cases">К списку кейсов</a>
@@ -3081,11 +3246,11 @@ input {
                 <dl class="case-highlights">
                   <div>
                     <dt>Что сделал</dt>
-                    <dd>Настроил меню для двух размеров экрана</dd>
+                    <dd>Перестроил шапку под ширину экрана</dd>
                   </div>
                   <div>
                     <dt>Результат</dt>
-                    <dd>Все разделы доступны в обоих режимах</dd>
+                    <dd>Разделы и кнопка связи доступны в обоих режимах</dd>
                   </div>
                 </dl>
                 <div class="case-shortcuts">
@@ -3096,7 +3261,7 @@ input {
 
               <figure id="demo-navigation" tabindex="-1" class="case-demo navigation-demo" data-case-demo data-demo-state="wide">
                 <figcaption class="demo-caption">
-                  <strong>Как меняется шапка</strong>
+                  <strong>Как меняется меню</strong>
                 </figcaption>
                 <fieldset class="demo-controls demo-controls--navigation" hidden>
                   <legend>Ширина экрана</legend>
@@ -3105,27 +3270,28 @@ input {
                       <input type="radio" name="navigation-layout" value="wide" checked
                         data-status="Разделы видны в шапке"
                         data-explanation="На широком экране список разделов расположен рядом с контактом.">
-                      <span>Широкий экран</span>
+                      <span>Компьютер</span>
                     </label>
                     <label class="demo-option">
                       <input type="radio" name="navigation-layout" value="narrow"
                         data-status="Разделы доступны в меню"
-                        data-explanation="В узкой версии контакт виден в шапке, а разделы открываются кнопкой «Меню».">
-                      <span>Узкий экран</span>
+                        data-explanation="Откройте «Меню», чтобы увидеть разделы. Кнопка связи остаётся в шапке.">
+                      <span>Телефон</span>
                     </label>
                   </div>
                 </fieldset>
                 <div class="nav-example" aria-label="Условная шапка сайта" role="group">
                   <div class="nav-example-frame" data-demo-view="wide">
+                    <p class="nav-example-size">Шапка на компьютере</p>
                     <ul class="nav-example-links" role="list">
                       <li>Главная</li>
                       <li>Каталог</li>
                       <li>О проекте</li>
                     </ul>
-                    <span class="nav-example-contact">Контакт</span>
+                    <span class="nav-example-contact">Связь</span>
                   </div>
                   <div class="nav-example-frame nav-example-frame--compact" data-demo-view="narrow" hidden>
-                    <span class="nav-example-contact">Контакт</span>
+                    <p class="nav-example-size">Шапка на телефоне</p>
                     <details class="nav-example-menu" data-demo-menu>
                       <summary>Меню</summary>
                       <ul class="nav-example-links" role="list">
@@ -3134,6 +3300,7 @@ input {
                         <li>О проекте</li>
                       </ul>
                     </details>
+                    <span class="nav-example-contact">Связь</span>
                   </div>
                 </div>
                 <div class="demo-outcome" role="status" aria-atomic="true">
@@ -3206,10 +3373,13 @@ input {
                     </dd>
                   </div>
                 </dl>
-                <aside class="case-proof" aria-label="Как проверил">
-                  <strong>Как проверил</strong>
-                  <p>Проверил несколько типов страниц и размеров экрана. Прошёл по меню мышью и клавиатурой, затем сверил шапку при прокрутке.</p>
-                </aside>
+                <div class="case-proof">
+                  <h4>Как проверил</h4>
+                  <dl class="case-checks">
+                    <div><dt>Разделы</dt><dd>Прошёл меню мышью и клавиатурой на нескольких страницах и ширинах.</dd></div>
+                    <div><dt>Прокрутка</dt><dd>Отдельно проверил положение кнопки связи при прокрутке.</dd></div>
+                  </dl>
+                </div>
                 <div class="case-nav-actions">
                   <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
                   <a class="case-return" href="#cases">К списку кейсов</a>
@@ -3228,15 +3398,15 @@ input {
             <article class="case" aria-labelledby="remote-case-title">
               <header class="case-summary">
                 <p class="case-field">Инфраструктура</p>
-                <h3 id="remote-case-title">Удалённый рабочий стол при активном VPN</h3>
+                <h3 id="remote-case-title">Удалённый доступ при активном VPN</h3>
                 <dl class="case-highlights">
                   <div>
                     <dt>Что сделал</dt>
-                    <dd>Задал временный маршрут к одному серверу</dd>
+                    <dd>Настроил временный маршрут к одному серверу</dd>
                   </div>
                   <div>
                     <dt>Результат</dt>
-                    <dd>Рабочий стол открылся при активном VPN</dd>
+                    <dd>Сеанс открылся при активном VPN</dd>
                   </div>
                 </dl>
                 <div class="case-shortcuts">
@@ -3245,34 +3415,29 @@ input {
                 </div>
               </header>
 
-              <figure id="demo-remote" tabindex="-1" class="case-demo" data-case-demo data-demo-state="routed">
-                <figcaption class="demo-caption"><strong>Как изменилось подключение</strong></figcaption>
+              <figure id="demo-remote" tabindex="-1" class="case-demo remote-demo" data-case-demo data-demo-state="routed">
+                <figcaption class="demo-caption"><strong>Вход на рабочий стол</strong></figcaption>
                 <fieldset class="demo-controls" hidden>
                   <legend>Выберите маршрут</legend>
                   <div class="demo-options">
                     <label class="demo-option">
                       <input type="radio" name="remote-state" value="before"
-                        data-status="Подключение прерывалось" data-explanation="Клиент закрывал соединение до входа на рабочий стол.">
+                        data-status="Подключение прерывалось" data-explanation="Соединение прерывалось до входа на рабочий стол.">
                       <span>Исходный маршрут</span>
                     </label>
                     <label class="demo-option">
                       <input type="radio" name="remote-state" value="routed" checked
-                        data-status="Рабочий стол открылся" data-explanation="Соединение с одним сервером прошло по временно заданному пути.">
+                        data-status="Рабочий стол открылся" data-explanation="Вход в сессию подтверждён по временному маршруту для одного сервера.">
                       <span>Маршрут к серверу</span>
                     </label>
                   </div>
                 </fieldset>
-                <div class="demo-outcome" role="status" aria-atomic="true">
-                  <p class="demo-status-text" data-demo-status>Рабочий стол открылся</p>
-                  <p class="demo-explanation" data-demo-explanation>Соединение с одним сервером прошло по временно заданному пути.</p>
-                  <dl class="demo-records" data-demo-view="before" hidden>
-                    <div><dt>VPN</dt><dd>Включён</dd></div>
-                    <div><dt>Рабочий стол</dt><dd>Не открылся</dd></div>
-                  </dl>
-                  <dl class="demo-records" data-demo-view="routed">
-                    <div><dt>VPN</dt><dd>Включён</dd></div>
-                    <div><dt>Рабочий стол</dt><dd>Вход подтверждён</dd></div>
-                  </dl>
+                <div class="demo-outcome remote-window" role="status" aria-atomic="true">
+                  <p class="remote-window-bar">VPN включён</p>
+                  <div class="remote-window-body">
+                    <p class="demo-status-text" data-demo-status>Рабочий стол открылся</p>
+                    <p class="demo-explanation" data-demo-explanation>Вход в сессию подтверждён по временному маршруту для одного сервера.</p>
+                  </div>
                 </div>
               </figure>
 
@@ -3281,7 +3446,7 @@ input {
                 <div class="comparison-grid">
                   <div class="comparison-panel comparison-before">
                     <p class="comparison-phase">До</p>
-                    <p class="comparison-title">Обычное подключение</p>
+                    <p class="comparison-title">Соединение обрывается</p>
                     <div class="case-diagram">
                       <div class="diagram-window">
                         <p class="diagram-bar">VPN активен</p>
@@ -3292,7 +3457,7 @@ input {
                   </div>
                   <div class="comparison-panel comparison-after">
                     <p class="comparison-phase">После</p>
-                    <p class="comparison-title">Временный маршрут к серверу</p>
+                    <p class="comparison-title">Рабочий сеанс открыт</p>
                     <div class="case-diagram">
                       <div class="diagram-window">
                         <p class="diagram-bar">VPN активен</p>
@@ -3328,10 +3493,13 @@ input {
                     </dd>
                   </div>
                 </dl>
-                <aside class="case-proof" aria-label="Как проверил">
-                  <strong>Как проверил</strong>
-                  <p>Сверил новый маршрут и ответ сервера. Подтвердил вход по экрану рабочего стола после авторизации.</p>
-                </aside>
+                <div class="case-proof">
+                  <h4>Как проверил</h4>
+                  <dl class="case-checks">
+                    <div><dt>Маршрут</dt><dd>Сверил путь подключения и ответ сервера.</dd></div>
+                    <div><dt>Вход</dt><dd>Подтвердил рабочую сессию по экрану после авторизации.</dd></div>
+                  </dl>
+                </div>
                 <div class="case-nav-actions">
                   <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
                   <a class="case-return" href="#cases">К списку кейсов</a>
@@ -3350,15 +3518,15 @@ input {
             <article class="case" aria-labelledby="qr-case-title">
               <header class="case-summary">
                 <p class="case-field">Цифровая визитка</p>
-                <h3 id="qr-case-title">Визитка и портфолио в одном открытии</h3>
+                <h3 id="qr-case-title">Визитка с работами по QR</h3>
                 <dl class="case-highlights">
                   <div>
                     <dt>Что сделал</dt>
-                    <dd>Сделал прямой QR и встроил кейсы</dd>
+                    <dd>Сделал прямой QR и встроил работы</dd>
                   </div>
                   <div>
                     <dt>Результат</dt>
-                    <dd>Кейсы открываются без второй загрузки</dd>
+                    <dd>Девять кейсов без второй загрузки</dd>
                   </div>
                 </dl>
                 <div class="case-shortcuts">
@@ -3368,35 +3536,38 @@ input {
               </header>
 
               <figure id="demo-qr" tabindex="-1" class="case-demo" data-case-demo data-demo-state="ready">
-                <figcaption class="demo-caption"><strong>Страница до и после</strong></figcaption>
+                <figcaption class="demo-caption"><strong>Что открывается по QR</strong></figcaption>
                 <fieldset class="demo-controls" hidden>
-                  <legend>Вид после сканирования</legend>
+                  <legend>Выберите путь к работам</legend>
                   <div class="demo-options">
                     <label class="demo-option">
                       <input type="radio" name="qr-card-state" value="draft"
-                        data-status="Черновой профиль" data-explanation="По коду открывается профиль. Переход к работам загружает отдельную страницу.">
+                        data-status="Сначала открывается профиль" data-explanation="Чтобы увидеть работы, нужно загрузить ещё одну страницу.">
                       <span>До настройки</span>
                     </label>
                     <label class="demo-option">
                       <input type="radio" name="qr-card-state" value="ready" checked
-                        data-status="Готовая визитка" data-explanation="Работы уже загружены на той же странице. Можно сразу перейти к кейсам или сохранить контакт.">
+                        data-status="Кейсы уже в визитке" data-explanation="Кнопка портфолио ведёт к списку работ в открытой странице.">
                       <span>После настройки</span>
                     </label>
                   </div>
                 </fieldset>
                 <div class="demo-outcome" role="status" aria-atomic="true">
-                  <p class="demo-status-text" data-demo-status>Готовая визитка</p>
-                  <p class="demo-explanation" data-demo-explanation>Работы уже загружены на той же странице. Можно сразу перейти к кейсам или сохранить контакт.</p>
+                  <p class="demo-status-text" data-demo-status>Кейсы уже в визитке</p>
+                  <p class="demo-explanation" data-demo-explanation>Кнопка портфолио ведёт к списку работ в открытой странице.</p>
                   <div class="case-mock" data-demo-view="draft" hidden>
-                    <p class="mock-identifier">Профиль</p>
-                    <p class="mock-draft">Без имени</p>
+                    <ol class="diagram-path" role="list" aria-label="Прежний путь от QR к работам">
+                      <li>QR карты</li>
+                      <li>Профиль сервиса</li>
+                      <li>Отдельная страница работ</li>
+                    </ol>
                   </div>
                   <div class="case-mock" data-demo-view="ready">
-                    <p class="mock-identifier">Визитка · QR</p>
-                    <ul class="mock-actions" role="list">
-                      <li>Перейти к работам</li>
+                    <p class="mock-identifier">Прямой QR открывает визитку</p>
+                    <ul class="mock-actions" role="list" aria-label="Действия в визитке">
+                      <li>Портфолио · 9 кейсов</li>
                       <li>Написать</li>
-                      <li>Сохранить контакт</li>
+                      <li>Добавить в контакты</li>
                     </ul>
                   </div>
                 </div>
@@ -3418,7 +3589,7 @@ input {
                   </div>
                   <div class="comparison-panel comparison-after">
                     <p class="comparison-phase">После</p>
-                    <p class="comparison-title">Визитка и кейсы вместе</p>
+                    <p class="comparison-title">Работы внутри визитки</p>
                     <div class="case-diagram">
                       <ol class="diagram-path" role="list" aria-label="Путь после сканирования">
                         <li>Прямой QR</li>
@@ -3455,10 +3626,13 @@ input {
                     </dd>
                   </div>
                 </dl>
-                <aside class="case-proof" aria-label="Как проверил">
-                  <strong>Как проверил</strong>
-                  <p>Версию f022a40 быстро открыли по прямому QR на iPhone. Переходы между кейсами в этой редакции проверил отдельно в браузере с отключённой сетью.</p>
-                </aside>
+                <div class="case-proof">
+                  <h4>Как проверил</h4>
+                  <dl class="case-checks">
+                    <div><dt>Открытие</dt><dd>На ранней версии проверил прямой QR на iPhone. Визитка открылась быстро.</dd></div>
+                    <div><dt>Переход к работам</dt><dd>Проверил в браузере, что после открытия визитки кейсы доступны без сети.</dd></div>
+                  </dl>
+                </div>
                 <div class="case-nav-actions">
                   <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
                   <a class="case-return" href="#cases">К списку кейсов</a>
@@ -3477,15 +3651,15 @@ input {
             <article class="case" aria-labelledby="preview-case-title">
               <header class="case-summary">
                 <p class="case-field">Публикация и пересылка</p>
-                <h3 id="preview-case-title">Портрет и описание в превью Telegram</h3>
+                <h3 id="preview-case-title">Превью ссылки в Telegram</h3>
                 <dl class="case-highlights">
                   <div>
                     <dt>Что сделал</dt>
-                    <dd>Подготовил данные для предпросмотра</dd>
+                    <dd>Задал обложку, заголовок и описание</dd>
                   </div>
                   <div>
                     <dt>Результат</dt>
-                    <dd>В тестовом чате появился портрет</dd>
+                    <dd>В тесте Telegram собрал карточку из ссылки</dd>
                   </div>
                 </dl>
                 <div class="case-shortcuts">
@@ -3495,7 +3669,7 @@ input {
               </header>
 
               <figure id="demo-preview" tabindex="-1" class="case-demo" data-case-demo data-demo-state="rich">
-                <figcaption class="demo-caption"><strong>Что видит получатель</strong></figcaption>
+                <figcaption class="demo-caption"><strong>Ссылка в сообщении</strong></figcaption>
                 <fieldset class="demo-controls" hidden>
                   <legend>Вид сообщения</legend>
                   <div class="demo-options">
@@ -3506,13 +3680,13 @@ input {
                     </label>
                     <label class="demo-option">
                       <input type="radio" name="preview-link-state" value="rich" checked
-                        data-status="Карточка ссылки" data-explanation="Обложка и описание видны прямо в сообщении.">
+                        data-status="Превью из одной ссылки" data-explanation="Обложка и описание видны прямо в сообщении.">
                       <span>С предпросмотром</span>
                     </label>
                   </div>
                 </fieldset>
                 <div class="demo-outcome" role="status" aria-atomic="true">
-                  <p class="demo-status-text" data-demo-status>Карточка ссылки</p>
+                  <p class="demo-status-text" data-demo-status>Превью из одной ссылки</p>
                   <p class="demo-explanation" data-demo-explanation>Обложка и описание видны прямо в сообщении.</p>
                   <div class="case-mock link-mock" data-demo-view="plain" hidden>
                     <p class="mock-url">example.org/portfolio</p>
@@ -3520,7 +3694,7 @@ input {
                   <div class="case-mock link-mock" data-demo-view="rich">
                     <p class="mock-url">example.org/portfolio</p>
                     <div class="mock-preview">
-                      <div class="mock-preview-art">Обложка с портретом</div>
+                      <div class="mock-preview-art"><span class="diagram-portrait" aria-hidden="true"></span><span>Обложка с портретом</span></div>
                       <div class="mock-preview-copy">
                         <strong>Портфолио специалиста</strong>
                         <p>Работы, результаты и способы связи</p>
@@ -3546,7 +3720,7 @@ input {
                   </div>
                   <div class="comparison-panel comparison-after">
                     <p class="comparison-phase">После</p>
-                    <p class="comparison-title">Превью из одной ссылки</p>
+                    <p class="comparison-title">Фото и текст в чате</p>
                     <div class="case-diagram">
                       <div class="diagram-window">
                         <p class="diagram-bar">Тестовая пересылка</p>
@@ -3585,10 +3759,13 @@ input {
                     </dd>
                   </div>
                 </dl>
-                <aside class="case-proof" aria-label="Как проверил">
-                  <strong>Как проверил</strong>
-                  <p>В тестовой пересылке 8 декабря 2026 года по прежней ссылке появился портрет с заголовком и описанием. Для текущей ссылки сверил публичную обложку, данные превью и адрес в форме пересылки.</p>
-                </aside>
+                <div class="case-proof">
+                  <h4>Как проверил</h4>
+                  <dl class="case-checks">
+                    <div><dt>В пересылке</dt><dd>8 декабря 2026 года в тесте прежней ссылки Telegram сам показал портрет, заголовок и описание.</dd></div>
+                    <div><dt>Текущий адрес</dt><dd>Сверил публичную обложку и данные предпросмотра на странице.</dd></div>
+                  </dl>
+                </div>
                 <div class="case-nav-actions">
                   <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
                   <a class="case-return" href="#cases">К списку кейсов</a>
@@ -3607,15 +3784,15 @@ input {
             <article class="case" aria-labelledby="motion-case-title">
               <header class="case-summary">
                 <p class="case-field">Видеопроизводство</p>
-                <h3 id="motion-case-title">Вертикальный ролик с озвучкой и анимацией</h3>
+                <h3 id="motion-case-title">Вертикальный ролик с озвучкой</h3>
                 <dl class="case-highlights">
                   <div>
                     <dt>Что сделал</dt>
-                    <dd>Собрал анимацию в ритме озвучки</dd>
+                    <dd>Синхронизировал сцены и титры с голосом</dd>
                   </div>
                   <div>
                     <dt>Результат</dt>
-                    <dd>Готовый пилот, около 26 секунд</dd>
+                    <dd>MP4 1080 × 1920, около 26 секунд</dd>
                   </div>
                 </dl>
                 <div class="case-shortcuts">
@@ -3625,7 +3802,7 @@ input {
               </header>
 
               <figure id="demo-motion" tabindex="-1" class="case-demo" data-case-demo data-demo-state="export">
-                <figcaption class="demo-caption"><strong>Как собирался ролик</strong></figcaption>
+                <figcaption class="demo-caption"><strong>От озвучки до MP4</strong></figcaption>
                 <fieldset class="demo-controls" hidden>
                   <legend>Выберите этап</legend>
                   <div class="demo-options">
@@ -3637,22 +3814,26 @@ input {
                     <label class="demo-option">
                       <input type="radio" name="motion-state" value="export" checked
                         data-status="Ролик собран в MP4" data-explanation="Видео и звук собраны в один вертикальный файл.">
-                      <span>Проверенный экспорт</span>
+                      <span>Готовый файл</span>
                     </label>
                   </div>
                 </fieldset>
                 <div class="demo-outcome" role="status" aria-atomic="true">
                   <p class="demo-status-text" data-demo-status>Ролик собран в MP4</p>
                   <p class="demo-explanation" data-demo-explanation>Видео и звук собраны в один вертикальный файл.</p>
-                  <div class="motion-format" role="img" aria-label="Вертикальный формат 9:16"><span aria-hidden="true">9:16</span></div>
-                  <dl class="demo-records" data-demo-view="scenes" hidden>
-                    <div><dt>Голос</dt><dd>Опорная дорожка</dd></div>
-                    <div><dt>Титры</dt><dd>По репликам</dd></div>
+                  <dl class="case-mock motion-layers" data-demo-view="scenes" hidden aria-label="Схема слоёв монтажа">
+                    <div><dt>Голос</dt><dd>Реплики задают ритм</dd></div>
+                    <div><dt>Анимация</dt><dd>Движение по кадрам</dd></div>
+                    <div><dt>Титры</dt><dd>Появление по репликам</dd></div>
                   </dl>
-                  <dl class="demo-records" data-demo-view="export">
-                    <div><dt>Кадр</dt><dd>1080 × 1920</dd></div>
-                    <div><dt>Длительность</dt><dd>Около 26 с</dd></div>
-                  </dl>
+                  <div class="case-mock motion-export" data-demo-view="export">
+                    <div class="motion-format" role="img" aria-label="Вертикальный формат 9:16"><span aria-hidden="true">9:16</span></div>
+                    <dl class="motion-layers" aria-label="Параметры ролика">
+                      <div><dt>Формат</dt><dd>MP4</dd></div>
+                      <div><dt>Размер</dt><dd>1080 × 1920</dd></div>
+                      <div><dt>Длина</dt><dd>Около 26 секунд</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </figure>
 
@@ -3661,7 +3842,7 @@ input {
                 <div class="comparison-grid">
                   <div class="comparison-panel comparison-before">
                     <p class="comparison-phase">До</p>
-                    <p class="comparison-title">Сценарий ролика</p>
+                    <p class="comparison-title">Сценарий и реплики</p>
                     <div class="case-diagram">
                       <div class="diagram-window">
                         <p class="diagram-bar">Текст и реплики</p>
@@ -3708,10 +3889,13 @@ input {
                     </dd>
                   </div>
                 </dl>
-                <aside class="case-proof" aria-label="Как проверил">
-                  <strong>Как проверил</strong>
-                  <p>Проверил титры и стыки сцен на выбранных кадрах. Сверил параметры файла и декодировал MP4 целиком.</p>
-                </aside>
+                <div class="case-proof">
+                  <h4>Как проверил</h4>
+                  <dl class="case-checks">
+                    <div><dt>Монтаж</dt><dd>Проверил титры и стыки сцен на выбранных кадрах.</dd></div>
+                    <div><dt>Готовый файл</dt><dd>Сверил параметры и декодировал MP4 целиком.</dd></div>
+                  </dl>
+                </div>
                 <div class="case-nav-actions">
                   <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
                   <a class="case-return" href="#cases">К списку кейсов</a>
@@ -3732,34 +3916,34 @@ input {
     <section id="expertise" class="expertise" aria-labelledby="expertise-title" tabindex="-1">
       <div class="page-width expertise-layout">
         <div class="section-heading">
-          <h2 id="expertise-title">С чем ко мне обращаются</h2>
-          <p>Найдите похожую задачу.</p>
+          <h2 id="expertise-title">Кейсы по задачам</h2>
         </div>
-        <div class="expertise-list">
-          <article class="expertise-item">
-            <h3>Заявки и статусы</h3>
-            <p>Заявки из разных форм нужно учитывать вместе и показывать статус участнику.</p>
-            <ul class="expertise-cases" role="list" aria-label="Кейсы о заявках и статусах">
-              <li><a href="#case-registration">Запись и лист ожидания</a></li>
+        <nav class="expertise-list" aria-label="Выбрать кейс по задаче">
+          <div class="expertise-item">
+            <h3>Заявки и данные</h3>
+            <ul class="expertise-cases" role="list">
+              <li><a href="#case-registration">Учёт заявок и лист ожидания</a></li>
+              <li><a href="#case-knowledge">Сохранение в общий каталог</a></li>
+              <li><a href="#case-data">Обновление данных на сайте</a></li>
             </ul>
-          </article>
-          <article class="expertise-item">
-            <h3>Данные и надёжность</h3>
-            <p>На сайте устаревают данные или при повторном сохранении появляются копии.</p>
-            <ul class="expertise-cases" role="list" aria-label="Кейсы о данных и надёжности">
-              <li><a href="#case-data">Актуальные данные в карточке</a></li>
-              <li><a href="#case-knowledge">Один оригинал в каталоге</a></li>
-            </ul>
-          </article>
-          <article class="expertise-item">
-            <h3>Интерфейсы и ИИ</h3>
-            <p>Нужно упростить меню или проверить, какую запись меняет ассистент.</p>
-            <ul class="expertise-cases" role="list" aria-label="Кейсы об интерфейсах и автоматизации">
+          </div>
+          <div class="expertise-item">
+            <h3>Сайты и инструменты</h3>
+            <ul class="expertise-cases" role="list">
               <li><a href="#case-navigation">Меню на телефоне и компьютере</a></li>
               <li><a href="#case-ai">Проверка команды ассистента</a></li>
+              <li><a href="#case-remote">Рабочий стол при активном VPN</a></li>
             </ul>
-          </article>
-        </div>
+          </div>
+          <div class="expertise-item">
+            <h3>Публикация и пересылка</h3>
+            <ul class="expertise-cases" role="list">
+              <li><a href="#case-qr">Визитка с быстрым QR</a></li>
+              <li><a href="#case-preview">Обложка ссылки в Telegram</a></li>
+              <li><a href="#case-motion">Вертикальный ролик с озвучкой</a></li>
+            </ul>
+          </div>
+        </nav>
         <a class="task-jump task-return" href="#cases">Все девять работ</a>
       </div>
     </section>
@@ -3791,12 +3975,12 @@ input {
       <div class="page-width contact-layout">
         <div class="contact-copy">
           <h2 id="contact-title">Обсудим задачу</h2>
-          <p>Расскажите, что сейчас происходит и какой результат нужен. Если есть рабочая страница или форма, приложите ссылку.</p>
+          <p>Расскажите, что нужно изменить и какой результат нужен. Приложите ссылку или пример, если они есть.</p>
         </div>
         <div class="contact-actions">
           <div class="actions">
             <a class="button button-primary" href="https://t.me/wturkin">Написать в Telegram</a>
-            <a class="button button-secondary" href="./contact.vcf" download="Туркин Владимир Владимирович.vcf">Сохранить контакт</a>
+            <a class="button button-secondary" href="./contact.vcf" download="Туркин Владимир Владимирович.vcf">Добавить в контакты</a>
           </div>
           <a class="contact-email" href="mailto:vvt97@internet.ru" aria-label="Написать на почту vvt97@internet.ru">vvt97@internet.ru</a>
           <div class="contact-sharing">
