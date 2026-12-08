@@ -1094,11 +1094,8 @@ input {
   background: #eef1e7;
 }
 
-.data-demo[data-demo-state="unavailable"] .sample-card {
-  --sample-accent: var(--bronze);
-  border-color: #c4ac86;
-  border-inline-start-color: var(--sample-accent);
-  background: #f7efe1;
+.data-demo[data-demo-state="unavailable"] .data-flow-steps > div:first-child {
+  background: #f5ebdc;
 }
 
 .sample-card dt,
@@ -1112,20 +1109,52 @@ input {
   font: 600 clamp(1.45rem, 2.55vw, 2.1rem)/1.12 var(--serif);
 }
 
-.sample-card-source {
-  margin-block-start: 0.65rem;
-  padding-block-start: 0.6rem;
-  border-block-start: 1px solid var(--rule);
+.data-demo .demo-caption strong {
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  line-height: 1.07;
 }
 
-.sample-card .demo-status-text {
-  color: var(--sample-accent);
-  font-size: 0.875rem;
+.data-demo .demo-caption span {
+  display: block;
+  margin-block-start: 0.3rem;
+  color: var(--demo-quiet);
+  font-size: 0.8125rem;
 }
 
-.sample-card .demo-explanation {
-  font-size: 0.875rem;
+.data-demo .demo-controls { margin-block-start: 0.82rem; }
+.data-flow-example { margin-block-start: 0.8rem; padding: 0; border: 0; }
+
+.data-flow-steps {
+  position: relative;
+  margin-block-end: 0.72rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
 }
+
+.data-flow-steps > div {
+  display: grid;
+  grid-template-columns: minmax(4.4rem, 0.38fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.56rem 0.68rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.data-flow-steps > div:first-child { background: #eaece1; }
+.data-flow-steps > div + div { border-block-start: 1px solid var(--rule); }
+.data-flow-steps dt { color: var(--quiet); font-weight: 650; }
+.data-flow-steps [data-demo-status] { font-weight: 650; }
+
+.data-flow-steps::after {
+  content: "";
+  position: absolute;
+  inset: 100% auto auto 50%;
+  block-size: 0.75rem;
+  border-inline-start: 1px solid var(--control-border);
+}
+
+.data-demo .sample-card .demo-outcome-label { color: var(--sample-accent); }
 
 .nav-example {
   margin-block-start: 1.15rem;
@@ -3129,41 +3158,45 @@ input {
                 </div>
                 <h3 id="data-case-title">Актуальные сведения на сайте</h3>
                 <dl class="case-highlights">
-                  <div><dt>Задача</dt><dd>Сведения в карточке приходили из другой системы.</dd></div>
-                  <div><dt>Что сделал</dt><dd>Подключил источник и настроил сохранение последнего проверенного значения.</dd></div>
-                  <div><dt>Что получилось</dt><dd>Сверил одну рабочую карточку с источником. В отдельном тесте при сбое осталось прежнее значение.</dd></div>
+                  <div><dt>Задача</dt><dd>Значение на сайте расходилось с данными источника.</dd></div>
+                  <div><dt>Что сделал</dt><dd>Связал поля источника и сайта. Настроил проверку ответа перед сохранением.</dd></div>
+                  <div><dt>Что получилось</dt><dd>Сверил одну рабочую карточку с источником. В тесте сбоя сохранилось прежнее значение.</dd></div>
                 </dl>
               </header>
 
               <figure id="demo-data" tabindex="-1" class="case-demo data-demo" data-case-demo data-demo-state="available">
                 <figcaption class="demo-caption">
-                  <strong>Что видит посетитель</strong>
+                  <strong>От источника до страницы</strong>
+                  <span>Обезличенный пример</span>
                 </figcaption>
                 <fieldset class="demo-controls" hidden>
                   <legend>Ответ источника</legend>
                   <div class="demo-options">
                     <label class="demo-option">
                       <input type="radio" name="data-source-state" value="available" checked
-                        data-status="Данные обновлены"
-                        data-explanation="Поставщик ответил, и данные относятся к этой карточке.">
+                        data-status="По предварительной записи"
+                        data-explanation="Проверяет, что ответ относится к нужной карточке, и сохраняет значение.">
                       <span>Есть ответ</span>
                     </label>
                     <label class="demo-option">
                       <input type="radio" name="data-source-state" value="unavailable"
-                        data-status="Значение сохранено"
-                        data-explanation="Источник не ответил. Видно последнее подтверждённое значение.">
+                        data-status="Не ответил"
+                        data-explanation="Берёт последнее проверенное значение для этой карточки.">
                       <span>Нет ответа</span>
                     </label>
                   </div>
                 </fieldset>
-                <div class="demo-outcome sample-card" role="status" aria-atomic="true">
-                  <dl aria-label="Условный пример данных в карточке">
-                    <dt>Условия посещения</dt>
-                    <dd>По предварительной записи</dd>
+                <div class="demo-outcome data-flow-example" role="status" aria-atomic="true">
+                  <dl class="data-flow-steps" aria-label="Как сайт обновляет данные">
+                    <div><dt>Источник</dt><dd data-demo-status>По предварительной записи</dd></div>
+                    <div><dt>Сайт</dt><dd data-demo-explanation>Проверяет, что ответ относится к нужной карточке, и сохраняет значение.</dd></div>
                   </dl>
-                  <div class="sample-card-source">
-                    <p class="demo-status-text" data-demo-status>Данные обновлены</p>
-                    <p class="demo-explanation" data-demo-explanation>Поставщик ответил, и данные относятся к этой карточке.</p>
+                  <div class="sample-card">
+                    <p class="demo-outcome-label">Видит посетитель</p>
+                    <dl>
+                      <dt>Условия посещения</dt>
+                      <dd>По предварительной записи</dd>
+                    </dl>
                   </div>
                 </div>
                 <noscript>
