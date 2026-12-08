@@ -354,14 +354,20 @@ input {
 .expertise-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3.3vw, 3.5rem);
+  gap: clamp(0.85rem, 2.2vw, 1.85rem);
 }
 
 .expertise-item {
   display: flex;
   flex-direction: column;
-  padding-block-start: 1.25rem;
-  border-block-start: 1px solid var(--control-border);
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--rule);
+  border-block-start: 2px solid var(--bronze);
+  background: var(--paper-light);
+}
+
+.expertise-item h3 {
+  text-wrap: balance;
 }
 
 .expertise-item h3,
@@ -384,7 +390,19 @@ input {
   list-style: none;
 }
 
-.expertise-cases,
+.expertise-cases {
+  display: grid;
+  margin-block-start: 1rem;
+}
+
+.expertise-cases li {
+  border-block-start: 1px solid var(--rule);
+}
+
+.expertise-cases li:last-child {
+  border-block-end: 1px solid var(--rule);
+}
+
 .case-index {
   display: flex;
   flex-wrap: wrap;
@@ -408,7 +426,54 @@ input {
   text-underline-offset: 0.25em;
 }
 
+.expertise-cases a,
+.task-jump {
+  gap: 0.7rem;
+}
+
+.task-jump {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-self: start;
+  color: var(--bronze);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+.expertise-cases a {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.35rem;
+}
+
+.expertise-cases a::after,
+.task-jump::after,
+.task-return::before {
+  content: "";
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
+  flex: none;
+  margin-inline-end: 0.18rem;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+
+.task-return {
+  margin-block-start: 0.9rem;
+}
+
+.task-return::before {
+  transform: rotate(225deg);
+}
+
+.task-return::after {
+  content: none;
+}
+
 .expertise-cases a:hover,
+.task-jump:hover,
 .case-index a:hover,
 .share-action:hover,
 .site-footer a:hover {
@@ -498,6 +563,54 @@ input {
   color: var(--case-quiet);
   font-size: 0.9375rem;
   line-height: 1.55;
+}
+
+.case-checks {
+  display: grid;
+  gap: 0.56rem;
+  margin-block-start: 0.35rem;
+}
+
+.case-checks > div {
+  display: grid;
+  grid-template-columns: minmax(6.6rem, 0.54fr) minmax(0, 1fr);
+  gap: 0.65rem;
+  padding-block-start: 0.6rem;
+  border-block-start: 1px solid var(--case-rule);
+}
+
+.case-checks dt,
+.comparison-test strong {
+  color: var(--case-accent);
+  font-size: 0.81rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.case-checks dd,
+.comparison-test {
+  color: var(--case-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.44;
+}
+
+.comparison-test {
+  margin-block-start: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-inline-start: 2px solid var(--case-accent);
+  background: var(--case-result-bg);
+}
+
+.comparison-test strong {
+  display: block;
+  margin-block-end: 0.16rem;
+}
+
+@media (max-width: 26rem) {
+  .case-checks > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
 }
 
 .case-nav-actions {
@@ -1261,16 +1374,54 @@ input {
     scroll-margin-block-start: 1rem;
   }
 
+  .cases {
+    padding-block-start: clamp(1.55rem, 5vw, 2.35rem);
+  }
+
+  .cases .section-heading {
+    gap: 0.18rem;
+  }
+
+  .expertise {
+    padding-block: 1.65rem;
+  }
+
+  .expertise .section-heading {
+    gap: 0.52rem;
+    margin-block-end: 1.15rem;
+  }
+
+  .expertise-list {
+    gap: 0.76rem;
+  }
+
+  .expertise-item {
+    padding: 0.9rem;
+  }
+
+  .expertise-item h3 {
+    font-size: clamp(1.46rem, 6.2vw, 2rem);
+  }
+
+  .expertise-item p {
+    margin-block-start: 0.42rem;
+    line-height: 1.45;
+  }
+
+  .expertise-cases {
+    margin-block-start: 0.7rem;
+  }
+
   .case-index {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin-block: 1.25rem 2.2rem;
+    gap: 0.45rem;
+    margin-block: 0.72rem 2rem;
   }
 
   .case-index a {
-    min-block-size: 4.9rem;
-    gap: 0.28rem;
-    padding: 0.6rem 0.63rem;
+    min-block-size: 4.8rem;
+    gap: 0.23rem;
+    padding: 0.56rem 0.66rem;
   }
 
   .case-index a:first-child {
@@ -1919,24 +2070,66 @@ input {
 .case-stage dd > strong {
   display: block;
   font: 400 clamp(1.2rem, 2vw, 1.48rem)/1.16 var(--serif);
+  margin-block-end: 0.36rem;
 }
 
 .case-stage dd > p {
-  margin-block-start: 0.36rem;
   color: var(--case-quiet);
   font-size: 0.9375rem;
   line-height: 1.55;
 }
 
-.case-stage--action dd > strong,
-.case-stage--result dd > strong {
-  font-weight: 600;
+.case-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: 1.3rem;
+  border-block: 1px solid var(--case-rule);
 }
 
-.case-stage--result {
-  padding-inline: 0.85rem;
+.case-highlights > div {
+  padding: 0.75rem 0.8rem 0.8rem 0;
+}
+
+.case-highlights > div + div {
+  padding-inline-start: 0.8rem;
   border-inline-start: 2px solid var(--case-accent);
   background: var(--case-result-bg);
+}
+
+.case-highlights dt {
+  margin-block-end: 0.33rem;
+  color: var(--case-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.case-highlights dd {
+  font: 400 clamp(1.05rem, 2.05vw, 1.4rem)/1.17 var(--serif);
+  letter-spacing: -0.012em;
+}
+
+@media (max-width: 22.5rem) {
+  .case-highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-highlights > div {
+    display: grid;
+    grid-template-columns: minmax(4.75rem, 0.46fr) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.3rem;
+    padding: 0.56rem 0.45rem;
+  }
+
+  .case-highlights dt {
+    margin: 0;
+  }
+
+  .case-highlights > div + div {
+    padding-inline-start: 0.45rem;
+    border-block-start: 1px solid var(--case-rule);
+  }
 }
 
 .case-mock {
@@ -2227,7 +2420,7 @@ input {
       <div class="page-width">
         <div class="section-heading">
           <h2 id="cases-title">Избранные работы</h2>
-          <p>Девять обезличенных работ: что изменил, что получилось и как это проверил.</p>
+          <a class="task-jump" href="#expertise">Найти кейс по задаче</a>
         </div>
         <nav class="case-index" aria-label="Перейти к кейсу">
           <a href="#case-registration">
@@ -2238,7 +2431,7 @@ input {
           <a href="#case-knowledge">
             <strong>База знаний</strong>
             <span class="case-index-action">Связал документы с каталогом</span>
-            <span class="case-index-result">При повторе остался один комплект</span>
+            <span class="case-index-result">Один комплект при повторе</span>
           </a>
           <a href="#case-data">
             <strong>Данные в карточке</strong>
@@ -2248,7 +2441,7 @@ input {
           <a href="#case-ai">
             <strong>Команда ассистенту</strong>
             <span class="case-index-action">Привязал отмену к реплике</span>
-            <span class="case-index-result">В тесте отменялся выбранный перенос</span>
+            <span class="case-index-result">В тесте отменился нужный перенос</span>
           </a>
           <a href="#case-navigation">
             <strong>Меню сайта</strong>
@@ -2268,11 +2461,11 @@ input {
           <a href="#case-preview">
             <strong>Превью в Telegram</strong>
             <span class="case-index-action">Задал обложку и описание</span>
-            <span class="case-index-result">В тестовом чате появился портрет</span>
+            <span class="case-index-result">Портрет в тестовом чате</span>
           </a>
           <a href="#case-motion">
             <strong>Вертикальный ролик</strong>
-            <span class="case-index-action">Собрал сцены, озвучку и титры</span>
+            <span class="case-index-action">Собрал ролик с озвучкой</span>
             <span class="case-index-result">Готовый MP4 1080 × 1920</span>
           </a>
         </nav>
@@ -2280,6 +2473,16 @@ input {
           <article class="case" aria-labelledby="registration-title">
             <p class="case-field">Регистрация и CRM</p>
             <h3 id="registration-title">Запись и лист ожидания</h3>
+            <dl class="case-highlights">
+              <div>
+                <dt>Что сделал</dt>
+                <dd>Связал формы с CRM и учётом мест</dd>
+              </div>
+              <div>
+                <dt>Результат</dt>
+                <dd>Статус меняется в открытой вкладке</dd>
+              </div>
+            </dl>
             <figure class="case-comparison" aria-labelledby="registration-before-after">
               <figcaption id="registration-before-after">До и после <span>Обезличенная схема</span></figcaption>
               <div class="comparison-grid">
@@ -2303,6 +2506,7 @@ input {
                       <li>Форма Б</li>
                     </ul>
                     <p class="diagram-registry">Единый реестр</p>
+                    <p class="diagram-note">Та же вкладка участника</p>
                     <ol class="diagram-status" aria-label="Смена статуса после выделения места">
                       <li>В листе ожидания</li>
                       <li>Запись подтверждена</li>
@@ -2319,24 +2523,25 @@ input {
                   <p>Заявки из обеих форм нужно было учитывать вместе и показывать каждому участнику его статус.</p>
                 </dd>
               </div>
-              <div class="case-stage case-stage--action">
-                <dt>Что сделал</dt>
+              <div class="case-stage">
+                <dt>Как устроено</dt>
                 <dd>
-                  <strong>Связал формы с CRM и учётом мест</strong>
                   <p>Обе формы передают заявки в общий реестр. Страница участника получает статус из его записи.</p>
                 </dd>
               </div>
-              <div class="case-stage case-stage--result">
-                <dt>Результат</dt>
+              <div class="case-stage">
+                <dt>Что изменилось</dt>
                 <dd>
-                  <strong>Статус меняется в открытой вкладке</strong>
                   <p>Когда места заняты, участник видит лист ожидания. После подтверждения та же страница показывает, что место получено.</p>
                 </dd>
               </div>
             </dl>
             <aside class="case-proof" aria-label="Как проверил">
               <strong>Как проверил</strong>
-              <p>Провёл заявки через обе формы, сверил CRM и реестр. Подтвердил место и увидел новый статус в открытой вкладке.</p>
+              <dl class="case-checks">
+                <div><dt>Учёт заявок</dt><dd>Провёл заявки через обе формы и сверил записи в CRM и реестре.</dd></div>
+                <div><dt>Статус участника</dt><dd>Подтвердил место и увидел новый статус в той же открытой вкладке.</dd></div>
+              </dl>
             </aside>
             <div class="case-nav-actions">
               <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
@@ -2392,6 +2597,16 @@ input {
             <article class="case" aria-labelledby="knowledge-case-title">
               <p class="case-field">Автоматизация и данные</p>
               <h3 id="knowledge-case-title">Один оригинал при повторном сохранении</h3>
+              <dl class="case-highlights">
+                <div>
+                  <dt>Что сделал</dt>
+                  <dd>Связал документ, карточку и запись</dd>
+                </div>
+                <div>
+                  <dt>Результат</dt>
+                  <dd>В контрольном повторе остался один комплект</dd>
+                </div>
+              </dl>
               <figure class="case-comparison" aria-labelledby="knowledge-before-after">
                 <figcaption id="knowledge-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
@@ -2410,7 +2625,7 @@ input {
                     <p class="comparison-title">Один общий каталог</p>
                     <div class="case-diagram">
                       <div class="diagram-catalog">
-                        <p>После повторной записи</p>
+                        <p>Повтор с тем же ID</p>
                         <ul role="list">
                           <li><strong>1</strong> оригинал</li>
                           <li><strong>1</strong> карточка</li>
@@ -2429,24 +2644,25 @@ input {
                     <p>Результат нужно было находить с любого компьютера и безопасно сохранять повторно.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--action">
-                  <dt>Что сделал</dt>
+                <div class="case-stage">
+                  <dt>Как устроено</dt>
                   <dd>
-                    <strong>Связал документ, карточку и запись</strong>
                     <p>Присвоил результату постоянный идентификатор. При повторе система находит по нему запись, а общие обновления каталога выполняются по очереди.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--result">
-                  <dt>Результат</dt>
+                <div class="case-stage">
+                  <dt>Что изменилось</dt>
                   <dd>
-                    <strong>Повтор сохранил один комплект</strong>
                     <p>После контрольного запуска в каталоге были один оригинал и одна карточка. Результат открывался со второго компьютера.</p>
                   </dd>
                 </div>
               </dl>
               <aside class="case-proof" aria-label="Как проверил">
                 <strong>Как проверил</strong>
-                <p>Сверил контрольные суммы файлов из облака. Повторил сохранение, проверил список файлов и отдельно сверил каталог со второго компьютера.</p>
+                <dl class="case-checks">
+                  <div><dt>Контрольный повтор</dt><dd>Повторил сохранение. В каталоге остались один оригинал и одна карточка.</dd></div>
+                  <div><dt>Второй компьютер</dt><dd>Сверил каталог со второго компьютера и проверил контрольные суммы файлов из облака.</dd></div>
+                </dl>
               </aside>
               <div class="case-nav-actions">
                 <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
@@ -2495,6 +2711,16 @@ input {
             <article class="case" aria-labelledby="data-case-title">
               <p class="case-field">Интеграция данных</p>
               <h3 id="data-case-title">Актуальные данные в карточке</h3>
+              <dl class="case-highlights">
+                <div>
+                  <dt>Что сделал</dt>
+                  <dd>Добавил проверку записи перед обновлением</dd>
+                </div>
+                <div>
+                  <dt>Результат</dt>
+                  <dd>Значение на сайте совпало с источником</dd>
+                </div>
+              </dl>
               <figure class="case-comparison" aria-labelledby="data-before-after">
                 <figcaption id="data-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
@@ -2517,10 +2743,11 @@ input {
                         <div><dt>Источник</dt><dd class="diagram-token">А</dd></div>
                         <div><dt>На сайте</dt><dd class="diagram-token">А</dd></div>
                       </dl>
-                      <p class="diagram-note">При тестовом сбое сайт сохранил значение А.</p>
+                      <p class="diagram-note">Сверил одну публичную карточку.</p>
                     </div>
                   </div>
                 </div>
+                <p class="comparison-test"><strong>Отдельный тест сбоя</strong>При недоступном источнике сохранилось значение А.</p>
               </figure>
               <dl class="case-evidence">
                 <div class="case-stage">
@@ -2530,24 +2757,25 @@ input {
                     <p>На сайте показывалось другое значение для той же позиции.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--action">
-                  <dt>Что сделал</dt>
+                <div class="case-stage">
+                  <dt>Как устроено</dt>
                   <dd>
-                    <strong>Добавил проверку записи перед обновлением</strong>
                     <p>Сопоставил поле поставщика с полем на сайте. Перед сохранением система проверяет, что ответ относится к нужной карточке.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--result">
-                  <dt>Результат</dt>
+                <div class="case-stage">
+                  <dt>Что изменилось</dt>
                   <dd>
-                    <strong>Карточка совпала с источником</strong>
                     <p>На публичной странице появилось актуальное значение. В тесте сбоя карточка сохранила последнее подтверждённое значение.</p>
                   </dd>
                 </div>
               </dl>
               <aside class="case-proof" aria-label="Как проверил">
                 <strong>Как проверил</strong>
-                <p>Обновил одну карточку и сравнил опубликованное значение с источником. Сохранение прежнего значения проверил отдельным тестом.</p>
+                <dl class="case-checks">
+                  <div><dt>Публичная карточка</dt><dd>Обновил одну карточку и сравнил опубликованное значение с источником.</dd></div>
+                  <div><dt>Тест недоступности</dt><dd>Отдельно проверил, что при недоступном источнике сохраняется последнее подтверждённое значение.</dd></div>
+                </dl>
               </aside>
               <div class="case-nav-actions">
                 <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
@@ -2608,6 +2836,16 @@ input {
             <article class="case" aria-labelledby="ai-case-title">
               <p class="case-field">ИИ и тестирование</p>
               <h3 id="ai-case-title">Отмена нужного переноса в диалоге</h3>
+              <dl class="case-highlights">
+                <div>
+                  <dt>Что сделал</dt>
+                  <dd>Связал команду с конкретной репликой</dd>
+                </div>
+                <div>
+                  <dt>Результат</dt>
+                  <dd>В тестах отменялся выбранный перенос</dd>
+                </div>
+              </dl>
               <figure class="case-comparison" aria-labelledby="ai-before-after">
                 <figcaption id="ai-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
@@ -2648,17 +2886,15 @@ input {
                     <p>Ассистенту нужно было понять, какую из двух записей пользователь просит отменить.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--action">
-                  <dt>Что сделал</dt>
+                <div class="case-stage">
+                  <dt>Как устроено</dt>
                   <dd>
-                    <strong>Связал команду с конкретной репликой</strong>
                     <p>Перед отменой ассистент сверяет ссылку на реплику, дату и предмет команды. Все три признака должны указывать на один перенос.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--result">
-                  <dt>Результат</dt>
+                <div class="case-stage">
+                  <dt>Что изменилось</dt>
                   <dd>
-                    <strong>На тестах отменялся выбранный перенос</strong>
                     <p>Когда ссылка и содержание команды расходились, ассистент останавливался. Обе записи оставались в расписании.</p>
                   </dd>
                 </div>
@@ -2734,6 +2970,16 @@ input {
             <article class="case" aria-labelledby="navigation-case-title">
               <p class="case-field">Веб-интерфейс</p>
               <h3 id="navigation-case-title">Меню на телефоне и компьютере</h3>
+              <dl class="case-highlights">
+                <div>
+                  <dt>Что сделал</dt>
+                  <dd>Настроил меню для двух размеров экрана</dd>
+                </div>
+                <div>
+                  <dt>Результат</dt>
+                  <dd>Все разделы доступны в обоих режимах</dd>
+                </div>
+              </dl>
               <figure class="case-comparison" aria-labelledby="navigation-before-after">
                 <figcaption id="navigation-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
@@ -2779,17 +3025,15 @@ input {
                     <p>На некоторых ширинах пропадали разделы, а при прокрутке смещалась кнопка связи.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--action">
-                  <dt>Что сделал</dt>
+                <div class="case-stage">
+                  <dt>Как устроено</dt>
                   <dd>
-                    <strong>Настроил меню для двух размеров экрана</strong>
                     <p>На узком экране ссылки собрал в компактное меню. На широком разместил их прямо в шапке.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--result">
-                  <dt>Результат</dt>
+                <div class="case-stage">
+                  <dt>Что изменилось</dt>
                   <dd>
-                    <strong>Все разделы доступны в обоих режимах</strong>
                     <p>На проверенных ширинах ссылки доступны. Кнопка связи остаётся в одном ряду с меню при прокрутке.</p>
                   </dd>
                 </div>
@@ -2867,6 +3111,16 @@ input {
             <article class="case" aria-labelledby="remote-case-title">
               <p class="case-field">Инфраструктура</p>
               <h3 id="remote-case-title">Удалённый рабочий стол при активном VPN</h3>
+              <dl class="case-highlights">
+                <div>
+                  <dt>Что сделал</dt>
+                  <dd>Задал временный маршрут к одному серверу</dd>
+                </div>
+                <div>
+                  <dt>Результат</dt>
+                  <dd>Рабочий стол открылся при активном VPN</dd>
+                </div>
+              </dl>
               <figure class="case-comparison" aria-labelledby="remote-before-after">
                 <figcaption id="remote-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
@@ -2904,17 +3158,15 @@ input {
                     <p>При включённом VPN рабочий стол не открывался, а VPN был нужен для остальной работы.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--action">
-                  <dt>Что сделал</dt>
+                <div class="case-stage">
+                  <dt>Как устроено</dt>
                   <dd>
-                    <strong>Задал временный маршрут к одному серверу</strong>
                     <p>Сравнил два пути подключения и нашёл этап, на котором обрывалось соединение. Для остального трафика оставил VPN активным.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--result">
-                  <dt>Результат</dt>
+                <div class="case-stage">
+                  <dt>Что изменилось</dt>
                   <dd>
-                    <strong>Рабочий стол открылся при активном VPN</strong>
                     <p>Удалось войти в рабочую сессию. Маршрут применили на время работы.</p>
                   </dd>
                 </div>
@@ -2970,6 +3222,16 @@ input {
             <article class="case" aria-labelledby="qr-case-title">
               <p class="case-field">Цифровая визитка</p>
               <h3 id="qr-case-title">Визитка и портфолио в одном открытии</h3>
+              <dl class="case-highlights">
+                <div>
+                  <dt>Что сделал</dt>
+                  <dd>Сделал прямой QR и встроил кейсы</dd>
+                </div>
+                <div>
+                  <dt>Результат</dt>
+                  <dd>Кейсы открываются без второй загрузки</dd>
+                </div>
+              </dl>
               <figure class="case-comparison" aria-labelledby="qr-before-after">
                 <figcaption id="qr-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
@@ -3008,24 +3270,22 @@ input {
                     <p>Прежний код открывал профиль сервиса. Для просмотра работ требовался ещё один переход.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--action">
-                  <dt>Что сделал</dt>
+                <div class="case-stage">
+                  <dt>Как устроено</dt>
                   <dd>
-                    <strong>Сделал прямой QR и встроил кейсы</strong>
                     <p>Собрал портрет, контакты и работы на одной странице. На первом экране поставил кнопку портфолио.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--result">
-                  <dt>Результат</dt>
+                <div class="case-stage">
+                  <dt>Что изменилось</dt>
                   <dd>
-                    <strong>Кейсы открываются без второй загрузки</strong>
                     <p>Кнопка «Портфолио» переносит к списку работ в уже открытом документе.</p>
                   </dd>
                 </div>
               </dl>
               <aside class="case-proof" aria-label="Как проверил">
                 <strong>Как проверил</strong>
-                <p>Быструю загрузку предыдущей версии по прямому QR подтвердил на iPhone. Переходы по кейсам отдельно проверил в браузере с отключённой сетью.</p>
+                <p>Версию f022a40 быстро открыли по прямому QR на iPhone. Переходы между кейсами в этой редакции проверил отдельно в браузере с отключённой сетью.</p>
               </aside>
               <div class="case-nav-actions">
                 <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
@@ -3078,6 +3338,16 @@ input {
             <article class="case" aria-labelledby="preview-case-title">
               <p class="case-field">Публикация и пересылка</p>
               <h3 id="preview-case-title">Портрет и описание в превью Telegram</h3>
+              <dl class="case-highlights">
+                <div>
+                  <dt>Что сделал</dt>
+                  <dd>Подготовил данные для предпросмотра</dd>
+                </div>
+                <div>
+                  <dt>Результат</dt>
+                  <dd>В тестовом чате появился портрет</dd>
+                </div>
+              </dl>
               <figure class="case-comparison" aria-labelledby="preview-before-after">
                 <figcaption id="preview-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
@@ -3118,24 +3388,22 @@ input {
                     <p>Чтобы понять, чья это визитка, получателю приходилось открывать ссылку.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--action">
-                  <dt>Что сделал</dt>
+                <div class="case-stage">
+                  <dt>Как устроено</dt>
                   <dd>
-                    <strong>Подготовил данные для предпросмотра</strong>
                     <p>Собрал обложку с портретом и указал на странице изображение, заголовок и короткое описание.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--result">
-                  <dt>Результат</dt>
+                <div class="case-stage">
+                  <dt>Что изменилось</dt>
                   <dd>
-                    <strong>Telegram показал портрет прямо в чате</strong>
                     <p>В тестовом сообщении из одной ссылки появились обложка, заголовок и описание.</p>
                   </dd>
                 </div>
               </dl>
               <aside class="case-proof" aria-label="Как проверил">
                 <strong>Как проверил</strong>
-                <p>Сравнил обложку на сайте с тестовым сообщением. После обновления проверил, какую версию превью продолжал показывать Telegram.</p>
+                <p>В тестовой пересылке 8 декабря 2026 года по прежней ссылке появился портрет с заголовком и описанием. Для текущей ссылки сверил публичную обложку, данные превью и адрес в форме пересылки.</p>
               </aside>
               <div class="case-nav-actions">
                 <a class="case-contact" href="#contact">Обсудить похожую задачу</a>
@@ -3189,6 +3457,16 @@ input {
             <article class="case" aria-labelledby="motion-case-title">
               <p class="case-field">Видеопроизводство</p>
               <h3 id="motion-case-title">Вертикальный ролик с озвучкой и анимацией</h3>
+              <dl class="case-highlights">
+                <div>
+                  <dt>Что сделал</dt>
+                  <dd>Собрал анимацию в ритме озвучки</dd>
+                </div>
+                <div>
+                  <dt>Результат</dt>
+                  <dd>Готовый пилот, около 26 секунд</dd>
+                </div>
+              </dl>
               <figure class="case-comparison" aria-labelledby="motion-before-after">
                 <figcaption id="motion-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
@@ -3226,17 +3504,15 @@ input {
                     <p>Нужен был вертикальный формат с озвучкой, титрами и движением в кадре.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--action">
-                  <dt>Что сделал</dt>
+                <div class="case-stage">
+                  <dt>Как устроено</dt>
                   <dd>
-                    <strong>Собрал анимацию в ритме озвучки</strong>
                     <p>Разбил сюжет на сцены, настроил покадровое движение и привязал титры к репликам. Подготовил повторяемый экспорт из исходников.</p>
                   </dd>
                 </div>
-                <div class="case-stage case-stage--result">
-                  <dt>Результат</dt>
+                <div class="case-stage">
+                  <dt>Что изменилось</dt>
                   <dd>
-                    <strong>Готовый пилот длительностью 26 секунд</strong>
                     <p>Собрал MP4 1080 × 1920 с озвучкой и анимацией. Из исходников можно отдельно поправить сцену и заново собрать видео.</p>
                   </dd>
                 </div>
@@ -3292,37 +3568,38 @@ input {
       </div>
     </section>
 
-    <section id="expertise" class="expertise" aria-labelledby="expertise-title">
+    <section id="expertise" class="expertise" aria-labelledby="expertise-title" tabindex="-1">
       <div class="page-width expertise-layout">
         <div class="section-heading">
           <h2 id="expertise-title">С чем ко мне обращаются</h2>
-          <p>Можно прийти с новым проектом или с конкретной задачей на уже работающем сайте.</p>
+          <p>Найдите похожую задачу.</p>
         </div>
         <div class="expertise-list">
           <article class="expertise-item">
-            <h3>Сайты и интерфейсы</h3>
-            <p>Запускаю лендинги, дорабатываю каталоги и формы. Работаю с Tilda и Битрикс. Проверяю, как посетитель находит нужный раздел и заполняет форму на телефоне и компьютере.</p>
-            <ul class="expertise-cases" role="list" aria-label="Примеры работы с интерфейсами">
-              <li><a href="#case-navigation">Кейс о навигации</a></li>
+            <h3>Заявки и статусы</h3>
+            <p>Заявки из разных форм нужно учитывать вместе и показывать статус участнику.</p>
+            <ul class="expertise-cases" role="list" aria-label="Кейсы о заявках и статусах">
+              <li><a href="#case-registration">Запись и лист ожидания</a></li>
             </ul>
           </article>
           <article class="expertise-item">
-            <h3>Интеграции и данные</h3>
-            <p>Связываю формы с CRM и реестрами. Настраиваю статусы заявок и обновление данных через API. Проверяю, что результат попадает в нужную запись.</p>
-            <ul class="expertise-cases" role="list" aria-label="Примеры работы с интеграциями и данными">
-              <li><a href="#case-registration">Кейс о записи</a></li>
-              <li><a href="#case-data">Кейс о данных</a></li>
+            <h3>Данные и надёжность</h3>
+            <p>На сайте устаревают данные или при повторном сохранении появляются копии.</p>
+            <ul class="expertise-cases" role="list" aria-label="Кейсы о данных и надёжности">
+              <li><a href="#case-data">Актуальные данные в карточке</a></li>
+              <li><a href="#case-knowledge">Один оригинал в каталоге</a></li>
             </ul>
           </article>
           <article class="expertise-item">
-            <h3>ИИ и автоматизация</h3>
-            <p>Описываю правила для повторяемых операций и ИИ-ассистентов. На тестовых данных проверяю точность выполнения команд, остановку при противоречии и возврат к исходному состоянию.</p>
-            <ul class="expertise-cases" role="list" aria-label="Примеры работы с автоматизацией">
-              <li><a href="#case-ai">Кейс об отмене действия</a></li>
-              <li><a href="#case-knowledge">Кейс о базе знаний</a></li>
+            <h3>Интерфейсы и ИИ</h3>
+            <p>Нужно упростить меню или проверить, какую запись меняет ассистент.</p>
+            <ul class="expertise-cases" role="list" aria-label="Кейсы об интерфейсах и автоматизации">
+              <li><a href="#case-navigation">Меню на телефоне и компьютере</a></li>
+              <li><a href="#case-ai">Проверка команды ассистента</a></li>
             </ul>
           </article>
         </div>
+        <a class="task-jump task-return" href="#cases">Все девять работ</a>
       </div>
     </section>
 
@@ -3353,7 +3630,7 @@ input {
       <div class="page-width contact-layout">
         <div class="contact-copy">
           <h2 id="contact-title">Обсудим задачу</h2>
-          <p>Расскажите, что хотите запустить или изменить. Если есть рабочая страница или форма, приложите ссылку.</p>
+          <p>Расскажите, что сейчас происходит и какой результат нужен. Если есть рабочая страница или форма, приложите ссылку.</p>
         </div>
         <div class="contact-actions">
           <div class="actions">
