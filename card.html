@@ -1157,19 +1157,29 @@ input {
 }
 
 .case-index a {
+  --tile-detail: var(--quiet);
+  --tile-accent: var(--bronze);
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  justify-content: center;
-  align-items: flex-start;
-  min-block-size: 6.8rem;
-  padding: 0.95rem 1.55rem 0.95rem 1.15rem;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-block-size: 7.65rem;
+  padding: 0.95rem 1.1rem;
   border: 1px solid var(--rule);
   border-block-start: 2px solid #886847;
   background: var(--paper-light);
   color: var(--ink);
   text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.case-index a:first-child {
+  --tile-detail: var(--dark-quiet);
+  --tile-accent: var(--gold);
+  border-color: var(--dark-rule);
+  border-block-start-color: var(--gold);
+  background: var(--graphite);
+  color: var(--ivory);
 }
 
 .case-index a:hover {
@@ -1177,28 +1187,44 @@ input {
   background-color: #fff9ed;
 }
 
+.case-index a:first-child:hover {
+  border-color: var(--gold);
+  background: var(--panel);
+}
+
 .case-index a::after {
   content: "";
   position: absolute;
-  inset-block-start: 0.8rem;
-  inset-inline-end: 0.75rem;
+  inset-block-start: 0.86rem;
+  inset-inline-end: 0.8rem;
   inline-size: 0.42rem;
   block-size: 0.42rem;
-  border: solid var(--bronze);
+  border: solid var(--tile-accent);
   border-width: 1.5px 1.5px 0 0;
   transform: rotate(45deg);
   pointer-events: none;
 }
 
 .case-index strong {
-  font: 400 clamp(1.12rem, 2.1vw, 1.55rem)/1.16 var(--serif);
+  padding-inline-end: 0.72rem;
+  font: 600 clamp(1.13rem, 2.1vw, 1.56rem)/1.13 var(--serif);
 }
 
-.case-index span {
-  color: var(--quiet);
+.case-index-action,
+.case-index-result {
   font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.case-index-action {
+  color: var(--tile-detail);
   font-weight: 450;
-  line-height: 1.4;
+}
+
+.case-index-result {
+  padding-inline-start: 0.48rem;
+  border-inline-start: 2px solid var(--tile-accent);
+  font-weight: 650;
 }
 
 .case-study {
@@ -1208,49 +1234,53 @@ input {
 @media (max-width: 43rem) {
   .case-index {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
-    margin-block: 1.4rem 2.2rem;
+    gap: 0.5rem;
+    margin-block: 1.25rem 2.2rem;
   }
 
   .case-index a {
     min-block-size: 4.9rem;
-    gap: 0.35rem;
-    padding: 0.6rem 1.3rem 0.6rem 0.7rem;
+    gap: 0.28rem;
+    padding: 0.6rem 0.63rem;
   }
 
   .case-index a:first-child {
     grid-column: 1 / -1;
-    min-block-size: 3.8rem;
+    min-block-size: 4.35rem;
   }
 
-  .case-index span {
+  .case-index a:not(:first-child) strong {
+    font-weight: 400;
+  }
+
+  .case-index-action,
+  .case-index-result {
     font-size: 0.8125rem;
+    line-height: 1.28;
   }
 }
 
 @media (max-width: 22.5rem) {
   .case-index {
     grid-template-columns: 1fr;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
 
   .case-index a,
   .case-index a:first-child {
-    min-block-size: 3.45rem;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0.65rem;
-    padding-block: 0.45rem;
+    min-block-size: 3.65rem;
+    grid-template-columns: minmax(0, 0.68fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 0.18rem 0.65rem;
+    padding: 0.48rem 1.3rem 0.48rem 0.63rem;
   }
 
   .case-index strong {
-    flex: 0 1 49%;
+    grid-row: span 2;
+    align-self: center;
+    padding-inline-end: 0;
     font-size: 1.08rem;
-  }
-
-  .case-index span {
-    flex: 1;
   }
 
   .case-index a::after {
@@ -1320,6 +1350,11 @@ input {
   color: var(--case-quiet);
   font-size: 0.9375rem;
   line-height: 1.55;
+}
+
+.case-stage--action dd > strong,
+.case-stage--result dd > strong {
+  font-weight: 600;
 }
 
 .case-stage--result {
@@ -1558,49 +1593,85 @@ input {
       <div class="page-width">
         <div class="section-heading">
           <h2 id="cases-title">Избранные работы</h2>
-          <p>Девять обезличенных кейсов с результатами и интерактивными примерами.</p>
+          <p>Девять обезличенных работ с проверенным результатом.</p>
         </div>
         <nav class="case-index" aria-label="Перейти к кейсу">
-          <a href="#case-registration"><strong>Запись и лист ожидания</strong><span>Статус виден в той же вкладке</span></a>
-          <a href="#case-data"><strong>Данные в карточке</strong><span>Проверенное значение при сбое</span></a>
-          <a href="#case-navigation"><strong>Меню сайта</strong><span>Доступ ко всем разделам</span></a>
-          <a href="#case-ai"><strong>Команда ассистенту</strong><span>Точная отмена переноса</span></a>
-          <a href="#case-qr"><strong>Визитка по QR</strong><span>Быстрый переход к работам</span></a>
-          <a href="#case-preview"><strong>Превью в Telegram</strong><span>Портрет и текст из одной ссылки</span></a>
-          <a href="#case-knowledge"><strong>База знаний</strong><span>Один оригинал при повторе</span></a>
-          <a href="#case-remote"><strong>Удалённый доступ</strong><span>Вход при активном VPN</span></a>
-          <a href="#case-motion"><strong>Вертикальный ролик</strong><span>Готовый MP4 с озвучкой</span></a>
+          <a href="#case-registration">
+            <strong>Запись и лист ожидания</strong>
+            <span class="case-index-action">Свёл две формы в CRM</span>
+            <span class="case-index-result">Статус меняется в той же вкладке</span>
+          </a>
+          <a href="#case-knowledge">
+            <strong>База знаний</strong>
+            <span class="case-index-action">Связал каталог с файлами</span>
+            <span class="case-index-result">Один комплект при повторе</span>
+          </a>
+          <a href="#case-data">
+            <strong>Данные в карточке</strong>
+            <span class="case-index-action">Связал с источником</span>
+            <span class="case-index-result">В тесте данные сохранились</span>
+          </a>
+          <a href="#case-ai">
+            <strong>Команда ассистенту</strong>
+            <span class="case-index-action">Связал отмену с репликой</span>
+            <span class="case-index-result">Точная отмена в тесте</span>
+          </a>
+          <a href="#case-navigation">
+            <strong>Меню сайта</strong>
+            <span class="case-index-action">Настроил два вида меню</span>
+            <span class="case-index-result">Доступ ко всем разделам</span>
+          </a>
+          <a href="#case-remote">
+            <strong>Удалённый доступ</strong>
+            <span class="case-index-action">Задал маршрут к серверу</span>
+            <span class="case-index-result">Вход при активном VPN</span>
+          </a>
+          <a href="#case-qr">
+            <strong>Визитка по QR</strong>
+            <span class="case-index-action">Встроил кейсы в визитку</span>
+            <span class="case-index-result">Работы без второй загрузки</span>
+          </a>
+          <a href="#case-preview">
+            <strong>Превью в Telegram</strong>
+            <span class="case-index-action">Собрал обложку</span>
+            <span class="case-index-result">Портрет из одной ссылки</span>
+          </a>
+          <a href="#case-motion">
+            <strong>Вертикальный ролик</strong>
+            <span class="case-index-action">Собрал сцены и звук</span>
+            <span class="case-index-result">Готовый MP4</span>
+          </a>
         </nav>
         <div class="case-study case-study--featured" id="case-registration">
           <article class="case" aria-labelledby="registration-title">
             <p class="case-field">Регистрация и CRM</p>
-            <h3 id="registration-title">Запись с листом ожидания</h3>
+            <h3 id="registration-title">Запись и лист ожидания</h3>
             <dl class="case-evidence">
               <div class="case-stage">
                 <dt>Было</dt>
                 <dd>
-                  <strong>Запись через две формы</strong>
-                  <p>Нужно было учитывать заявки из обеих форм и показывать участнику, получил он место или попал в лист ожидания.</p>
+                  <strong>Две формы и один лимит мест</strong>
+                  <p>Заявки из обеих форм нужно было учитывать вместе и показывать каждому участнику его статус.</p>
                 </dd>
               </div>
-              <div class="case-stage">
+              <div class="case-stage case-stage--action">
                 <dt>Что сделал</dt>
                 <dd>
-                  <strong>Свёл заявки в один реестр</strong>
-                  <p>Связал обе формы с CRM и учётом мест. Страница участника получает статус из записи о его заявке.</p>
+                  <strong>Связал формы с CRM и учётом мест</strong>
+                  <p>Обе формы передают заявки в общий реестр. Страница участника получает статус из его записи.</p>
                 </dd>
               </div>
               <div class="case-stage case-stage--result">
                 <dt>Результат</dt>
                 <dd>
-                  <strong>Статус меняется в той же вкладке</strong>
-                  <p>В открытой вкладке участник видит свой статус. Как только место подтверждают, страница показывает подтверждение для той же заявки.</p>
+                  <strong>Статус меняется в открытой вкладке</strong>
+                  <p>Когда места заняты, участник видит лист ожидания. После подтверждения та же страница показывает, что место получено.</p>
                 </dd>
               </div>
             </dl>
             <aside class="case-proof" aria-label="Как проверил">
               <strong>Как проверил</strong>
-              <p>Провёл контрольные заявки через обе формы, сверил CRM и реестр. Подтвердил место и увидел новый статус в открытой вкладке.</p>
+              <p>Провёл заявки через обе формы, сверил CRM и реестр. Подтвердил место и увидел новый статус в открытой вкладке.</p>
             </aside>
             <div class="case-nav-actions">
               <a class="case-return" href="#cases">К списку кейсов</a>
@@ -1651,36 +1722,109 @@ input {
         </div>
 
         <div class="cases-grid">
-          <div class="case-study" id="case-data">
-            <article class="case" aria-labelledby="data-case-title">
-              <p class="case-field">Интеграция данных</p>
-              <h3 id="data-case-title">Корректные данные в карточке</h3>
+          <div class="case-study" id="case-knowledge">
+            <article class="case" aria-labelledby="knowledge-case-title">
+              <p class="case-field">Автоматизация и данные</p>
+              <h3 id="knowledge-case-title">Один оригинал при повторном сохранении</h3>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
                   <dd>
-                    <strong>Условия на сайте расходились с источником</strong>
-                    <p>У посетителя и поставщика были разные данные об одной позиции. Прежде чем обновлять страницу, нужно было сопоставить записи.</p>
+                    <strong>Два компьютера и один каталог</strong>
+                    <p>Результат нужно было находить с любого компьютера и безопасно сохранять повторно.</p>
                   </dd>
                 </div>
-                <div class="case-stage">
+                <div class="case-stage case-stage--action">
                   <dt>Что сделал</dt>
                   <dd>
-                    <strong>Привязал обновление к нужной карточке</strong>
-                    <p>Сопоставил поле поставщика с записью сайта. Перед обновлением добавил проверку, что ответ относится к нужной карточке.</p>
+                    <strong>Связал документ, карточку и запись</strong>
+                    <p>Присвоил результату постоянный идентификатор. При повторе система находит по нему запись, а общие обновления каталога выполняются по очереди.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
-                    <strong>На сайте появилось корректное значение</strong>
-                    <p>После обновления публичная карточка совпала с источником. В тесте сбоя на ней оставалось последнее подтверждённое значение.</p>
+                    <strong>Повтор сохранил один комплект</strong>
+                    <p>После контрольного запуска в каталоге были один оригинал и одна карточка. Результат открывался со второго компьютера.</p>
                   </dd>
                 </div>
               </dl>
               <aside class="case-proof" aria-label="Как проверил">
                 <strong>Как проверил</strong>
-                <p>Запустил обновление одной карточки и сверил опубликованное значение с поставщиком. Отдельно проверил, что при сбое сохраняются прежние данные.</p>
+                <p>Сверил контрольные суммы файлов из облака. Повторил сохранение, проверил список файлов и отдельно сверил каталог со второго компьютера.</p>
+              </aside>
+              <div class="case-nav-actions">
+                <a class="case-return" href="#cases">К списку кейсов</a>
+                <div class="share-control" data-share-control>
+                  <a class="share-action" href="#case-knowledge" data-share-link>Ссылка на кейс</a>
+                  <button class="share-action" type="button" data-share-copy aria-describedby="knowledge-case-title" hidden>Скопировать ссылку на кейс</button>
+                  <span class="share-feedback" data-share-feedback role="status"></span>
+                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс" readonly hidden>
+                </div>
+              </div>
+            </article>
+            <figure class="case-demo" data-case-demo data-demo-state="repeat">
+              <figcaption class="demo-caption"><strong>Что происходит при сохранении</strong></figcaption>
+              <fieldset class="demo-controls" hidden>
+                <legend>Выберите запуск</legend>
+                <div class="demo-options">
+                  <label class="demo-option">
+                    <input type="radio" name="knowledge-state" value="first"
+                      data-status="Запись появилась в каталоге" data-explanation="Оригинал сохраняется вместе с карточкой. Из каталога можно перейти к документу.">
+                    <span>Первое сохранение</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="knowledge-state" value="repeat" checked
+                      data-status="В каталоге один комплект файлов" data-explanation="Тот же идентификатор ведёт к уже сохранённому результату.">
+                    <span>Повторный запуск</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="demo-outcome" role="status" aria-atomic="true">
+                <p class="demo-status-text" data-demo-status>В каталоге один комплект файлов</p>
+                <p class="demo-explanation" data-demo-explanation>Тот же идентификатор ведёт к уже сохранённому результату.</p>
+                <dl class="demo-records" data-demo-view="first" hidden>
+                  <div><dt>Оригинал</dt><dd>Создан</dd></div>
+                  <div><dt>Карточка</dt><dd>Создана</dd></div>
+                </dl>
+                <dl class="demo-records" data-demo-view="repeat">
+                  <div><dt>Оригинал</dt><dd>Тот же файл</dd></div>
+                  <div><dt>Карточка</dt><dd>Та же запись</dd></div>
+                </dl>
+              </div>
+            </figure>
+          </div>
+
+          <div class="case-study" id="case-data">
+            <article class="case" aria-labelledby="data-case-title">
+              <p class="case-field">Интеграция данных</p>
+              <h3 id="data-case-title">Актуальные данные в карточке</h3>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>Расхождение с данными поставщика</strong>
+                    <p>На сайте показывалось другое значение для той же позиции.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--action">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Добавил проверку записи перед обновлением</strong>
+                    <p>Сопоставил поле поставщика с полем на сайте. Перед сохранением система проверяет, что ответ относится к нужной карточке.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>Карточка совпала с источником</strong>
+                    <p>На публичной странице появилось актуальное значение. В тесте сбоя карточка сохранила последнее подтверждённое значение.</p>
+                  </dd>
+                </div>
+              </dl>
+              <aside class="case-proof" aria-label="Как проверил">
+                <strong>Как проверил</strong>
+                <p>Обновил одну карточку и сравнил опубликованное значение с источником. Сохранение прежнего значения проверил отдельным тестом.</p>
               </aside>
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку кейсов</a>
@@ -1736,36 +1880,129 @@ input {
             </figure>
           </div>
 
-          <div class="case-study" id="case-navigation">
-            <article class="case" aria-labelledby="navigation-case-title">
-              <p class="case-field">Веб-интерфейс</p>
-              <h3 id="navigation-case-title">Меню на узком и широком экранах</h3>
+          <div class="case-study" id="case-ai">
+            <article class="case" aria-labelledby="ai-case-title">
+              <p class="case-field">ИИ и тестирование</p>
+              <h3 id="ai-case-title">Отмена нужного переноса в диалоге</h3>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
                   <dd>
-                    <strong>Часть разделов пропадала из меню</strong>
-                    <p>На части экранов пункты меню уходили из видимой области. При прокрутке кнопка связи смещалась относительно остальных ссылок.</p>
+                    <strong>Два переноса на одно время</strong>
+                    <p>Ассистенту нужно было понять, какую из двух записей пользователь просит отменить.</p>
                   </dd>
                 </div>
-                <div class="case-stage">
+                <div class="case-stage case-stage--action">
                   <dt>Что сделал</dt>
                   <dd>
-                    <strong>Настроил оба режима меню</strong>
-                    <p>Настроил компактное меню для узких экранов и открытые ссылки для широких. В обоих вариантах оставил тот же набор разделов.</p>
+                    <strong>Связал команду с конкретной репликой</strong>
+                    <p>Перед отменой ассистент сверяет ссылку на реплику, дату и предмет команды. Все три признака должны указывать на один перенос.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
-                    <strong>До разделов можно добраться в обоих режимах</strong>
-                    <p>На проверенных ширинах доступны все разделы. При прокрутке кнопка связи остаётся в одном ряду со ссылками.</p>
+                    <strong>На тестах отменялся выбранный перенос</strong>
+                    <p>Когда ссылка и содержание команды расходились, ассистент останавливался. Обе записи оставались в расписании.</p>
                   </dd>
                 </div>
               </dl>
               <aside class="case-proof" aria-label="Как проверил">
                 <strong>Как проверил</strong>
-                <p>Прошёл по меню на нескольких типах страниц и ширинах. Проверил ссылки мышью и клавиатурой, а шапку — при прокрутке.</p>
+                <p>Выполнил тесты с двумя ссылками на реплики и с противоречивой командой. На копии отдельно проверил восстановление исходного состояния.</p>
+              </aside>
+              <div class="case-nav-actions">
+                <a class="case-return" href="#cases">К списку кейсов</a>
+                <div class="share-control" data-share-control>
+                  <a class="share-action" href="#case-ai" data-share-link>Ссылка на кейс</a>
+                  <button class="share-action" type="button" data-share-copy aria-describedby="ai-case-title" hidden>Скопировать ссылку на кейс</button>
+                  <span class="share-feedback" data-share-feedback role="status"></span>
+                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс об ИИ-ассистенте" readonly hidden>
+                </div>
+              </div>
+            </article>
+
+            <figure class="case-demo ai-demo" data-case-demo data-demo-state="cancel-a">
+              <figcaption class="demo-caption">
+                <strong>Какой перенос отменится</strong>
+              </figcaption>
+              <p class="demo-context">Два переноса назначены на одно время.</p>
+              <fieldset class="demo-controls" hidden>
+                <legend>Ссылка в команде отмены</legend>
+                <div class="demo-options demo-options--three">
+                  <label class="demo-option">
+                    <input type="radio" name="cancellation-state" value="cancel-a" checked
+                      data-status="Отменён перенос А"
+                      data-explanation="Ссылка указывает на реплику о переносе А. Соседний срок сохраняется.">
+                    <span>Реплика А</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="cancellation-state" value="cancel-b"
+                      data-status="Отменён перенос Б"
+                      data-explanation="Ссылка указывает на реплику о переносе Б. Соседний срок сохраняется.">
+                    <span>Реплика Б</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="cancellation-state" value="conflict"
+                      data-status="Действие приостановлено"
+                      data-explanation="Ссылка противоречит дате или предмету команды. Оба переноса сохранены.">
+                    <span>Противоречие</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="demo-outcome" role="status" aria-atomic="true">
+                <p class="demo-outcome-label">Решение ассистента</p>
+                <p class="demo-status-text" data-demo-status>Отменён перенос А</p>
+                <p class="demo-explanation" data-demo-explanation>Ссылка указывает на реплику о переносе А. Соседний срок сохраняется.</p>
+                <dl class="demo-records" data-demo-view="cancel-a">
+                  <div><dt>Перенос А</dt><dd class="record-cancelled">Отменён</dd></div>
+                  <div><dt>Перенос Б</dt><dd>Сохранён</dd></div>
+                </dl>
+                <dl class="demo-records" data-demo-view="cancel-b" hidden>
+                  <div><dt>Перенос А</dt><dd>Сохранён</dd></div>
+                  <div><dt>Перенос Б</dt><dd class="record-cancelled">Отменён</dd></div>
+                </dl>
+                <dl class="demo-records" data-demo-view="conflict" hidden>
+                  <div><dt>Перенос А</dt><dd>Сохранён</dd></div>
+                  <div><dt>Перенос Б</dt><dd>Сохранён</dd></div>
+                </dl>
+              </div>
+              <noscript>
+                <p class="demo-explanation demo-fallback">При противоречивой ссылке оба переноса сохраняются.</p>
+              </noscript>
+            </figure>
+          </div>
+
+          <div class="case-study" id="case-navigation">
+            <article class="case" aria-labelledby="navigation-case-title">
+              <p class="case-field">Веб-интерфейс</p>
+              <h3 id="navigation-case-title">Меню на телефоне и компьютере</h3>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>Часть ссылок уходила из поля зрения</strong>
+                    <p>На некоторых ширинах пропадали разделы, а при прокрутке смещалась кнопка связи.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--action">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Настроил меню для двух размеров экрана</strong>
+                    <p>На узком экране ссылки собрал в компактное меню. На широком разместил их прямо в шапке.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>Все разделы доступны в обоих режимах</strong>
+                    <p>На проверенных ширинах ссылки доступны. Кнопка связи остаётся в одном ряду с меню при прокрутке.</p>
+                  </dd>
+                </div>
+              </dl>
+              <aside class="case-proof" aria-label="Как проверил">
+                <strong>Как проверил</strong>
+                <p>Проверил несколько типов страниц и размеров экрана. Прошёл по меню мышью и клавиатурой, затем сверил шапку при прокрутке.</p>
               </aside>
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку кейсов</a>
@@ -1831,128 +2068,109 @@ input {
             </figure>
           </div>
 
-          <div class="case-study" id="case-ai">
-            <article class="case" aria-labelledby="ai-case-title">
-              <p class="case-field">ИИ и тестирование</p>
-              <h3 id="ai-case-title">Точная отмена в диалоге</h3>
+          <div class="case-study" id="case-remote">
+            <article class="case" aria-labelledby="remote-case-title">
+              <p class="case-field">Инфраструктура</p>
+              <h3 id="remote-case-title">Удалённый рабочий стол при активном VPN</h3>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
                   <dd>
-                    <strong>Два переноса на одно время</strong>
-                    <p>В диалоге были две разные записи на одно время. По команде нужно было отменить одну конкретную встречу.</p>
+                    <strong>Соединение прерывалось до входа</strong>
+                    <p>При включённом VPN рабочий стол не открывался, а VPN был нужен для остальной работы.</p>
                   </dd>
                 </div>
-                <div class="case-stage">
+                <div class="case-stage case-stage--action">
                   <dt>Что сделал</dt>
                   <dd>
-                    <strong>Связал отмену с конкретной репликой</strong>
-                    <p>Перед отменой ассистент сверяет ссылку на реплику, дату и предмет команды. Все три признака должны указывать на один перенос.</p>
+                    <strong>Задал временный маршрут к одному серверу</strong>
+                    <p>Сравнил два пути подключения и нашёл этап, на котором обрывалось соединение. Для остального трафика оставил VPN активным.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
-                    <strong>На тестах отменялся выбранный перенос</strong>
-                    <p>В тестах отменялась только указанная запись. Если ссылка и содержание команды расходились, обе оставались в расписании.</p>
+                    <strong>Рабочий стол открылся при активном VPN</strong>
+                    <p>Удалось войти в рабочую сессию. Маршрут применили на время работы.</p>
                   </dd>
                 </div>
               </dl>
               <aside class="case-proof" aria-label="Как проверил">
                 <strong>Как проверил</strong>
-                <p>Повторил команду с двумя разными ссылками на реплики. Отдельно проверил противоречивую команду и восстановление исходного состояния на копии.</p>
+                <p>Сверил новый маршрут и ответ сервера. Подтвердил вход по экрану рабочего стола после авторизации.</p>
               </aside>
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку кейсов</a>
                 <div class="share-control" data-share-control>
-                  <a class="share-action" href="#case-ai" data-share-link>Ссылка на кейс</a>
-                  <button class="share-action" type="button" data-share-copy aria-describedby="ai-case-title" hidden>Скопировать ссылку на кейс</button>
+                  <a class="share-action" href="#case-remote" data-share-link>Ссылка на кейс</a>
+                  <button class="share-action" type="button" data-share-copy aria-describedby="remote-case-title" hidden>Скопировать ссылку на кейс</button>
                   <span class="share-feedback" data-share-feedback role="status"></span>
-                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс об ИИ-ассистенте" readonly hidden>
+                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс" readonly hidden>
                 </div>
               </div>
             </article>
-
-            <figure class="case-demo ai-demo" data-case-demo data-demo-state="cancel-a">
-              <figcaption class="demo-caption">
-                <strong>Какой перенос отменится</strong>
-              </figcaption>
-              <p class="demo-context">Два переноса назначены на одно время.</p>
+            <figure class="case-demo" data-case-demo data-demo-state="routed">
+              <figcaption class="demo-caption"><strong>Как изменилось подключение</strong></figcaption>
               <fieldset class="demo-controls" hidden>
-                <legend>Ссылка в команде отмены</legend>
-                <div class="demo-options demo-options--three">
+                <legend>Выберите маршрут</legend>
+                <div class="demo-options">
                   <label class="demo-option">
-                    <input type="radio" name="cancellation-state" value="cancel-a" checked
-                      data-status="Отменён перенос А"
-                      data-explanation="Ссылка указывает на реплику о переносе А. Соседний срок сохраняется.">
-                    <span>Реплика А</span>
+                    <input type="radio" name="remote-state" value="before"
+                      data-status="Подключение прерывалось" data-explanation="Клиент закрывал соединение до входа на рабочий стол.">
+                    <span>Исходный маршрут</span>
                   </label>
                   <label class="demo-option">
-                    <input type="radio" name="cancellation-state" value="cancel-b"
-                      data-status="Отменён перенос Б"
-                      data-explanation="Ссылка указывает на реплику о переносе Б. Соседний срок сохраняется.">
-                    <span>Реплика Б</span>
-                  </label>
-                  <label class="demo-option">
-                    <input type="radio" name="cancellation-state" value="conflict"
-                      data-status="Действие приостановлено"
-                      data-explanation="Ссылка противоречит дате или предмету команды. Оба переноса сохранены.">
-                    <span>Противоречие</span>
+                    <input type="radio" name="remote-state" value="routed" checked
+                      data-status="Рабочий стол открылся" data-explanation="Соединение с одним сервером прошло по временно заданному пути.">
+                    <span>Маршрут к серверу</span>
                   </label>
                 </div>
               </fieldset>
               <div class="demo-outcome" role="status" aria-atomic="true">
-                <p class="demo-outcome-label">Решение ассистента</p>
-                <p class="demo-status-text" data-demo-status>Отменён перенос А</p>
-                <p class="demo-explanation" data-demo-explanation>Ссылка указывает на реплику о переносе А. Соседний срок сохраняется.</p>
-                <dl class="demo-records" data-demo-view="cancel-a">
-                  <div><dt>Перенос А</dt><dd class="record-cancelled">Отменён</dd></div>
-                  <div><dt>Перенос Б</dt><dd>Сохранён</dd></div>
+                <p class="demo-status-text" data-demo-status>Рабочий стол открылся</p>
+                <p class="demo-explanation" data-demo-explanation>Соединение с одним сервером прошло по временно заданному пути.</p>
+                <dl class="demo-records" data-demo-view="before" hidden>
+                  <div><dt>VPN</dt><dd>Включён</dd></div>
+                  <div><dt>Рабочий стол</dt><dd>Не открылся</dd></div>
                 </dl>
-                <dl class="demo-records" data-demo-view="cancel-b" hidden>
-                  <div><dt>Перенос А</dt><dd>Сохранён</dd></div>
-                  <div><dt>Перенос Б</dt><dd class="record-cancelled">Отменён</dd></div>
-                </dl>
-                <dl class="demo-records" data-demo-view="conflict" hidden>
-                  <div><dt>Перенос А</dt><dd>Сохранён</dd></div>
-                  <div><dt>Перенос Б</dt><dd>Сохранён</dd></div>
+                <dl class="demo-records" data-demo-view="routed">
+                  <div><dt>VPN</dt><dd>Включён</dd></div>
+                  <div><dt>Рабочий стол</dt><dd>Вход подтверждён</dd></div>
                 </dl>
               </div>
-              <noscript>
-                <p class="demo-explanation demo-fallback">При противоречивой ссылке оба переноса сохраняются.</p>
-              </noscript>
             </figure>
           </div>
+
           <div class="case-study" id="case-qr">
             <article class="case" aria-labelledby="qr-case-title">
               <p class="case-field">Цифровая визитка</p>
-              <h3 id="qr-case-title">Быстрая визитка по QR</h3>
+              <h3 id="qr-case-title">Визитка и портфолио в одном открытии</h3>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
                   <dd>
-                    <strong>Путь к работам занимал несколько переходов</strong>
-                    <p>Первый QR открывал профиль сервиса. До работ посетитель доходил через дополнительную страницу, а на iPhone этот путь давал заметную паузу.</p>
+                    <strong>По пути к работам была пауза</strong>
+                    <p>Прежний код открывал профиль сервиса. Для просмотра работ требовался ещё один переход.</p>
                   </dd>
                 </div>
-                <div class="case-stage">
+                <div class="case-stage case-stage--action">
                   <dt>Что сделал</dt>
                   <dd>
-                    <strong>Собрал визитку и кейсы на одной странице</strong>
-                    <p>Сделал прямой QR и первый экран с портретом, главной кнопкой портфолио и способами связи. Работы загружаются вместе с визиткой.</p>
+                    <strong>Сделал прямой QR и встроил кейсы</strong>
+                    <p>Собрал портрет, контакты и работы на одной странице. На первом экране поставил кнопку портфолио.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
-                    <strong>Кейсы открываются прямо из визитки</strong>
-                    <p>«Портфолио» переносит к списку работ на той же странице. Telegram, почта и сохранение контакта доступны с первого экрана.</p>
+                    <strong>Кейсы открываются без второй загрузки</strong>
+                    <p>Кнопка «Портфолио» переносит к списку работ в уже открытом документе.</p>
                   </dd>
                 </div>
               </dl>
               <aside class="case-proof" aria-label="Как проверил">
                 <strong>Как проверил</strong>
-                <p>Проверил быстрый запуск по новому QR на iPhone. В браузере открыл список и отдельные кейсы с отключённой сетью в тестовой вкладке.</p>
+                <p>Проверил открытие по прямому QR на iPhone. Переходы по работам проверил в браузере с отключённой сетью в тестовой вкладке.</p>
               </aside>
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку кейсов</a>
@@ -2003,33 +2221,33 @@ input {
           <div class="case-study" id="case-preview">
             <article class="case" aria-labelledby="preview-case-title">
               <p class="case-field">Публикация и пересылка</p>
-              <h3 id="preview-case-title">Карточка ссылки в Telegram</h3>
+              <h3 id="preview-case-title">Портрет и описание в превью Telegram</h3>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
                   <dd>
-                    <strong>В чате была обычная ссылка</strong>
-                    <p>В тестовой пересылке было видно только адрес. Имя, род работы и портрет появлялись после перехода на сайт.</p>
+                    <strong>В сообщении был виден только адрес</strong>
+                    <p>Чтобы понять, чья это визитка, получателю приходилось открывать ссылку.</p>
                   </dd>
                 </div>
-                <div class="case-stage">
+                <div class="case-stage case-stage--action">
                   <dt>Что сделал</dt>
                   <dd>
-                    <strong>Подготовил карточку для Telegram</strong>
-                    <p>Собрал обложку с портретом. Прописал в данных страницы изображение, заголовок и короткое описание для превью ссылки.</p>
+                    <strong>Подготовил данные для предпросмотра</strong>
+                    <p>Собрал обложку с портретом и указал на странице изображение, заголовок и короткое описание.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
-                    <strong>Telegram собрал превью из одной ссылки</strong>
-                    <p>В тестовой пересылке Telegram сам показал портрет, заголовок и описание. Для этого хватило ссылки.</p>
+                    <strong>Telegram показал портрет прямо в чате</strong>
+                    <p>В тестовом сообщении из одной ссылки появились обложка, заголовок и описание.</p>
                   </dd>
                 </div>
               </dl>
               <aside class="case-proof" aria-label="Как проверил">
                 <strong>Как проверил</strong>
-                <p>Сверил обложку, которую отдаёт сайт, с карточкой в тестовом сообщении. После замены изображения отдельно проверил, какое превью Telegram ещё хранит.</p>
+                <p>Сравнил обложку на сайте с тестовым сообщением. После обновления проверил, какую версию превью продолжал показывать Telegram.</p>
               </aside>
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку кейсов</a>
@@ -2078,182 +2296,36 @@ input {
             </figure>
           </div>
 
-          <div class="case-study" id="case-knowledge">
-            <article class="case" aria-labelledby="knowledge-case-title">
-              <p class="case-field">Автоматизация и данные</p>
-              <h3 id="knowledge-case-title">База знаний без дублей</h3>
-              <dl class="case-evidence">
-                <div class="case-stage">
-                  <dt>Было</dt>
-                  <dd>
-                    <strong>Одна база для работы с двух компьютеров</strong>
-                    <p>Результаты нужно было сохранять в одном каталоге, находить с любого из двух компьютеров и безопасно повторять сохранение.</p>
-                  </dd>
-                </div>
-                <div class="case-stage">
-                  <dt>Что сделал</dt>
-                  <dd>
-                    <strong>Связал оригинал, карточку и запись в каталоге</strong>
-                    <p>Закрепил за результатом постоянный идентификатор. При повторном сохранении система ищет запись по нему. Запись в общий каталог выполняется по очереди.</p>
-                  </dd>
-                </div>
-                <div class="case-stage case-stage--result">
-                  <dt>Результат</dt>
-                  <dd>
-                    <strong>Повтор сохранил один комплект файлов</strong>
-                    <p>После контрольного запуска в каталоге остались один оригинал и одна карточка. Результат можно найти и открыть с другого компьютера.</p>
-                  </dd>
-                </div>
-              </dl>
-              <aside class="case-proof" aria-label="Как проверил">
-                <strong>Как проверил</strong>
-                <p>Скачал оригинал и карточку из облака и сверил их контрольные суммы. Повторил сохранение, проверил список файлов и отдельно сверил каталог со второго компьютера.</p>
-              </aside>
-              <div class="case-nav-actions">
-                <a class="case-return" href="#cases">К списку кейсов</a>
-                <div class="share-control" data-share-control>
-                  <a class="share-action" href="#case-knowledge" data-share-link>Ссылка на кейс</a>
-                  <button class="share-action" type="button" data-share-copy aria-describedby="knowledge-case-title" hidden>Скопировать ссылку на кейс</button>
-                  <span class="share-feedback" data-share-feedback role="status"></span>
-                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс" readonly hidden>
-                </div>
-              </div>
-            </article>
-            <figure class="case-demo" data-case-demo data-demo-state="repeat">
-              <figcaption class="demo-caption"><strong>Что происходит при сохранении</strong></figcaption>
-              <fieldset class="demo-controls" hidden>
-                <legend>Выберите запуск</legend>
-                <div class="demo-options">
-                  <label class="demo-option">
-                    <input type="radio" name="knowledge-state" value="first"
-                      data-status="Запись появилась в каталоге" data-explanation="Оригинал сохраняется вместе с карточкой. Из каталога можно перейти к документу.">
-                    <span>Первое сохранение</span>
-                  </label>
-                  <label class="demo-option">
-                    <input type="radio" name="knowledge-state" value="repeat" checked
-                      data-status="В каталоге один комплект файлов" data-explanation="Тот же идентификатор ведёт к уже сохранённому результату.">
-                    <span>Повторный запуск</span>
-                  </label>
-                </div>
-              </fieldset>
-              <div class="demo-outcome" role="status" aria-atomic="true">
-                <p class="demo-status-text" data-demo-status>В каталоге один комплект файлов</p>
-                <p class="demo-explanation" data-demo-explanation>Тот же идентификатор ведёт к уже сохранённому результату.</p>
-                <dl class="demo-records" data-demo-view="first" hidden>
-                  <div><dt>Оригинал</dt><dd>Создан</dd></div>
-                  <div><dt>Карточка</dt><dd>Создана</dd></div>
-                </dl>
-                <dl class="demo-records" data-demo-view="repeat">
-                  <div><dt>Оригинал</dt><dd>Тот же файл</dd></div>
-                  <div><dt>Карточка</dt><dd>Та же запись</dd></div>
-                </dl>
-              </div>
-            </figure>
-          </div>
-
-          <div class="case-study" id="case-remote">
-            <article class="case" aria-labelledby="remote-case-title">
-              <p class="case-field">Инфраструктура</p>
-              <h3 id="remote-case-title">Удалённый доступ при включённом VPN</h3>
-              <dl class="case-evidence">
-                <div class="case-stage">
-                  <dt>Было</dt>
-                  <dd>
-                    <strong>Подключение срывалось до рабочего стола</strong>
-                    <p>При включённом VPN удалённый рабочий стол не открывался. Нужно было восстановить вход и сохранить VPN для остальной работы.</p>
-                  </dd>
-                </div>
-                <div class="case-stage">
-                  <dt>Что сделал</dt>
-                  <dd>
-                    <strong>Сравнил маршруты и настроил временный доступ</strong>
-                    <p>Проверил, на каком этапе прерывается соединение. Задал временный маршрут к одному серверу и оставил VPN активным для остального трафика.</p>
-                  </dd>
-                </div>
-                <div class="case-stage case-stage--result">
-                  <dt>Результат</dt>
-                  <dd>
-                    <strong>Рабочий стол открылся после входа</strong>
-                    <p>Пользователь получил доступ к удалённой сессии при работающем VPN. Изменение применили на время работы.</p>
-                  </dd>
-                </div>
-              </dl>
-              <aside class="case-proof" aria-label="Как проверил">
-                <strong>Как проверил</strong>
-                <p>Сверил применённый маршрут, проверил ответ сервера и дошёл до рабочего стола после успешного входа.</p>
-              </aside>
-              <div class="case-nav-actions">
-                <a class="case-return" href="#cases">К списку кейсов</a>
-                <div class="share-control" data-share-control>
-                  <a class="share-action" href="#case-remote" data-share-link>Ссылка на кейс</a>
-                  <button class="share-action" type="button" data-share-copy aria-describedby="remote-case-title" hidden>Скопировать ссылку на кейс</button>
-                  <span class="share-feedback" data-share-feedback role="status"></span>
-                  <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс" readonly hidden>
-                </div>
-              </div>
-            </article>
-            <figure class="case-demo" data-case-demo data-demo-state="routed">
-              <figcaption class="demo-caption"><strong>Как изменилось подключение</strong></figcaption>
-              <fieldset class="demo-controls" hidden>
-                <legend>Выберите маршрут</legend>
-                <div class="demo-options">
-                  <label class="demo-option">
-                    <input type="radio" name="remote-state" value="before"
-                      data-status="Подключение прерывалось" data-explanation="Клиент закрывал соединение до входа на рабочий стол.">
-                    <span>Исходный маршрут</span>
-                  </label>
-                  <label class="demo-option">
-                    <input type="radio" name="remote-state" value="routed" checked
-                      data-status="Рабочий стол открылся" data-explanation="Соединение с одним сервером прошло по временно заданному пути.">
-                    <span>Маршрут к серверу</span>
-                  </label>
-                </div>
-              </fieldset>
-              <div class="demo-outcome" role="status" aria-atomic="true">
-                <p class="demo-status-text" data-demo-status>Рабочий стол открылся</p>
-                <p class="demo-explanation" data-demo-explanation>Соединение с одним сервером прошло по временно заданному пути.</p>
-                <dl class="demo-records" data-demo-view="before" hidden>
-                  <div><dt>VPN</dt><dd>Включён</dd></div>
-                  <div><dt>Рабочий стол</dt><dd>Не открылся</dd></div>
-                </dl>
-                <dl class="demo-records" data-demo-view="routed">
-                  <div><dt>VPN</dt><dd>Включён</dd></div>
-                  <div><dt>Рабочий стол</dt><dd>Вход подтверждён</dd></div>
-                </dl>
-              </div>
-            </figure>
-          </div>
-
           <div class="case-study" id="case-motion">
             <article class="case" aria-labelledby="motion-case-title">
               <p class="case-field">Видеопроизводство</p>
-              <h3 id="motion-case-title">Вертикальный ролик от сценария до MP4</h3>
+              <h3 id="motion-case-title">Вертикальный ролик с озвучкой и анимацией</h3>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
                   <dd>
-                    <strong>Сценарий для мобильного просмотра</strong>
-                    <p>Из готового текста нужно было сделать короткий вертикальный ролик с озвучкой, титрами и движением в кадре.</p>
+                    <strong>Готовый сценарий для короткого ролика</strong>
+                    <p>Нужен был вертикальный формат с озвучкой, титрами и движением в кадре.</p>
                   </dd>
                 </div>
-                <div class="case-stage">
+                <div class="case-stage case-stage--action">
                   <dt>Что сделал</dt>
                   <dd>
-                    <strong>Собрал сцены и синхронизировал их с голосом</strong>
-                    <p>Разложил сюжет на сцены, настроил покадровую анимацию и привязал титры к речи. Подготовил повторяемый экспорт из исходников.</p>
+                    <strong>Собрал анимацию в ритме озвучки</strong>
+                    <p>Разбил сюжет на сцены, настроил покадровое движение и привязал титры к репликам. Подготовил повторяемый экспорт из исходников.</p>
                   </dd>
                 </div>
                 <div class="case-stage case-stage--result">
                   <dt>Результат</dt>
                   <dd>
-                    <strong>Готовый 26-секундный пилот</strong>
-                    <p>Получился вертикальный MP4 1080 × 1920 с озвучкой и анимацией. Исходники позволяют изменить сцену и заново собрать ролик.</p>
+                    <strong>Готовый пилот длительностью 26 секунд</strong>
+                    <p>Собрал MP4 1080 × 1920 с озвучкой и анимацией. Из исходников можно отдельно поправить сцену и заново собрать видео.</p>
                   </dd>
                 </div>
               </dl>
               <aside class="case-proof" aria-label="Как проверил">
                 <strong>Как проверил</strong>
-                <p>Проверил читаемость титров и стыки сцен на выбранных кадрах. Сверил параметры экспорта и декодировал MP4 целиком.</p>
+                <p>Проверил титры и стыки сцен на выбранных кадрах. Сверил параметры файла и декодировал MP4 целиком.</p>
               </aside>
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку кейсов</a>
