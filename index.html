@@ -481,32 +481,9 @@ input {
   font-size: clamp(2.3rem, 4.5vw, 4.25rem);
 }
 
-.case-problem,
-.case-action,
-.case-result,
 .case-details p {
   color: var(--case-quiet);
   line-height: 1.55;
-}
-
-.case-problem,
-.case-action,
-.case-result {
-  margin-block-start: 1rem;
-}
-
-.case-action strong,
-.case-result strong {
-  display: block;
-  margin-block-end: 0.25rem;
-  color: var(--case-accent);
-  font-size: 0.9375rem;
-}
-
-.case-result {
-  padding: 0.85rem 1rem;
-  border-inline-start: 2px solid var(--case-accent);
-  background: var(--case-result-bg);
 }
 
 .case-details {
@@ -1208,6 +1185,133 @@ input {
     justify-content: center;
   }
 }
+
+.case-study .demo-caption strong {
+  font-size: clamp(1.45rem, 2.7vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.case-evidence {
+  margin-block-start: 1.25rem;
+  display: grid;
+}
+
+.case-stage {
+  display: grid;
+  grid-template-columns: minmax(5.4rem, 0.28fr) minmax(0, 1fr);
+  gap: 0.85rem;
+  padding: 0.95rem 0.25rem;
+  border-block-start: 1px solid var(--case-rule);
+}
+
+.case-stage dt {
+  color: var(--case-accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+}
+
+.case-stage dd > strong {
+  display: block;
+  font: 400 clamp(1.2rem, 2vw, 1.48rem)/1.16 var(--serif);
+}
+
+.case-stage dd > p {
+  margin-block-start: 0.36rem;
+  color: var(--case-quiet);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.case-stage--result {
+  padding-inline: 0.85rem;
+  border-inline-start: 2px solid var(--case-accent);
+  background: var(--case-result-bg);
+}
+
+.case-mock {
+  margin-block-start: 0.9rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-light);
+  color: var(--ink);
+}
+
+.mock-identifier,
+.mock-url {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.mock-draft {
+  padding-block: 0.7rem 0.2rem;
+  color: var(--quiet);
+}
+
+.mock-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0;
+  margin-block-start: 0.55rem;
+  list-style: none;
+}
+
+.mock-actions li {
+  padding: 0.46rem 0.5rem;
+  border: 1px solid var(--rule);
+  background: var(--stone);
+  font-size: 0.8125rem;
+}
+
+.mock-actions li:first-child {
+  grid-column: 1 / -1;
+  background: var(--graphite);
+  border-color: var(--graphite);
+  color: var(--ivory);
+  font-weight: 650;
+}
+
+.mock-url {
+  color: var(--bronze);
+  overflow-wrap: anywhere;
+}
+
+.mock-preview {
+  margin-block-start: 0.45rem;
+  border: 1px solid var(--rule);
+}
+
+.mock-preview-art {
+  padding: 1.3rem 0.7rem;
+  background: linear-gradient(125deg, var(--graphite), #3c382b);
+  color: var(--gold);
+  font: 400 1.12rem/1.2 var(--serif);
+}
+
+.mock-preview-copy {
+  padding: 0.65rem 0.7rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.mock-preview-copy p {
+  color: var(--quiet);
+  margin-block-start: 0.2rem;
+}
+
+@media (max-width: 29rem) {
+  .case-stage {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+    padding-block: 0.75rem;
+  }
+
+  .mock-actions {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 <body id="top">
@@ -1281,7 +1385,7 @@ input {
       <div class="page-width">
         <div class="section-heading">
           <h2 id="cases-title">Избранные работы</h2>
-          <p>Шесть работ с понятной задачей, моим вкладом и результатом. Выберите пример, чтобы посмотреть детали.</p>
+          <p>Шесть обезличенных работ. В каждой видно, с чего началась задача, что я сделал и какой результат проверил.</p>
         </div>
         <nav class="case-index" aria-label="Перейти к кейсу">
           <a href="#case-registration"><strong>Запись и лист ожидания</strong><span>Статус меняется в открытой вкладке</span></a>
@@ -1292,12 +1396,32 @@ input {
           <a href="#case-preview"><strong>Превью в Telegram</strong><span>Портрет и текст в карточке ссылки</span></a>
         </nav>
         <div class="case-study case-study--featured" id="case-registration">
-          <article class="case">
+          <article class="case" aria-labelledby="registration-title">
             <p class="case-field">Регистрация и CRM</p>
             <h3 id="registration-title">Запись с листом ожидания</h3>
-            <p class="case-problem">Запись шла через две формы. Организаторам нужен был единый список, а участникам понятный статус заявки.</p>
-            <p class="case-action"><strong>Что сделал</strong> Связал формы с CRM и учётом мест. Страница подтверждения получает статус из общего реестра.</p>
-            <p class="case-result"><strong>Результат</strong> Когда места заканчиваются, участник сразу видит лист ожидания. После подтверждения статус меняется в той же вкладке.</p>
+            <dl class="case-evidence">
+              <div class="case-stage">
+                <dt>Было</dt>
+                <dd>
+                  <strong>Запись через две формы</strong>
+                  <p>Заявки нужно было учитывать в одном списке, а каждому участнику сразу показывать его статус.</p>
+                </dd>
+              </div>
+              <div class="case-stage">
+                <dt>Что сделал</dt>
+                <dd>
+                  <strong>Свёл заявки в один реестр</strong>
+                  <p>Связал обе формы с CRM и учётом мест. Страница подтверждения получает статус из общей записи.</p>
+                </dd>
+              </div>
+              <div class="case-stage case-stage--result">
+                <dt>Результат</dt>
+                <dd>
+                  <strong>Статус меняется в той же вкладке</strong>
+                  <p>Если места закончились, участник видит лист ожидания. После подтверждения той же заявки страница показывает, что место получено.</p>
+                </dd>
+              </div>
+            </dl>
             <details class="case-details">
               <summary>Обе формы и смена статуса</summary>
               <p>Провёл контрольные заявки через обе формы и сверил записи в CRM и реестре. После подтверждения места проверил, что статус обновился в той же вкладке.</p>
@@ -1349,12 +1473,32 @@ input {
 
         <div class="cases-grid">
           <div class="case-study" id="case-data">
-            <article class="case">
+            <article class="case" aria-labelledby="data-case-title">
               <p class="case-field">Интеграция данных</p>
               <h3 id="data-case-title">Корректные данные в карточке</h3>
-              <p class="case-problem">Условия на сайте отличались от данных поставщика. Нужно было обновлять ровно ту карточку, к которой относится ответ.</p>
-              <p class="case-action"><strong>Что сделал</strong> Сопоставил поля поставщика с нужной карточкой и добавил проверку ответа перед обновлением.</p>
-              <p class="case-result"><strong>Результат</strong> На сайте появилось корректное значение. При сбое источника в тесте отображались последние подтверждённые данные.</p>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>Условия на сайте расходились с источником</strong>
+                    <p>На странице отображалось значение, которое отличалось от актуальных данных поставщика.</p>
+                  </dd>
+                </div>
+                <div class="case-stage">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Привязал обновление к нужной карточке</strong>
+                    <p>Сопоставил поле поставщика с записью сайта и проверял, к какой карточке относится полученный ответ.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>На сайте появилось корректное значение</strong>
+                    <p>В отдельном тесте при недоступном источнике карточка показывала последнее подтверждённое значение.</p>
+                  </dd>
+                </div>
+              </dl>
               <details class="case-details">
                 <summary>Сверка карточки и тест сбоя</summary>
                 <p>Точечно запустил обновление и сверил значение на публичной странице. Сохранение прежних данных при сбое проверил отдельными тестами.</p>
@@ -1411,12 +1555,32 @@ input {
           </div>
 
           <div class="case-study" id="case-navigation">
-            <article class="case">
+            <article class="case" aria-labelledby="navigation-case-title">
               <p class="case-field">Веб-интерфейс</p>
               <h3 id="navigation-case-title">Меню на узком и широком экранах</h3>
-              <p class="case-problem">На некоторых ширинах часть разделов пропадала из меню, а кнопка связи смещалась при прокрутке.</p>
-              <p class="case-action"><strong>Что сделал</strong> Доработал шапку и раскрытие мобильного меню. Проверил смену ширины, прокрутку и навигацию с клавиатуры.</p>
-              <p class="case-result"><strong>Результат</strong> На проверенных размерах все разделы доступны. Кнопка связи сохраняет положение при прокрутке.</p>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>Часть разделов пропадала из меню</strong>
+                    <p>На некоторых ширинах пользователи теряли пункты навигации. При прокрутке смещалась кнопка связи.</p>
+                  </dd>
+                </div>
+                <div class="case-stage">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Настроил оба режима меню</strong>
+                    <p>Доработал шапку и переключение между мобильным и широким меню. Проверил переходы и работу с клавиатуры.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>До разделов можно добраться в обоих режимах</strong>
+                    <p>На проверенных ширинах все пункты доступны. Кнопка связи выровнена со ссылками при прокрутке.</p>
+                  </dd>
+                </div>
+              </dl>
               <details class="case-details">
                 <summary>Ширина, прокрутка и клавиатура</summary>
                 <p>Проверил несколько типов страниц, варианты ширины экрана, прокрутку и управление с клавиатуры.</p>
@@ -1483,12 +1647,32 @@ input {
           </div>
 
           <div class="case-study" id="case-ai">
-            <article class="case">
+            <article class="case" aria-labelledby="ai-case-title">
               <p class="case-field">ИИ и тестирование</p>
               <h3 id="ai-case-title">Точная отмена в диалоге</h3>
-              <p class="case-problem">Два переноса были назначены на одно время. Команда отмены должна была относиться к конкретной встрече.</p>
-              <p class="case-action"><strong>Что сделал</strong> Связал команду с нужной репликой и проверял дату и предмет переноса перед действием.</p>
-              <p class="case-result"><strong>Результат</strong> На тестовой копии отменялся выбранный перенос. При противоречии действие приостанавливалось, обе записи сохранялись.</p>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>Два переноса на одно время</strong>
+                    <p>Ассистенту нужно было понять, какую именно встречу имеет в виду команда отмены.</p>
+                  </dd>
+                </div>
+                <div class="case-stage">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Связал отмену с конкретной репликой</strong>
+                    <p>Перед действием ассистент проверял, к какому переносу относятся указанная дата и предмет команды.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>На тестах отменялся выбранный перенос</strong>
+                    <p>Когда данные команды расходились, ассистент приостанавливал действие и сохранял обе записи.</p>
+                  </dd>
+                </div>
+              </dl>
               <details class="case-details">
                 <summary>Две реплики и противоречие</summary>
                 <p>Сравнил два теста, в которых менялась только ссылка на реплику. Отдельно проверил противоречивую ссылку и восстановление исходной версии на копии.</p>
@@ -1552,12 +1736,32 @@ input {
             </figure>
           </div>
           <div class="case-study" id="case-qr">
-            <article class="case">
+            <article class="case" aria-labelledby="qr-case-title">
               <p class="case-field">Цифровая визитка</p>
               <h3 id="qr-case-title">Контакт из печатного QR</h3>
-              <p class="case-problem">Визитки уже напечатали. По тому же QR человек должен был быстро открыть работы, написать или сохранить контакт.</p>
-              <p class="case-action"><strong>Что сделал</strong> Обновил страницу за QR. Портфолио поставил первой кнопкой, а Telegram и сохранение контакта собрал рядом.</p>
-              <p class="case-result"><strong>Результат</strong> Печатный QR открывает актуальный профиль. На проверенных мобильных размерах все три действия видны на первом экране.</p>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>Печатный QR вёл в черновик профиля</strong>
+                    <p>Карты уже были напечатаны. Посетителю по тому же коду нужны были работы и способы связи.</p>
+                  </dd>
+                </div>
+                <div class="case-stage">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Собрал три действия на первом экране</strong>
+                    <p>Поставил портфолио первой кнопкой. Рядом разместил Telegram и сохранение контакта с полным именем и двумя ссылками.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>Та же карта открывает актуальную визитку</strong>
+                    <p>После сканирования посетитель сразу видит портфолио, Telegram и сохранение контакта.</p>
+                  </dd>
+                </div>
+              </dl>
               <details class="case-details">
                 <summary>Как проверил переход</summary>
                 <p>Открыл страницу по напечатанному QR, проверил назначения трёх кнопок и сверил опубликованный файл контакта.</p>
@@ -1569,27 +1773,69 @@ input {
                 <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о визитке" readonly hidden>
               </div>
             </article>
-            <figure class="case-demo">
-              <figcaption class="demo-caption"><strong>Что открывается после сканирования</strong></figcaption>
-              <div class="demo-outcome">
-                <p class="demo-outcome-label">Печатный QR</p>
-                <p class="demo-status-text">Один экран, три действия</p>
-                <dl class="demo-records">
-                  <div><dt>Портфолио</dt><dd>Кейсы и демонстрации</dd></div>
-                  <div><dt>Telegram</dt><dd>Чат с владельцем</dd></div>
-                  <div><dt>Контакт</dt><dd>Имя и две ссылки</dd></div>
-                </dl>
+            <figure class="case-demo" data-case-demo data-demo-state="ready">
+              <figcaption class="demo-caption"><strong>Страница до и после</strong></figcaption>
+              <fieldset class="demo-controls" hidden>
+                <legend>Вид после сканирования</legend>
+                <div class="demo-options">
+                  <label class="demo-option">
+                    <input type="radio" name="qr-card-state" value="draft"
+                      data-status="Черновой профиль" data-explanation="По коду открывается общая страница профиля.">
+                    <span>До настройки</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="qr-card-state" value="ready" checked
+                      data-status="Готовая визитка" data-explanation="Посетитель видит работы и выбирает, как связаться.">
+                    <span>После настройки</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="demo-outcome" role="status" aria-atomic="true">
+                <p class="demo-status-text" data-demo-status>Готовая визитка</p>
+                <p class="demo-explanation" data-demo-explanation>Посетитель видит работы и выбирает, как связаться.</p>
+                <div class="case-mock" data-demo-view="draft" hidden>
+                  <p class="mock-identifier">Профиль</p>
+                  <p class="mock-draft">Без имени</p>
+                </div>
+                <div class="case-mock" data-demo-view="ready">
+                  <p class="mock-identifier">Профиль · QR</p>
+                  <ul class="mock-actions" role="list">
+                    <li>Открыть портфолио</li>
+                    <li>Написать</li>
+                    <li>Сохранить контакт</li>
+                  </ul>
+                </div>
               </div>
             </figure>
           </div>
 
           <div class="case-study" id="case-preview">
-            <article class="case">
+            <article class="case" aria-labelledby="preview-case-title">
               <p class="case-field">Публикация и пересылка</p>
               <h3 id="preview-case-title">Карточка ссылки в Telegram</h3>
-              <p class="case-problem">Портфолио пересылают без пояснений. Получателю нужно увидеть, кто автор и что он найдёт по ссылке.</p>
-              <p class="case-action"><strong>Что сделал</strong> Подготовил портрет, заголовок и описание для предпросмотра. Добавил действие «Поделиться в Telegram».</p>
-              <p class="case-result"><strong>Результат</strong> В тестовом сообщении Telegram собрал карточку с портретом и описанием из одной ссылки.</p>
+              <dl class="case-evidence">
+                <div class="case-stage">
+                  <dt>Было</dt>
+                  <dd>
+                    <strong>В чате была обычная ссылка</strong>
+                    <p>В тестовой пересылке визитки получатель видел адрес. Чтобы узнать, чей это профиль, нужно было открыть страницу.</p>
+                  </dd>
+                </div>
+                <div class="case-stage">
+                  <dt>Что сделал</dt>
+                  <dd>
+                    <strong>Подготовил карточку для Telegram</strong>
+                    <p>Собрал обложку с портретом и указал на странице, что показать в заголовке и описании.</p>
+                  </dd>
+                </div>
+                <div class="case-stage case-stage--result">
+                  <dt>Результат</dt>
+                  <dd>
+                    <strong>Telegram собрал превью из одной ссылки</strong>
+                    <p>В тестовом сообщении отобразились обложка, заголовок и описание. Получатель видит контекст прямо в чате.</p>
+                  </dd>
+                </div>
+              </dl>
               <details class="case-details">
                 <summary>Что увидел получатель</summary>
                 <p>Отдельно проверил обложку на сайте и в сообщении. После обновления файла Telegram ещё показывал сохранённую версию предпросмотра.</p>
@@ -1601,16 +1847,39 @@ input {
                 <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о превью" readonly hidden>
               </div>
             </article>
-            <figure class="case-demo">
-              <figcaption class="demo-caption"><strong>Состав карточки ссылки</strong></figcaption>
-              <div class="demo-outcome">
-                <p class="demo-outcome-label">Портфолио в сообщении</p>
-                <p class="demo-status-text">Портрет и описание</p>
-                <dl class="demo-records">
-                  <div><dt>Обложка</dt><dd>Фото автора</dd></div>
-                  <div><dt>Заголовок</dt><dd>Имя и направление работы</dd></div>
-                  <div><dt>Описание</dt><dd>Что есть в портфолио</dd></div>
-                </dl>
+            <figure class="case-demo" data-case-demo data-demo-state="rich">
+              <figcaption class="demo-caption"><strong>Что видит получатель</strong></figcaption>
+              <fieldset class="demo-controls" hidden>
+                <legend>Вид сообщения</legend>
+                <div class="demo-options">
+                  <label class="demo-option">
+                    <input type="radio" name="preview-link-state" value="plain"
+                      data-status="Обычный адрес" data-explanation="Контекст становится виден после перехода.">
+                    <span>Обычная ссылка</span>
+                  </label>
+                  <label class="demo-option">
+                    <input type="radio" name="preview-link-state" value="rich" checked
+                      data-status="Карточка ссылки" data-explanation="Обложка и описание видны прямо в сообщении.">
+                    <span>С предпросмотром</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="demo-outcome" role="status" aria-atomic="true">
+                <p class="demo-status-text" data-demo-status>Карточка ссылки</p>
+                <p class="demo-explanation" data-demo-explanation>Обложка и описание видны прямо в сообщении.</p>
+                <div class="case-mock link-mock" data-demo-view="plain" hidden>
+                  <p class="mock-url">example.org/portfolio</p>
+                </div>
+                <div class="case-mock link-mock" data-demo-view="rich">
+                  <p class="mock-url">example.org/portfolio</p>
+                  <div class="mock-preview">
+                    <div class="mock-preview-art">Обложка с портретом</div>
+                    <div class="mock-preview-copy">
+                      <strong>Портфолио специалиста</strong>
+                      <p>Работы, результаты и способы связи</p>
+                    </div>
+                  </div>
+                </div>
               </div>
             </figure>
           </div>
