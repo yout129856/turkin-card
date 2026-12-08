@@ -2798,6 +2798,55 @@ input {
 .quick-card > .early-email + .quick-lead { margin-block-start: 0.25rem; }
 .case-header-contact { border-block-start: 1px solid var(--dark-rule); }
 .case-contact-methods { display: grid; min-inline-size: 0; }
+
+.registration-demo .demo-caption strong {
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  line-height: 1.07;
+}
+
+.registration-demo .demo-caption span {
+  display: block;
+  margin-block-start: 0.3rem;
+  color: var(--demo-quiet);
+  font-size: 0.8125rem;
+}
+
+.registration-flow .diagram-forms li {
+  border-radius: 0.2rem;
+  font-size: 0.875rem;
+}
+
+.registration-ledger {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1px solid var(--demo-rule);
+  background: var(--graphite);
+}
+
+.registration-ledger caption {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--demo-rule);
+  border-block-end: 0;
+  background: var(--option-fill);
+  color: var(--gold);
+  font-weight: 650;
+  text-align: start;
+}
+
+.registration-ledger th,
+.registration-ledger td {
+  padding: 0.43rem 0.65rem;
+  border-block-start: 1px solid var(--demo-rule);
+  font-size: 0.875rem;
+}
+
+.registration-ledger th { inline-size: 41%; font-weight: 600; text-align: start; }
+.registration-ledger td { color: var(--demo-quiet); text-align: end; }
+.registration-tracked { background: var(--option-fill); }
+.registration-tracked th { color: var(--gold); }
+.registration-demo .demo-controls { margin-block-start: 0.9rem; }
+.registration-demo .registration-ticket { margin-block-start: 0.72rem; }
   </style>
 </head>
 <body id="top">
@@ -2851,7 +2900,7 @@ input {
           <a href="#case-registration" class="case-index-featured">
             <span class="case-index-action">Заявки</span>
             <strong>Запись и лист ожидания</strong>
-            <span class="case-index-result">Две формы, один список участников</span>
+            <span class="case-index-result">Две формы, один список заявок</span>
           </a>
           <a href="#case-data" class="case-index-featured">
             <span class="case-index-action">Сайт</span>
@@ -2926,18 +2975,35 @@ input {
               </div>
               <h3 id="registration-title">Запись и лист ожидания</h3>
               <dl class="case-highlights">
-                <div><dt>Задача</dt><dd>Места делили между заявками из двух форм.</dd></div>
-                <div><dt>Что сделал</dt><dd>Свёл заявки в список и связал его со страницей записи.</dd></div>
-                <div><dt>Что получилось</dt><dd>В открытой вкладке появилось подтверждение записи.</dd></div>
+                <div><dt>Задача</dt><dd>У двух форм был общий лимит мест.</dd></div>
+                <div><dt>Что сделал</dt><dd>Свёл заявки в один список и связал его со страницей участника.</dd></div>
+                <div><dt>Что получилось</dt><dd>Участник увидел «Запись подтверждена» в той же вкладке.</dd></div>
               </dl>
             </header>
 
             <figure id="demo-registration" tabindex="-1" class="case-demo registration-demo" data-registration-demo data-registration-state="waiting">
               <figcaption class="demo-caption">
-                <strong>Запись глазами участника</strong>
+                <strong>От заявки до места</strong>
+                <span>Обезличенный пример</span>
               </figcaption>
+              <div class="case-diagram registration-flow">
+                <ul class="diagram-forms diagram-forms--merge" role="list" aria-label="Откуда пришли заявки">
+                  <li>Форма А</li>
+                  <li>Форма Б</li>
+                </ul>
+                <table class="registration-ledger">
+                  <caption>Общий список заявок</caption>
+                  <tbody>
+                    <tr><th scope="row">Заявка А</th><td>Подтверждена</td></tr>
+                    <tr class="registration-tracked">
+                      <th scope="row">Заявка Б</th>
+                      <td><span data-demo-view="waiting">В ожидании</span><span data-demo-view="confirmed" hidden>Подтверждена</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               <fieldset class="demo-controls" hidden>
-                <legend>Посмотрите, как меняется статус</legend>
+                <legend>Что происходит с заявкой Б</legend>
                 <div class="demo-options">
                   <label class="demo-option">
                     <input type="radio" name="registration-state" value="waiting" checked
@@ -2954,7 +3020,7 @@ input {
                 </div>
               </fieldset>
               <div class="demo-outcome registration-ticket" role="status" aria-atomic="true">
-                <p class="demo-outcome-label">Страница участника</p>
+                <p class="demo-outcome-label">Страница участника · заявка Б</p>
                 <p class="demo-status-text" data-demo-status>В листе ожидания</p>
                 <p class="demo-explanation" data-demo-explanation>Заявка принята. Место пока не выделено.</p>
               </div>
