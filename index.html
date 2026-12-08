@@ -44,10 +44,11 @@
   --focus: #744718;
   --serif: Georgia, "Times New Roman", serif;
   --sans: system-ui, "Segoe UI", sans-serif;
-  --measure: 76rem;
-  --gutter: clamp(1rem, 4.7vw, 4.5rem);
+  --measure: 72rem;
+  --gutter: clamp(1rem, 4vw, 4rem);
   --section-space: clamp(3.5rem, 8.4vw, 7.25rem);
-  --header-height: 4.5rem;
+  --header-height: 4.25rem;
+  --anchor-offset: 0.8rem;
 }
 
 * {
@@ -99,8 +100,21 @@ input {
   outline-offset: 4px;
 }
 
-:where(main, #expertise, #cases, #contact, .case-study) {
-  scroll-margin-block-start: calc(var(--header-height) + 1rem);
+#main,
+#cases,
+#contact,
+.case-study {
+  scroll-margin-block-start: var(--anchor-offset);
+}
+
+#contact:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+}
+
+.case-study:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 4px;
 }
 
 .page-width {
@@ -208,11 +222,12 @@ input {
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   grid-template-areas: "intro portrait" "details portrait";
-  align-items: center;
-  column-gap: clamp(2.8rem, 6vw, 6.5rem);
-  padding-block: clamp(3.75rem, 7.5vw, 7.25rem);
+  align-content: center;
+  column-gap: clamp(2rem, 5.4vw, 5.25rem);
+  padding-block: clamp(2.7rem, 5.1vw, 4.5rem);
 }
 
 .hero-intro {
@@ -225,18 +240,23 @@ input {
   align-self: start;
 }
 
-.hero .button-primary {
-  gap: 0.7rem;
+.hero .button-primary,
+.quick-actions .button-primary {
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: start;
 }
 
-.hero .button-primary::after {
+.hero .button-primary::after,
+.quick-actions .button-primary::after {
   content: "";
   inline-size: 0.45rem;
   block-size: 0.45rem;
   flex: none;
+  margin-inline-end: 0.12rem;
   border: solid currentColor;
-  border-width: 1.5px 1.5px 0 0;
-  transform: rotate(45deg);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.12rem) rotate(45deg);
 }
 
 .identity {
@@ -255,10 +275,10 @@ input {
 }
 
 .hero h1 {
-  margin-block-start: 1.25rem;
-  font-size: clamp(2.5rem, 5.8vw, 5.35rem);
-  letter-spacing: -0.041em;
-  line-height: 1.00;
+  margin-block-start: 0.85rem;
+  font-size: clamp(2.5rem, 5.35vw, 4.65rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .hero h1 span {
@@ -278,16 +298,17 @@ input {
 .intro-tasks li::marker { color: var(--gold); }
 
 .hero .intro-tasks {
-  margin-block: 1.3rem 1.6rem;
+  margin-block: 1.15rem 1.45rem;
   font-size: clamp(1rem, 1.38vw, 1.125rem);
 }
 
 .portrait {
   grid-area: portrait;
   position: relative;
+  align-self: center;
   justify-self: end;
-  inline-size: min(100%, 24.5rem);
-  padding: 0.75rem;
+  inline-size: min(100%, 20.25rem);
+  padding: 0.5rem;
   border: 1px solid #7d725c;
 }
 
@@ -333,7 +354,7 @@ input {
   justify-content: center;
   padding: 0.7rem 1.15rem;
   border: 1px solid transparent;
-  border-radius: 0.15rem;
+  border-radius: 0.32rem;
   font-size: 0.9375rem;
   font-weight: 650;
   line-height: 1.35;
@@ -427,7 +448,7 @@ input {
 }
 
 #expertise {
-  scroll-margin-block-start: calc(var(--header-height) + 3.2rem);
+  scroll-margin-block-start: var(--anchor-offset);
 }
 
 .expertise-list {
@@ -456,7 +477,6 @@ input {
 }
 
 .expertise-cases,
-.case-index,
 .workflow-list,
 .nav-example-links {
   padding: 0;
@@ -476,15 +496,7 @@ input {
   border-block-end: 1px solid var(--rule);
 }
 
-.case-index {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin-block-start: 0.5rem;
-}
-
 .expertise-cases a,
-.case-index a,
 .share-action,
 .site-footer a {
   display: inline-flex;
@@ -518,35 +530,25 @@ input {
 }
 
 .expertise-cases a:hover,
-.case-index a:hover,
 .share-action:hover,
 .site-footer a:hover {
   text-decoration-thickness: 2px;
 }
 
 .cases {
+  padding-block-start: clamp(2rem, 5.25vw, 4.6rem);
   border-block: 1px solid var(--rule);
-  background: var(--stone);
-}
-
-.case-index {
-  margin-block: 1.6rem 1.25rem;
-  padding-block-start: 0.25rem;
-  border-block-start: 1px solid var(--rule);
-}
-
-.case-index a {
-  color: var(--ink);
+  background: var(--paper);
 }
 
 .case-study--featured {
-  padding: clamp(1.75rem, 5.3vw, 4.6rem);
+  padding: clamp(1rem, 3vw, 2.75rem);
   border: 1px solid var(--dark-rule);
   background-image: linear-gradient(135deg, #252920, var(--graphite) 64%);
 }
 
 .cases-grid .case-study {
-  padding-block: clamp(2.6rem, 5.9vw, 5.3rem);
+  padding-block: clamp(1.8rem, 4.25vw, 3.75rem);
   border-block-end: 1px solid var(--rule);
 }
 
@@ -735,6 +737,7 @@ input {
 }
 
 .case-next {
+  --focus: #f2d5a3;
   display: grid;
   grid-column: 1 / -1;
   align-items: center;
@@ -1416,6 +1419,8 @@ input {
   overflow-wrap: anywhere;
 }
 
+.contact-actions { min-inline-size: 0; }
+
 .contact-sharing {
   display: flex;
   flex-wrap: wrap;
@@ -1447,15 +1452,6 @@ input {
 }
 
 @media (max-width: 56rem) {
-  .hero-layout {
-    gap: 2.3rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(3.1rem, 7.2vw, 4.1rem);
-  }
-
-  .hero-layout,
   .case {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   }
@@ -1483,10 +1479,6 @@ input {
     position: relative;
   }
 
-  :where(main, #expertise, #cases, #contact, .case-study) {
-    scroll-margin-block-start: 1rem;
-  }
-
   .site-nav {
     gap: 0 clamp(0.6rem, 4vw, 1.45rem);
   }
@@ -1495,28 +1487,10 @@ input {
     font-size: 0.875rem;
   }
 
-  .hero-layout,
   .case,
   .workflow-layout,
   .expertise-list {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero-layout {
-    gap: 1.8rem;
-    padding-block: clamp(2.7rem, 9vw, 4.5rem);
-  }
-
-  .hero h1 {
-    margin-block-start: 0.9rem;
-    font-size: clamp(2.7rem, 10.7vw, 4.75rem);
-    line-height: 0.91;
-  }
-
-  .portrait {
-    justify-self: start;
-    inline-size: min(100%, 19rem);
-    padding: 0.56rem;
   }
 
   .actions .button {
@@ -1538,10 +1512,6 @@ input {
 
   .case-comparison {
     scroll-margin-block-start: 1rem;
-  }
-
-  .case-study--featured {
-    padding: clamp(14px, 4vw, 24px);
   }
 
   .case-demo {
@@ -1603,7 +1573,6 @@ input {
   }
 }
 
-/* The case index pairs each topic with its demonstrated outcome. */
 :where(h1, h2, h3) {
   font-weight: 400;
   line-height: 1.08;
@@ -1613,165 +1582,17 @@ input {
   text-wrap: balance;
 }
 
-.case-index {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-block: 1.8rem 2.7rem;
-  padding: 0;
-  border: 0;
-}
-
-.case-index a {
-  --tile-detail: var(--quiet);
-  --tile-accent: var(--bronze);
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 0.35rem;
-  min-block-size: 7.65rem;
-  padding: 0.95rem 1.1rem;
-  border: 1px solid var(--rule);
-  border-block-start: 2px solid #886847;
-  background: var(--paper-light);
-  color: var(--ink);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.case-index a:first-child {
-  --tile-detail: var(--dark-quiet);
-  --tile-accent: var(--gold);
-  border-color: var(--dark-rule);
-  border-block-start-color: var(--gold);
-  background: var(--graphite);
-  color: var(--ivory);
-}
-
-.case-index a:hover {
-  border-color: #967450;
-  background-color: #fff9ed;
-}
-
-.case-index a:first-child:hover {
-  border-color: var(--gold);
-  background: var(--panel);
-}
-
-.case-index a::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 0.86rem;
-  inset-inline-end: 0.8rem;
-  inline-size: 0.42rem;
-  block-size: 0.42rem;
-  border: solid var(--tile-accent);
-  border-width: 1.5px 1.5px 0 0;
-  transform: rotate(45deg);
-  pointer-events: none;
-}
-
-.case-index strong {
-  padding-inline-end: 0.72rem;
-  font: 600 clamp(1.13rem, 2.1vw, 1.56rem)/1.13 var(--serif);
-}
-
-.case-index-action,
-.case-index-result {
-  font-size: 0.875rem;
-  line-height: 1.35;
-}
-
-.case-index-action {
-  color: var(--tile-detail);
-  font-weight: 450;
-}
-
-.case-index-result {
-  padding-inline-start: 0.48rem;
-  border-inline-start: 2px solid var(--tile-accent);
-  font-weight: 650;
-}
-
-.case-study {
-  scroll-margin-block-start: calc(var(--header-height) + 1.2rem);
-}
-
 @media (max-width: 43rem) {
-  .case-study {
-    scroll-margin-block-start: 1rem;
-  }
-
-  .cases {
-    padding-block-start: clamp(1.55rem, 5vw, 2.35rem);
-  }
-
-  .expertise-list {
-    gap: 0.45rem;
-  }
-
-  .case-index {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.45rem;
-    margin-block: 0.72rem 2rem;
-  }
-
-  .case-index a {
-    min-block-size: 4.8rem;
-    gap: 0.23rem;
-    padding: 0.56rem 0.66rem;
-  }
-
-  .case-index a:first-child {
-    grid-column: 1 / -1;
-    min-block-size: 4.35rem;
-  }
-
-  .case-index a:not(:first-child) strong {
-    font-weight: 400;
-  }
-
-  .case-index-action,
-  .case-index-result {
-    font-size: 0.8125rem;
-    line-height: 1.28;
-  }
-}
-
-@media (max-width: 22.5rem) {
-  .case-index {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-  }
-
-  .case-index a,
-  .case-index a:first-child {
-    min-block-size: 3.65rem;
-    grid-template-columns: minmax(0, 0.68fr) minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    align-content: center;
-    gap: 0.18rem 0.65rem;
-    padding: 0.48rem 1.3rem 0.48rem 0.63rem;
-  }
-
-  .case-index strong {
-    grid-row: span 2;
-    align-self: center;
-    padding-inline-end: 0;
-    font-size: 1.08rem;
-  }
-
-  .case-index a::after {
-    inset-block-start: calc(50% - 0.21rem);
-  }
+  .expertise-list { gap: 0.45rem; }
 }
 
 @media (max-width: 44rem) {
   .hero-layout {
-    grid-template-columns: minmax(0, 1fr) clamp(5.65rem, 25vw, 9.5rem);
+    grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 23vw, 8.25rem);
+    grid-template-rows: auto auto;
     grid-template-areas: "intro portrait" "details details";
-    gap: 0 clamp(0.7rem, 3.6vw, 1.8rem);
-    padding-block: clamp(1.85rem, 6.7vw, 3.5rem);
+    gap: 0 clamp(0.7rem, 3.1vw, 1.8rem);
+    padding-block: clamp(1.35rem, 5vw, 2.65rem) clamp(1.65rem, 5vw, 2.8rem);
   }
 
   .hero-intro {
@@ -1781,7 +1602,7 @@ input {
   .hero .identity {
     max-inline-size: 15ch;
     color: var(--ivory);
-    font: 400 clamp(1.4rem, 5.5vw, 2rem)/1.1 var(--serif);
+    font: 400 clamp(1.25rem, 5.1vw, 2rem)/1.11 var(--serif);
   }
 
   .hero .identity::before { display: none; }
@@ -1789,7 +1610,7 @@ input {
 
   .hero h1 {
     margin-block-start: 1.08rem;
-    font-size: clamp(2rem, 8vw, 3.25rem);
+    font-size: clamp(2.1rem, 8.7vw, 3.5rem);
     letter-spacing: -0.04em;
     line-height: 1.02;
   }
@@ -1807,8 +1628,8 @@ input {
   }
 
   .hero .intro-tasks {
-    margin-block: 0.9rem 1.15rem;
-    font-size: 0.9375rem;
+    margin-block: 0.95rem 1.1rem;
+    font-size: 1rem;
   }
 
   .hero .actions {
@@ -1816,9 +1637,9 @@ input {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero .button-primary {
-    justify-content: space-between;
+  .hero .actions .button {
     padding-inline: 1rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -2552,15 +2373,11 @@ input {
 
 .case.case--compact {
   grid-template-areas: "summary example" "contact contact" "details details" "actions actions";
-  row-gap: 0.85rem;
+  column-gap: clamp(1.25rem, 3.8vw, 3rem);
+  row-gap: clamp(0.9rem, 1.8vw, 1.3rem);
 }
 
 
-.case--compact .case-highlights { margin-block-start: 0; }
-.case--compact .case-highlights dd {
-  font: 500 clamp(0.9375rem, 1.58vw, 1.15rem)/1.4 var(--sans);
-  text-wrap: pretty;
-}
 .case--compact > .case-demo { margin-block: 0; }
 
 .case--compact > .case-next {
@@ -2616,9 +2433,15 @@ input {
   .case--compact .case-shortcuts { gap: 0.35rem; }
 }
 
+/* Catalogue: topic, title, outcome, and a fourth row for the supplied preview. */
 .work-intro {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.55rem;
+}
+
+.work-intro h2 {
+  font-size: clamp(2.15rem, 5vw, 4rem);
+  line-height: 1.04;
 }
 
 .work-intro p {
@@ -2629,74 +2452,134 @@ input {
 }
 
 .case-index--curated {
-  gap: clamp(0.46rem, 1vw, 0.9rem);
-  margin-block: clamp(0.85rem, 2.2vw, 1.7rem) 0.65rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.7rem, 1.5vw, 1.05rem);
+  margin-block: clamp(1rem, 2.8vw, 1.9rem) 0.75rem;
 }
 
-.case-index--curated a {
-  grid-template: none / minmax(0, 1fr);
-  align-content: start;
-  gap: 0.27rem;
-  min-block-size: 4.3rem;
-  padding: 0.65rem 1.43rem 0.65rem 0.73rem;
-  border-block-start-width: 1px;
+.case-index--curated > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(min-content, 1fr);
+  column-gap: 0.7rem;
+  row-gap: 0.4rem;
+  min-inline-size: 0;
+  padding: clamp(0.95rem, 2.3vw, 1.35rem);
+  border: 1px solid var(--rule);
   border-radius: 0.32rem;
-  overflow-wrap: normal;
-  word-break: normal;
+  background: var(--paper-light);
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.case-index--curated a::after { inset-block-start: 1.01rem; }
-.case-index--curated a:focus-visible { outline-offset: 2px; }
-.case-index--curated a:first-child { grid-template: none / minmax(0, 1fr); }
-
-.case-index--curated a strong {
-  grid-row: auto;
-  align-self: start;
-  padding: 0;
-  font: 650 0.94rem/1.25 var(--sans);
-  text-wrap: balance;
+.case-index--curated > .case-index-featured {
+  border-block-start: 2px solid #98774c;
 }
 
-.case-index--curated .case-index-result {
-  grid-column: auto;
-  padding: 0;
-  border: 0;
-  color: var(--tile-detail);
-  font-size: 0.84rem;
-  font-weight: 450;
-  line-height: 1.35;
+.case-index--curated > .case-index-featured:first-child {
+  background: #faefdb;
 }
 
-.case-index--curated a.case-index-featured {
-  grid-template-rows: auto 1fr auto;
-  align-content: stretch;
-  gap: 0.4rem;
-  min-block-size: clamp(7.5rem, 12vw, 10.3rem);
-  padding: clamp(0.67rem, 1.7vw, 1.2rem) clamp(1.45rem, 2.4vw, 1.8rem) clamp(0.67rem, 1.7vw, 1.2rem) clamp(0.73rem, 1.7vw, 1.2rem);
-  border-block-start: 2px solid var(--tile-accent);
+.case-index--curated > a::after {
+  content: "";
+  grid-area: 1 / 2;
+  align-self: center;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-end: 0.14rem;
+  border: solid var(--bronze);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  pointer-events: none;
 }
 
-.case-index--curated a.case-index-featured strong {
-  font: 600 clamp(1.3rem, 2.55vw, 2.35rem)/1.04 var(--serif);
-  letter-spacing: -0.02em;
+.case-index--curated > a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.case-index--curated > a:is(:hover, :focus-visible) {
+  border-color: var(--bronze);
+  background: #fff8eb;
+}
+
+.case-index--curated > a:is(:hover, :focus-visible) > strong {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 .case-index--curated .case-index-action {
-  grid-column: auto;
-  color: var(--tile-accent);
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.2;
+  grid-area: 1 / 1;
+  color: var(--bronze);
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.28;
 }
 
-.case-picker--after-catalog {
-  margin-block: 0 clamp(1.45rem, 3.5vw, 2.75rem);
+.case-index--curated > a > strong {
+  grid-area: 2 / 1 / 3 / -1;
+  font: 600 clamp(1.25rem, 2.2vw, 1.625rem)/1.13 var(--serif);
+  letter-spacing: -0.024em;
+  overflow-wrap: anywhere;
+}
+
+.case-index--curated .case-index-result {
+  grid-area: 3 / 1 / 4 / -1;
+  color: var(--quiet);
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.case-index--curated > a > .case-preview {
+  grid-area: 4 / 1 / 5 / -1;
+  align-self: start;
+  min-inline-size: 0;
+  margin-block-start: 0.45rem;
+}
+
+@media (min-width: 40rem) {
+  .case-index--curated { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 60rem) {
+  .case-index--curated { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@supports (grid-template-rows: subgrid) and selector(:has(> a)) {
+  @media (min-width: 40rem) {
+    .case-index--curated > a {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+
+    .case-index--curated:has(> a > .case-preview) > a { grid-row: span 4; }
+  }
+}
+
+.catalog-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0 1rem;
+  margin-block-end: clamp(1.4rem, 4vw, 3.2rem);
+  padding-block-end: 0.35rem;
   border-block-end: 1px solid var(--rule);
 }
 
-.case-picker--after-catalog > summary {
-  min-block-size: 2.85rem;
-  padding-block: 0.45rem;
+.case-picker--after-catalog { margin: 0; }
+.case-picker--after-catalog[open] { flex: 1 1 100%; }
+
+.work-contact {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--bronze);
+  font-size: 0.9375rem;
+  font-weight: 650;
 }
 
 .case-reading-head {
@@ -2704,8 +2587,8 @@ input {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 0.5rem;
-  margin-block-end: 0.1rem;
+  gap: 0 0.7rem;
+  margin-block-end: 0.45rem;
 }
 
 .case-reading-head .case-field { margin: 0; }
@@ -2715,7 +2598,7 @@ input {
   align-items: center;
   gap: 0.38rem;
   color: var(--case-accent);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 650;
   text-underline-offset: 0.22em;
   white-space: nowrap;
@@ -2733,6 +2616,13 @@ input {
 .case-study--featured .case-back-link:focus-visible { outline-color: var(--gold); }
 .case--compact .case-summary { overflow-wrap: normal; word-break: normal; }
 
+.case--compact .case-summary h3 {
+  font-size: clamp(1.8rem, 4.1vw, 3.375rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+  text-wrap: pretty;
+}
+
 .case--compact .case-highlights {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2741,9 +2631,9 @@ input {
 
 .case--compact .case-highlights > div {
   display: grid;
-  grid-template-columns: minmax(0, 4.85rem) minmax(0, 1fr);
-  gap: 0.4rem 0.66rem;
-  padding: 0.55rem 0.62rem;
+  grid-template-columns: minmax(5.2rem, 24%) minmax(0, 1fr);
+  gap: 0.4rem 0.78rem;
+  padding: 0.68rem 0.82rem;
 }
 
 .case--compact .case-highlights > div + div {
@@ -2765,7 +2655,7 @@ input {
 }
 
 .case--compact .case-highlights dd {
-  font: 450 1rem/1.42 var(--sans);
+  font: 450 1rem/1.5 var(--sans);
   letter-spacing: normal;
 }
 
@@ -2775,16 +2665,11 @@ input {
 .case--compact .case-next p { font-size: 1rem; }
 .hero h1 span { white-space: normal; }
 
-@media (max-width: 43rem) {
-  .case-index--curated { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .case-index--curated a.case-index-featured:first-child { grid-column: 1 / -1; min-block-size: 0; }
-  .case-index--curated a.case-index-featured { grid-template-rows: auto auto auto; align-content: start; min-block-size: 0; }
-  .case-index--curated a:not(.case-index-featured) strong { font-weight: 550; }
-}
-
-@media (max-width: 22rem) {
-  .case--compact .case-highlights > div { grid-template-columns: minmax(0, 4.55rem) minmax(0, 1fr); }
-  .case-index--curated a.case-index-featured { grid-column: 1 / -1; }
+@media (max-width: 28rem) {
+  .case--compact .case-highlights > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.22rem;
+  }
 }
 
 .case-nav-actions .case-share-control {
@@ -2820,14 +2705,23 @@ input {
 }
 
 .early-email span:first-child { color: var(--dark-quiet); }
-.early-email span:last-child { text-decoration: underline; }
+.early-email span:last-child {
+  min-inline-size: 0;
+  font-weight: 600;
+  text-decoration: underline;
+}
 .early-email:focus-visible,
 .case-email:focus-visible { outline-color: var(--gold); }
-.quick-card > .early-email { margin-block-start: 0.5rem; }
-.quick-card > .early-email + .quick-lead { margin-block-start: 0.25rem; }
 .case-header-contact { border-block-start: 1px solid var(--dark-rule); }
-.case-contact-methods { display: grid; min-inline-size: 0; }
+.case-contact-methods {
+  display: grid;
+  min-inline-size: 0;
+}
 
+@media (min-width: 44.01rem) {
+  :root { --anchor-offset: calc(var(--header-height) + 0.85rem); }
+}
+  
 .registration-demo .demo-caption strong {
   font-size: clamp(1.6rem, 3vw, 2.45rem);
   line-height: 1.07;
@@ -2876,6 +2770,461 @@ input {
 .registration-tracked th { color: var(--gold); }
 .registration-demo .demo-controls { margin-block-start: 0.9rem; }
 .registration-demo .registration-ticket { margin-block-start: 0.72rem; }
+
+.case-preview,
+.case-preview * {
+  box-sizing: border-box;
+}
+
+.case-preview {
+  --case-preview-muted: #595347;
+  --case-preview-positive: #225541;
+  --case-preview-rule: #d7d1c3;
+  --case-preview-paper: #fffdf7;
+  display: grid;
+  gap: 0.32rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+  align-self: end;
+  margin-block-start: 0.4rem;
+  padding: 0.42rem;
+  border: 1px solid var(--case-preview-rule);
+  border-radius: 0.22rem;
+  background: #f0ede4;
+  color: #282820;
+  font: 500 0.75rem/1.26 var(--sans, system-ui, sans-serif);
+  letter-spacing: normal;
+  text-align: start;
+  text-wrap: wrap;
+  overflow-wrap: break-word;
+  container: case-preview / inline-size;
+}
+
+.case-preview__note {
+  color: var(--case-preview-muted);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.case-preview__positive {
+  color: var(--case-preview-positive);
+  font-weight: 700;
+}
+
+.case-preview--registration {
+  --case-preview-muted: #dcd0bb;
+  --case-preview-positive: #b7e5c1;
+  --case-preview-rule: #566256;
+  padding: 0.55rem 0.65rem;
+  gap: 0.36rem;
+  background: #262e27;
+  color: #faf2e4;
+}
+
+.case-preview__forms {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 0.45rem;
+  padding-block-end: 0.45rem;
+}
+
+.case-preview__forms::after {
+  position: absolute;
+  inset: auto 25% 0;
+  block-size: 0.4rem;
+  border: solid var(--case-preview-rule);
+  border-width: 0 1px 1px;
+  content: "";
+}
+
+.case-preview__form {
+  font-weight: 650;
+}
+
+.case-preview__registry {
+  justify-self: center;
+  color: #f3d9a8;
+  font-weight: 700;
+}
+
+.case-preview__participant {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.36rem 0.4rem;
+  border: 1px solid var(--case-preview-rule);
+  background: #303b32;
+}
+
+.case-preview__transition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1.25fr);
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.case-preview__waiting {
+  color: #ffddaa;
+}
+
+.case-preview__arrow {
+  color: var(--case-preview-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.case-preview--data {
+  --case-preview-rule: #cdd7cb;
+  background: #edf2e9;
+}
+
+.case-preview__data-rows {
+  display: grid;
+  border-block-start: 1px solid var(--case-preview-rule);
+  background: var(--case-preview-paper);
+}
+
+.case-preview__data-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.3rem;
+  border-block-end: 1px solid var(--case-preview-rule);
+}
+
+.case-preview__value {
+  color: var(--case-preview-positive);
+  font-size: 0.9rem;
+}
+
+.case-preview--knowledge {
+  --case-preview-rule: #d6cec1;
+  background: #f3eee2;
+}
+
+.case-preview__code {
+  color: #543c25;
+  font-weight: 700;
+}
+
+.case-preview__catalog-items {
+  display: grid;
+  grid-template-columns: minmax(2.4rem, 0.8fr) minmax(3.55rem, 1.2fr);
+  gap: 0.28rem;
+  padding-block-start: 0.23rem;
+  border-block-start: 1px dashed #aa9881;
+}
+
+.case-preview__catalog-item {
+  display: grid;
+  align-content: start;
+  gap: 0.06rem;
+  padding: 0.24rem 0.2rem;
+  border: 1px solid var(--case-preview-rule);
+  background: var(--case-preview-paper);
+}
+
+.case-preview__count {
+  color: #543c25;
+  font-size: 0.95rem;
+}
+
+.case-preview--ai {
+  --case-preview-rule: #ded0c4;
+  background: #f5eee8;
+}
+
+.case-preview__reply {
+  padding-inline-start: 0.35rem;
+  border-inline-start: 2px solid #9a6b55;
+  font-weight: 650;
+}
+
+.case-preview__decision {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.2rem;
+  padding-block-start: 0.22rem;
+  border-block-start: 1px solid var(--case-preview-rule);
+}
+
+.case-preview__letter {
+  color: #665348;
+  font-weight: 650;
+}
+
+.case-preview__cancelled {
+  color: #873e2f;
+}
+
+.case-preview--navigation {
+  --case-preview-rule: #cad3d9;
+  background: #ecf1f3;
+}
+
+.case-preview__mobile-menu {
+  border: 1px solid #aebcc6;
+  border-block-start: 2px solid #526f80;
+  background: #fafdfe;
+}
+
+.case-preview__menu-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.12rem 0.25rem;
+  padding: 0.22rem 0.28rem;
+  border-block-end: 1px solid var(--case-preview-rule);
+  color: #2e4657;
+}
+
+.case-preview__contact {
+  color: #2d5168;
+}
+
+.case-preview__menu-items {
+  display: grid;
+  gap: 0.16rem;
+  padding: 0.25rem 0.28rem;
+}
+
+.case-preview__menu-item {
+  padding-inline-start: 0.36rem;
+  border-inline-start: 1px solid #adbfc9;
+}
+
+.case-preview--remote {
+  --case-preview-positive: #b5e5c5;
+  background: #e9efeb;
+}
+
+.case-preview__remote-window {
+  display: grid;
+  border: 1px solid #3d504a;
+  border-radius: 0.16rem;
+  background: #24352f;
+  color: #f1f6f0;
+}
+
+.case-preview__remote-bar {
+  padding: 0.2rem 0.27rem;
+  border-block-end: 1px solid #6b8176;
+  background: #344a40;
+  font-weight: 650;
+}
+
+.case-preview__remote-path {
+  display: grid;
+  gap: 0.24rem;
+  padding: 0.27rem;
+}
+
+.case-preview__route {
+  color: #e4e9e4;
+}
+
+.case-preview--qr {
+  --case-preview-rule: #d5ccbb;
+  background: #f3eee1;
+}
+
+.case-preview__qr-flow {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.case-preview__qr-origin {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: #624624;
+}
+
+.case-preview__qr-arrow {
+  transform: rotate(90deg);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.case-preview__page {
+  display: grid;
+  align-content: center;
+  gap: 0.14rem;
+  padding: 0.26rem 0.3rem;
+  border: 1px solid var(--case-preview-rule);
+  background: var(--case-preview-paper);
+}
+
+.case-preview__page-heading {
+  padding-block-end: 0.14rem;
+  border-block-end: 1px solid var(--case-preview-rule);
+  color: #624624;
+}
+
+.case-preview--link {
+  --case-preview-rule: #d4cedc;
+  background: #f0edf4;
+}
+
+.case-preview__link-source {
+  color: #55435e;
+}
+
+.case-preview__link-card {
+  display: grid;
+  gap: 0.22rem;
+  padding: 0.22rem;
+  border-inline-start: 2px solid #826693;
+  background: #fcfaff;
+}
+
+.case-preview__portrait {
+  position: relative;
+  display: block;
+  min-block-size: 1.8rem;
+  overflow: hidden;
+  background: #e4dbe8;
+}
+
+.case-preview__portrait::before,
+.case-preview__portrait::after {
+  position: absolute;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  background: #806887;
+  content: "";
+}
+
+.case-preview__portrait::before {
+  inset-block-start: 0.23rem;
+  inline-size: 0.66rem;
+  block-size: 0.66rem;
+  border-radius: 50%;
+}
+
+.case-preview__portrait::after {
+  inset-block-start: 0.98rem;
+  inline-size: 1.3rem;
+  block-size: 1.4rem;
+  border-radius: 60% 60% 0 0;
+}
+
+.case-preview__link-copy {
+  display: grid;
+  align-content: center;
+  gap: 0.08rem;
+}
+
+.case-preview--motion {
+  --case-preview-rule: #cbd6d3;
+  background: #edf1ed;
+}
+
+.case-preview__motion-body {
+  display: grid;
+  gap: 0.28rem;
+}
+
+.case-preview__tracks {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 0.18rem 0.32rem;
+}
+
+.case-preview__track {
+  --case-preview-track: #467365;
+  --case-preview-split: var(--case-preview-paper);
+  block-size: 0.46rem;
+  background: linear-gradient(to right,
+    var(--case-preview-track) 36%, var(--case-preview-split) 36% 41%,
+    var(--case-preview-track) 41% 68%, var(--case-preview-split) 68% 73%,
+    var(--case-preview-track) 73%);
+}
+
+.case-preview__track--titles {
+  --case-preview-track: #9c6c48;
+  block-size: 0.31rem;
+}
+
+.case-preview__track--scenes {
+  --case-preview-track: #667e99;
+}
+
+.case-preview__export {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-block-start: 0.25rem;
+  border-block-start: 1px solid var(--case-preview-rule);
+  color: #2a5346;
+}
+
+.case-preview__portrait-frame {
+  inline-size: 0.82rem;
+  aspect-ratio: 9 / 16;
+  flex: none;
+  border: 1px solid #3c6456;
+  background: linear-gradient(155deg, #c0dace 0 47%, #87ae9b 47%);
+}
+
+.case-preview__export-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.08rem 0.3rem;
+}
+
+.case-preview__duration {
+  white-space: nowrap;
+}
+
+@container case-preview (max-width: 6.5rem) {
+  .case-preview__catalog-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container case-preview (min-width: 10.5rem) {
+  .case-preview__qr-flow {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .case-preview__qr-arrow {
+    transform: none;
+  }
+
+  .case-preview__link-card {
+    grid-template-columns: minmax(2.65rem, 0.38fr) minmax(0, 1fr);
+  }
+
+  .case-preview__portrait::before {
+    inset-block-start: calc(50% - 0.73rem);
+  }
+
+  .case-preview__portrait::after {
+    inset-block-start: calc(50% + 0.03rem);
+  }
+
+  .case-preview__motion-body {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .case-preview__export {
+    padding-block-start: 0;
+    padding-inline-start: 0.45rem;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--case-preview-rule);
+  }
+}
   </style>
 </head>
 <body id="top">
@@ -2889,7 +3238,7 @@ input {
       <nav class="site-nav" aria-label="Разделы визитки">
         <a href="#cases">Работы</a>
         <a href="#expertise">По задаче</a>
-        <a href="#contact">Контакт</a>
+        <a href="#contact">Связаться</a>
       </nav>
     </div>
   </header>
@@ -2930,71 +3279,198 @@ input {
             <span class="case-index-action">Заявки</span>
             <strong>Запись и лист ожидания</strong>
             <span class="case-index-result">Две формы, один список заявок</span>
+            <span class="case-preview case-preview--registration" aria-hidden="true">
+  <small class="case-preview__note">Схема записи</small>
+  <span class="case-preview__forms">
+    <b class="case-preview__form">Форма А</b>
+    <b class="case-preview__form">Форма Б</b>
+  </span>
+  <b class="case-preview__registry">Общий список</b>
+  <span class="case-preview__participant">
+    <small class="case-preview__note">Та же вкладка участника</small>
+    <span class="case-preview__transition">
+      <span class="case-preview__waiting">В листе ожидания</span>
+      <span class="case-preview__arrow">→</span>
+      <b class="case-preview__positive">Запись подтверждена</b>
+    </span>
+  </span>
+</span>
           </a>
           <a href="#case-data" class="case-index-featured">
             <span class="case-index-action">Сайт</span>
             <strong>Данные на сайте</strong>
             <span class="case-index-result">Информация совпала с источником</span>
+            <span class="case-preview case-preview--data" aria-hidden="true">
+  <small class="case-preview__note">Условное значение</small>
+  <span class="case-preview__data-rows">
+    <span class="case-preview__data-row">
+      <span class="case-preview__label">Источник</span>
+      <b class="case-preview__value">А</b>
+    </span>
+    <span class="case-preview__data-row">
+      <span class="case-preview__label">На сайте</span>
+      <b class="case-preview__value">А</b>
+    </span>
+  </span>
+  <b class="case-preview__positive">Карточка сверена</b>
+</span>
           </a>
           <a href="#case-knowledge" class="case-index-featured">
             <span class="case-index-action">Организация работы</span>
             <strong>Общий каталог</strong>
             <span class="case-index-result">После повтора остались один файл и одна карточка</span>
+            <span class="case-preview case-preview--knowledge" aria-hidden="true">
+  <small class="case-preview__note">Контрольный повтор</small>
+  <b class="case-preview__code">Тот же код</b>
+  <span class="case-preview__catalog-items">
+    <span class="case-preview__catalog-item"><b class="case-preview__count">1</b> файл</span>
+    <span class="case-preview__catalog-item"><b class="case-preview__count">1</b> карточка</span>
+  </span>
+</span>
           </a>
           <a href="#case-ai">
+            <span class="case-index-action">Автоматизация</span>
             <strong>Отмена переноса</strong>
             <span class="case-index-result">В тесте отменился нужный перенос</span>
+            <span class="case-preview case-preview--ai" aria-hidden="true">
+  <small class="case-preview__note">Схема теста</small>
+  <b class="case-preview__reply">Ответ на реплику А</b>
+  <span class="case-preview__decision">
+    <span class="case-preview__letter">А</span>
+    <b class="case-preview__cancelled">Отменён</b>
+  </span>
+  <span class="case-preview__decision">
+    <span class="case-preview__letter">Б</span>
+    <b class="case-preview__positive">Сохранён</b>
+  </span>
+</span>
           </a>
           <a href="#case-navigation">
+            <span class="case-index-action">Удобство сайта</span>
             <strong>Меню на телефоне</strong>
             <span class="case-index-result">Разделы и связь под рукой</span>
+            <span class="case-preview case-preview--navigation" aria-hidden="true">
+  <small class="case-preview__note">Схема шапки</small>
+  <span class="case-preview__mobile-menu">
+    <span class="case-preview__menu-header">
+      <b class="case-preview__label">Меню</b>
+      <b class="case-preview__contact">Связь</b>
+    </span>
+    <span class="case-preview__menu-items">
+      <span class="case-preview__menu-item">Главная</span>
+      <span class="case-preview__menu-item">Каталог</span>
+      <span class="case-preview__menu-item">О проекте</span>
+    </span>
+  </span>
+</span>
           </a>
           <a href="#case-remote">
+            <span class="case-index-action">Рабочий доступ</span>
             <strong>Удалённый доступ</strong>
             <span class="case-index-result">Рабочий стол открылся с VPN</span>
+            <span class="case-preview case-preview--remote" aria-hidden="true">
+  <small class="case-preview__note">Проверка входа</small>
+  <span class="case-preview__remote-window">
+    <b class="case-preview__remote-bar">VPN включён</b>
+    <span class="case-preview__remote-path">
+      <span class="case-preview__route">Временный путь</span>
+      <b class="case-preview__positive">Сеанс открыт</b>
+    </span>
+  </span>
+</span>
           </a>
           <a href="#case-qr">
+            <span class="case-index-action">Цифровая визитка</span>
             <strong>Визитка по QR</strong>
             <span class="case-index-result">Девять работ на одной странице</span>
+            <span class="case-preview case-preview--qr" aria-hidden="true">
+  <span class="case-preview__qr-flow">
+    <span class="case-preview__qr-origin">
+      <b class="case-preview__qr-label">Прямой QR</b>
+      <span class="case-preview__qr-arrow">→</span>
+    </span>
+    <span class="case-preview__page">
+      <b class="case-preview__page-heading">Визитка</b>
+      <span class="case-preview__page-row">Контакты</span>
+      <b class="case-preview__page-row">9 работ</b>
+    </span>
+  </span>
+</span>
           </a>
           <a href="#case-preview">
+            <span class="case-index-action">Ссылки и обложки</span>
             <strong>Фото у ссылки</strong>
             <span class="case-index-result">В тесте Telegram показал портрет</span>
+            <span class="case-preview case-preview--link" aria-hidden="true">
+  <small class="case-preview__note">Схема теста</small>
+  <span class="case-preview__link-source">Отдельная ссылка</span>
+  <span class="case-preview__link-card">
+    <span class="case-preview__portrait"></span>
+    <span class="case-preview__link-copy">
+      <b class="case-preview__label">Портфолио</b>
+      <small class="case-preview__note">Работы и контакты</small>
+    </span>
+  </span>
+</span>
           </a>
           <a href="#case-motion">
+            <span class="case-index-action">Видео</span>
             <strong>Ролик с озвучкой</strong>
             <span class="case-index-result">Около 26 секунд, вертикальный формат</span>
+            <span class="case-preview case-preview--motion" aria-hidden="true">
+  <small class="case-preview__note">Схема монтажа</small>
+  <span class="case-preview__motion-body">
+    <span class="case-preview__tracks">
+      <span class="case-preview__label">Голос</span>
+      <span class="case-preview__track case-preview__track--voice"></span>
+      <span class="case-preview__label">Титры</span>
+      <span class="case-preview__track case-preview__track--titles"></span>
+      <span class="case-preview__label">Сцены</span>
+      <span class="case-preview__track case-preview__track--scenes"></span>
+    </span>
+    <span class="case-preview__export">
+      <span class="case-preview__portrait-frame"></span>
+      <span class="case-preview__export-label">
+        <b class="case-preview__label">MP4</b>
+        <span class="case-preview__duration">≈26 с</span>
+      </span>
+    </span>
+  </span>
+</span>
           </a>
         </nav>
-        <details class="case-picker case-picker--after-catalog">
-          <summary>Найти работу по задаче</summary>
-          <nav id="expertise" class="expertise-list" tabindex="-1" aria-label="Найти работу по задаче">
-            <div class="expertise-item">
-              <h3>Заявки, сайт и файлы</h3>
-              <ul class="expertise-cases" role="list">
-                <li><a href="#case-registration">Собрать заявки из разных форм</a></li>
-                <li><a href="#case-data">Обновлять сведения на сайте</a></li>
-                <li><a href="#case-knowledge">Сохранять работы без копий</a></li>
-              </ul>
-            </div>
-            <div class="expertise-item">
-              <h3>Меню, команды и доступ</h3>
-              <ul class="expertise-cases" role="list">
-                <li><a href="#case-navigation">Сделать меню удобным на телефоне</a></li>
-                <li><a href="#case-ai">Отменять нужное действие по сообщению</a></li>
-                <li><a href="#case-remote">Вернуть доступ к рабочему столу</a></li>
-              </ul>
-            </div>
-            <div class="expertise-item">
-              <h3>Визитка, ссылки и видео</h3>
-              <ul class="expertise-cases" role="list">
-                <li><a href="#case-qr">Открывать работы по QR</a></li>
-                <li><a href="#case-preview">Показывать фото у ссылки в Telegram</a></li>
-                <li><a href="#case-motion">Собрать ролик с озвучкой</a></li>
-              </ul>
-            </div>
-          </nav>
-        </details>
+        <div class="catalog-tools">
+          <details class="case-picker case-picker--after-catalog">
+            <summary>Найти работу по задаче</summary>
+            <nav id="expertise" class="expertise-list" tabindex="-1" aria-label="Найти работу по задаче">
+              <div class="expertise-item">
+                <h3>Заявки, сайт и файлы</h3>
+                <ul class="expertise-cases" role="list">
+                  <li><a href="#case-registration">Собрать заявки из разных форм</a></li>
+                  <li><a href="#case-data">Обновлять сведения на сайте</a></li>
+                  <li><a href="#case-knowledge">Сохранять работы без копий</a></li>
+                </ul>
+              </div>
+              <div class="expertise-item">
+                <h3>Меню, команды и доступ</h3>
+                <ul class="expertise-cases" role="list">
+                  <li><a href="#case-navigation">Сделать меню удобным на телефоне</a></li>
+                  <li><a href="#case-ai">Отменять нужное действие по сообщению</a></li>
+                  <li><a href="#case-remote">Вернуть доступ к рабочему столу</a></li>
+                </ul>
+              </div>
+              <div class="expertise-item">
+                <h3>Визитка, ссылки и видео</h3>
+                <ul class="expertise-cases" role="list">
+                  <li><a href="#case-qr">Открывать работы по QR</a></li>
+                  <li><a href="#case-preview">Показывать фото у ссылки в Telegram</a></li>
+                  <li><a href="#case-motion">Собрать ролик с озвучкой</a></li>
+                </ul>
+              </div>
+            </nav>
+          </details>
+          <a class="work-contact" href="#contact">Связаться</a>
+        </div>
         <div class="case-study case-study--featured" id="case-registration" tabindex="-1">
           <article class="case case--compact" aria-labelledby="registration-title">
             <header class="case-summary">
@@ -4318,7 +4794,7 @@ input {
       </div>
     </section>
 
-    <section id="contact" class="contact" aria-labelledby="contact-title">
+    <section id="contact" class="contact" tabindex="-1" aria-labelledby="contact-title">
       <div class="page-width contact-layout">
         <div class="contact-copy">
           <h2 id="contact-title">Обсудим задачу</h2>
