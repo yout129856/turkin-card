@@ -354,7 +354,6 @@ input {
   box-shadow: inset 0 0 0 1px currentColor;
 }
 
-.expertise,
 .cases,
 .workflow,
 .contact {
@@ -374,30 +373,71 @@ input {
   line-height: 1.55;
 }
 
-.expertise .section-heading {
-  margin-block-end: clamp(1.9rem, 4vw, 3.3rem);
+.case-picker {
+  margin-block-start: 0.3rem;
+}
+
+.case-picker > summary {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: 0.62rem;
+  color: var(--bronze);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  list-style: none;
+}
+
+.case-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.case-picker > summary::after {
+  content: "";
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
+  margin-block-start: -0.24rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.case-picker[open] > summary::after {
+  margin-block-start: 0.22rem;
+  transform: rotate(225deg);
+}
+
+.case-picker > summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+#expertise {
+  scroll-margin-block-start: calc(var(--header-height) + 3.2rem);
 }
 
 .expertise-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.85rem, 2.2vw, 1.85rem);
+  gap: clamp(0.5rem, 1.6vw, 1.1rem);
+  margin-block-start: 0.4rem;
 }
 
 .expertise-item {
   display: flex;
   flex-direction: column;
-  padding: clamp(1rem, 3vw, 1.6rem);
+  padding: clamp(0.8rem, 1.6vw, 1.15rem);
   border: 1px solid var(--rule);
   border-block-start: 2px solid var(--bronze);
   background: var(--paper-light);
 }
 
 .expertise-item h3 {
+  font-size: clamp(1.32rem, 2.1vw, 1.8rem);
   text-wrap: balance;
 }
 
-.expertise-item h3,
 .workflow-list h3 {
   font-size: clamp(1.95rem, 2.8vw, 2.8rem);
 }
@@ -412,7 +452,7 @@ input {
 
 .expertise-cases {
   display: grid;
-  margin-block-start: 1rem;
+  margin-block-start: 0.65rem;
 }
 
 .expertise-cases li {
@@ -446,30 +486,14 @@ input {
   text-underline-offset: 0.25em;
 }
 
-.expertise-cases a,
-.task-jump {
-  gap: 0.7rem;
-}
-
-.task-jump {
-  display: inline-flex;
-  min-block-size: 2.75rem;
-  align-items: center;
-  justify-self: start;
-  color: var(--bronze);
-  font-size: 0.9375rem;
-  font-weight: 650;
-}
-
 .expertise-cases a {
   display: flex;
   justify-content: space-between;
+  gap: 0.7rem;
   padding-block: 0.35rem;
 }
 
-.expertise-cases a::after,
-.task-jump::after,
-.task-return::before {
+.expertise-cases a::after {
   content: "";
   inline-size: 0.42rem;
   block-size: 0.42rem;
@@ -480,20 +504,7 @@ input {
   transform: rotate(45deg);
 }
 
-.task-return {
-  margin-block-start: 0.9rem;
-}
-
-.task-return::before {
-  transform: rotate(225deg);
-}
-
-.task-return::after {
-  content: none;
-}
-
 .expertise-cases a:hover,
-.task-jump:hover,
 .case-index a:hover,
 .share-action:hover,
 .site-footer a:hover {
@@ -1625,33 +1636,8 @@ input {
     padding-block-start: clamp(1.55rem, 5vw, 2.35rem);
   }
 
-  .cases .section-heading {
-    gap: 0.18rem;
-  }
-
-  .expertise {
-    padding-block: 1.65rem;
-  }
-
-  .expertise .section-heading {
-    gap: 0.52rem;
-    margin-block-end: 1.15rem;
-  }
-
   .expertise-list {
-    gap: 0.76rem;
-  }
-
-  .expertise-item {
-    padding: 0.9rem;
-  }
-
-  .expertise-item h3 {
-    font-size: clamp(1.46rem, 6.2vw, 2rem);
-  }
-
-  .expertise-cases {
-    margin-block-start: 0.7rem;
+    gap: 0.45rem;
   }
 
   .case-index {
@@ -2519,7 +2505,7 @@ input {
           <h1 id="intro">Связываю сайты <span>с CRM и данными</span></h1>
         </div>
         <div class="hero-details">
-          <p class="hero-lead">Настраиваю путь от формы до записи в CRM и статуса для посетителя. Сверяю данные на сайте с источником и проверяю, что увидят люди при сбое.</p>
+          <p class="hero-lead">Настраиваю путь заявки от сайта до CRM и показываю клиенту её статус. Подключаю источники данных и проверяю, что увидит пользователь при сбое.</p>
           <div class="actions">
             <a class="button button-primary" href="#cases">Смотреть 9 кейсов</a>
             <a class="button button-secondary" href="https://t.me/wturkin">Написать в Telegram</a>
@@ -2533,54 +2519,80 @@ input {
 
     <section id="cases" class="cases" aria-labelledby="cases-title">
       <div class="page-width">
-        <div class="section-heading">
-          <h2 id="cases-title">Избранные работы</h2>
-          <a class="task-jump" href="#expertise">Найти кейс по задаче</a>
-        </div>
+        <h2 id="cases-title">Избранные работы</h2>
+        <details class="case-picker">
+          <summary>Подобрать кейс по задаче</summary>
+          <nav id="expertise" class="expertise-list" tabindex="-1" aria-label="Выбрать кейс по задаче">
+            <div class="expertise-item">
+              <h3>Заявки и данные</h3>
+              <ul class="expertise-cases" role="list">
+                <li><a href="#case-registration">Учесть заявки и лимит мест</a></li>
+                <li><a href="#case-knowledge">Сохранять результаты без дублей</a></li>
+                <li><a href="#case-data">Обновлять данные на сайте</a></li>
+              </ul>
+            </div>
+            <div class="expertise-item">
+              <h3>Интерфейсы и доступ</h3>
+              <ul class="expertise-cases" role="list">
+                <li><a href="#case-navigation">Адаптировать меню под телефон</a></li>
+                <li><a href="#case-ai">Различать похожие команды</a></li>
+                <li><a href="#case-remote">Подключиться к серверу с VPN</a></li>
+              </ul>
+            </div>
+            <div class="expertise-item">
+              <h3>Визитка и медиаматериалы</h3>
+              <ul class="expertise-cases" role="list">
+                <li><a href="#case-qr">Открывать работы по QR</a></li>
+                <li><a href="#case-preview">Показать портрет при пересылке</a></li>
+                <li><a href="#case-motion">Собрать ролик с озвучкой</a></li>
+              </ul>
+            </div>
+          </nav>
+        </details>
         <nav class="case-index" aria-label="Перейти к кейсу">
           <a href="#case-registration">
             <strong>Запись и лист ожидания</strong>
-            <span class="case-index-action">Собрал заявки в одном реестре</span>
-            <span class="case-index-result">Подтверждение в той же вкладке</span>
+            <span class="case-index-action">Свёл заявки из двух форм</span>
+            <span class="case-index-result">Статус в той же вкладке</span>
           </a>
           <a href="#case-knowledge">
             <strong>База знаний</strong>
-            <span class="case-index-action">Присвоил результату постоянный ID</span>
-            <span class="case-index-result">1 оригинал и 1 карточка после повтора</span>
+            <span class="case-index-action">Настроил проверку повтора</span>
+            <span class="case-index-result">Один оригинал и одна карточка</span>
           </a>
           <a href="#case-data">
-            <strong>Данные в карточке</strong>
-            <span class="case-index-action">Связал карточку с источником</span>
-            <span class="case-index-result">Сайт показал данные источника</span>
+            <strong>Данные на сайте</strong>
+            <span class="case-index-action">Сопоставил поля с источником</span>
+            <span class="case-index-result">Значение в карточке совпало</span>
           </a>
           <a href="#case-ai">
-            <strong>Команда ассистенту</strong>
-            <span class="case-index-action">Привязал отмену к реплике</span>
+            <strong>Отмена переноса</strong>
+            <span class="case-index-action">Связал команду с репликой</span>
             <span class="case-index-result">В тесте отменился нужный перенос</span>
           </a>
           <a href="#case-navigation">
             <strong>Меню сайта</strong>
-            <span class="case-index-action">Настроил меню под экран</span>
-            <span class="case-index-result">Доступ ко всем разделам</span>
+            <span class="case-index-action">Перестроил шапку под экран</span>
+            <span class="case-index-result">Разделы и кнопка связи доступны</span>
           </a>
           <a href="#case-remote">
             <strong>Удалённый доступ</strong>
-            <span class="case-index-action">Задал маршрут к серверу</span>
-            <span class="case-index-result">Вход при активном VPN</span>
+            <span class="case-index-action">Настроил маршрут к серверу</span>
+            <span class="case-index-result">Рабочий стол открылся с VPN</span>
           </a>
           <a href="#case-qr">
             <strong>Визитка по QR</strong>
-            <span class="case-index-action">Встроил кейсы в визитку</span>
-            <span class="case-index-result">Работы без второй загрузки</span>
+            <span class="case-index-action">Встроил работы в визитку</span>
+            <span class="case-index-result">9 кейсов без второй загрузки</span>
           </a>
           <a href="#case-preview">
             <strong>Превью в Telegram</strong>
-            <span class="case-index-action">Задал обложку и описание</span>
-            <span class="case-index-result">Портрет в тестовом чате</span>
+            <span class="case-index-action">Настроил обложку ссылки</span>
+            <span class="case-index-result">В тесте Telegram показал портрет</span>
           </a>
           <a href="#case-motion">
             <strong>Вертикальный ролик</strong>
-            <span class="case-index-action">Собрал ролик с озвучкой</span>
+            <span class="case-index-action">Синхронизировал сцены с голосом</span>
             <span class="case-index-result">Готовый MP4 1080 × 1920</span>
           </a>
         </nav>
@@ -3791,41 +3803,6 @@ input {
       </div>
     </section>
 
-    <section id="expertise" class="expertise" aria-labelledby="expertise-title" tabindex="-1">
-      <div class="page-width expertise-layout">
-        <div class="section-heading">
-          <h2 id="expertise-title">Кейсы по задачам</h2>
-        </div>
-        <nav class="expertise-list" aria-label="Выбрать кейс по задаче">
-          <div class="expertise-item">
-            <h3>Заявки и данные</h3>
-            <ul class="expertise-cases" role="list">
-              <li><a href="#case-registration">Учёт заявок и лист ожидания</a></li>
-              <li><a href="#case-knowledge">Сохранение в общий каталог</a></li>
-              <li><a href="#case-data">Обновление данных на сайте</a></li>
-            </ul>
-          </div>
-          <div class="expertise-item">
-            <h3>Сайты и инструменты</h3>
-            <ul class="expertise-cases" role="list">
-              <li><a href="#case-navigation">Меню на телефоне и компьютере</a></li>
-              <li><a href="#case-ai">Проверка команды ассистента</a></li>
-              <li><a href="#case-remote">Рабочий стол при активном VPN</a></li>
-            </ul>
-          </div>
-          <div class="expertise-item">
-            <h3>Публикация и пересылка</h3>
-            <ul class="expertise-cases" role="list">
-              <li><a href="#case-qr">Визитка с быстрым QR</a></li>
-              <li><a href="#case-preview">Обложка ссылки в Telegram</a></li>
-              <li><a href="#case-motion">Вертикальный ролик с озвучкой</a></li>
-            </ul>
-          </div>
-        </nav>
-        <a class="task-jump task-return" href="#cases">Все девять работ</a>
-      </div>
-    </section>
-
     <section class="workflow" aria-labelledby="workflow-title">
       <div class="page-width workflow-layout">
         <div class="section-heading">
@@ -3882,6 +3859,25 @@ input {
     </div>
   </footer>
   <script>
+const taskPicker = document.querySelector(".case-picker");
+
+function openTaskPicker() {
+  taskPicker.open = true;
+}
+
+for (const link of document.querySelectorAll('a[href="#expertise"]')) {
+  link.addEventListener("click", openTaskPicker);
+}
+
+function revealTaskPickerFromUrl() {
+  if (location.hash === "#expertise") {
+    openTaskPicker();
+  }
+}
+
+revealTaskPickerFromUrl();
+window.addEventListener("hashchange", revealTaskPickerFromUrl);
+
 const caseDemos = document.querySelectorAll("[data-registration-demo], [data-case-demo]");
 
 for (const demo of caseDemos) {
