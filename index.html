@@ -1325,6 +1325,103 @@ input {
   letter-spacing: -0.025em;
 }
 
+.case-comparison {
+  margin-block: 1.15rem 0.35rem;
+}
+
+.case-comparison figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
+  margin-block-end: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.case-comparison figcaption span {
+  color: var(--case-quiet);
+  font-size: 0.75rem;
+  font-weight: 450;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.comparison-panel {
+  min-inline-size: 0;
+  padding: clamp(0.65rem, 1.45vw, 1rem);
+  border: 1px solid var(--case-rule);
+  background: var(--paper-light);
+}
+
+.case-study--featured .comparison-panel {
+  background: var(--graphite);
+}
+
+.comparison-panel.comparison-after {
+  border-block-start: 2px solid var(--case-accent);
+  background: var(--case-result-bg);
+}
+
+.comparison-phase {
+  margin-block-end: 0.3rem;
+  color: var(--case-quiet);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.045em;
+}
+
+.comparison-after .comparison-phase {
+  color: var(--case-accent);
+}
+
+.comparison-title {
+  font: 600 clamp(1.03rem, 1.55vw, 1.3rem)/1.16 var(--serif);
+}
+
+.comparison-values {
+  margin-block-start: 0.6rem;
+}
+
+.comparison-values div {
+  padding-block: 0.37rem;
+  border-block-start: 1px solid var(--case-rule);
+}
+
+.comparison-values div:last-child {
+  padding-block-end: 0;
+}
+
+.comparison-values dt {
+  color: var(--case-quiet);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.comparison-values dd {
+  margin-block-start: 0.14rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+@media (max-width: 22.5rem) {
+  .comparison-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .comparison-values {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 0.55rem;
+  }
+}
+
 .case-evidence {
   margin-block-start: 1.25rem;
   display: grid;
@@ -1543,6 +1640,28 @@ input {
           <article class="case" aria-labelledby="registration-title">
             <p class="case-field">Регистрация и CRM</p>
             <h3 id="registration-title">Запись и лист ожидания</h3>
+            <figure class="case-comparison" aria-labelledby="registration-before-after">
+              <figcaption id="registration-before-after">До и после <span>Обезличенный пример</span></figcaption>
+              <div class="comparison-grid">
+                <div class="comparison-panel comparison-before">
+                  <p class="comparison-phase">До</p>
+                  <p class="comparison-title">Две формы, один лимит</p>
+                  <dl class="comparison-values">
+                    <div><dt>Приём заявок</dt><dd>Форма А и форма Б</dd></div>
+                    <div><dt>Учёт мест</dt><dd>Один лимит на обе формы</dd></div>
+                  </dl>
+                </div>
+                <div class="comparison-panel comparison-after">
+                  <p class="comparison-phase">После</p>
+                  <p class="comparison-title">Один реестр и статус</p>
+                  <dl class="comparison-values">
+                    <div><dt>Обе формы</dt><dd>CRM и общий реестр</dd></div>
+                    <div><dt>Когда мест нет</dt><dd>В листе ожидания</dd></div>
+                    <div><dt>После выделения места</dt><dd>Запись подтверждена</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </figure>
             <dl class="case-evidence">
               <div class="case-stage">
                 <dt>Было</dt>
@@ -1623,6 +1742,27 @@ input {
             <article class="case" aria-labelledby="knowledge-case-title">
               <p class="case-field">Автоматизация и данные</p>
               <h3 id="knowledge-case-title">Один оригинал при повторном сохранении</h3>
+              <figure class="case-comparison" aria-labelledby="knowledge-before-after">
+                <figcaption id="knowledge-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <div class="comparison-grid">
+                  <div class="comparison-panel comparison-before">
+                    <p class="comparison-phase">До</p>
+                    <p class="comparison-title">Два рабочих места</p>
+                    <dl class="comparison-values">
+                      <div><dt>Первый компьютер</dt><dd>Готовый документ</dd></div>
+                      <div><dt>Второй компьютер</dt><dd>Нужен доступ к тому же документу</dd></div>
+                    </dl>
+                  </div>
+                  <div class="comparison-panel comparison-after">
+                    <p class="comparison-phase">После</p>
+                    <p class="comparison-title">Один общий каталог</p>
+                    <dl class="comparison-values">
+                      <div><dt>После повтора</dt><dd>1 оригинал и 1 карточка</dd></div>
+                      <div><dt>Второй компьютер</dt><dd>Тот же оригинал открыт</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </figure>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
@@ -1696,6 +1836,27 @@ input {
             <article class="case" aria-labelledby="data-case-title">
               <p class="case-field">Интеграция данных</p>
               <h3 id="data-case-title">Актуальные данные в карточке</h3>
+              <figure class="case-comparison" aria-labelledby="data-before-after">
+                <figcaption id="data-before-after">До и после <span>Обезличенный пример</span></figcaption>
+                <div class="comparison-grid">
+                  <div class="comparison-panel comparison-before">
+                    <p class="comparison-phase">До</p>
+                    <p class="comparison-title">Значения расходятся</p>
+                    <dl class="comparison-values">
+                      <div><dt>У поставщика</dt><dd>Актуальное значение</dd></div>
+                      <div><dt>На сайте</dt><dd>Прежнее значение</dd></div>
+                    </dl>
+                  </div>
+                  <div class="comparison-panel comparison-after">
+                    <p class="comparison-phase">После</p>
+                    <p class="comparison-title">Значения совпадают</p>
+                    <dl class="comparison-values">
+                      <div><dt>У поставщика</dt><dd>Актуальное значение</dd></div>
+                      <div><dt>На сайте</dt><dd>То же значение подтверждено</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </figure>
               <dl class="case-evidence">
                 <div class="case-stage">
                   <dt>Было</dt>
