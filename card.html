@@ -2475,7 +2475,7 @@ input {
     .quick-hero {
       display: grid;
       place-items: start center;
-      padding: clamp(1.65rem, 6vh, 4.5rem) 0.85rem clamp(2rem, 6vh, 4rem);
+      padding: clamp(1.25rem, 4.5vh, 3.75rem) 0.85rem clamp(2rem, 6vh, 4rem);
       background: radial-gradient(ellipse at 50% 0%, #343124 0, var(--background) 66%);
       color: var(--text);
     }
@@ -2498,7 +2498,7 @@ input {
 
     .quick-intro {
       display: grid;
-      grid-template-columns: clamp(5.5rem, 29vw, 8rem) minmax(0, 1fr);
+      grid-template-columns: clamp(5.7rem, 30vw, 8rem) minmax(0, 1fr);
       align-items: center;
       gap: clamp(0.75rem, 4vw, 1.3rem);
     }
@@ -2531,8 +2531,11 @@ input {
 
     .quick-portrait {
       display: block;
-      width: 100%;
-      height: auto;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 54% center;
     }
 
     .quick-intro h1 {
@@ -2551,11 +2554,17 @@ input {
       line-height: 1.35;
     }
 
-    .quick-lead {
-      margin-block: 0.95rem 1rem;
-      color: var(--muted);
+    .quick-services {
+      border-block-start: 1px solid var(--line);
+      margin-block-end: 1.05rem;
+      padding-block-start: 0.78rem;
       font-size: 0.9375rem;
-      line-height: 1.5;
+    }
+
+    .quick-services h2 {
+      margin-block-end: 0.5rem;
+      color: var(--text);
+      font: 650 0.9375rem/1.35 var(--sans);
     }
 
     .quick-actions {
@@ -2919,7 +2928,17 @@ input {
 .early-email:focus-visible,
 .case-email:focus-visible { outline-color: var(--gold); }
 .quick-card > .early-email { margin-block-start: 0.5rem; }
-.quick-card > .early-email + .quick-lead { margin-block-start: 0.25rem; }
+
+.intro-tasks {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding-inline-start: 1.05rem;
+  color: var(--dark-quiet);
+  line-height: 1.45;
+}
+
+.intro-tasks li::marker { color: var(--gold); }
 .case-header-contact { border-block-start: 1px solid var(--dark-rule); }
 .case-contact-methods { display: grid; min-inline-size: 0; }
   </style>
@@ -2935,11 +2954,18 @@ input {
           </figure>
           <div>
             <h1 id="quick-title"><span>Владимир</span> <span>Туркин</span></h1>
-            <p class="quick-role">Сайты и рабочие процессы</p>
+            <p class="quick-role">Сайты и автоматизация</p>
           </div>
         </header>
         <a class="early-email" href="mailto:gossinternet@internet.ru"><span>Почта</span><span>gossinternet@internet.ru</span></a>
-        <p class="quick-lead">Помогаю собрать заявки в одном месте, вовремя обновлять информацию на сайте и меньше делать вручную.</p>
+        <div class="quick-services">
+          <h2>С чем ко мне прийти</h2>
+          <ul class="intro-tasks">
+            <li>Собрать заявки из разных форм в один список</li>
+            <li>Обновлять данные на сайте автоматически</li>
+            <li>Убрать повторяющиеся ручные действия</li>
+          </ul>
+        </div>
         <nav class="quick-actions" aria-label="Портфолио и контакты">
           <a href="#cases">Смотреть 9 работ</a>
           <a href="https://t.me/wturkin">Telegram</a>

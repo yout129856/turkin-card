@@ -266,12 +266,20 @@ input {
   color: var(--gold);
 }
 
-.hero-lead {
-  max-inline-size: 49ch;
-  margin-block: 1.65rem 1.8rem;
+.intro-tasks {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding-inline-start: 1.05rem;
   color: var(--dark-quiet);
-  font-size: clamp(1.0625rem, 1.42vw, 1.25rem);
-  line-height: 1.58;
+  line-height: 1.45;
+}
+
+.intro-tasks li::marker { color: var(--gold); }
+
+.hero .intro-tasks {
+  margin-block: 1.3rem 1.6rem;
+  font-size: clamp(1rem, 1.38vw, 1.125rem);
 }
 
 .portrait {
@@ -307,6 +315,9 @@ input {
   display: block;
   inline-size: 100%;
   block-size: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 54% center;
 }
 
 .actions {
@@ -1473,10 +1484,6 @@ input {
     line-height: 0.91;
   }
 
-  .hero-lead {
-    margin-block: 1.02rem 1.3rem;
-  }
-
   .portrait {
     justify-self: start;
     inline-size: min(100%, 19rem);
@@ -1730,7 +1737,7 @@ input {
   }
 }
 
-@media (max-width: 43rem) {
+@media (max-width: 44rem) {
   .hero-layout {
     grid-template-columns: minmax(0, 1fr) clamp(5.65rem, 25vw, 9.5rem);
     grid-template-areas: "intro portrait" "details details";
@@ -1743,21 +1750,19 @@ input {
   }
 
   .hero .identity {
-    gap: 0.45rem;
-    font-size: 0.8125rem;
-    line-height: 1.35;
+    max-inline-size: 15ch;
+    color: var(--ivory);
+    font: 400 clamp(1.4rem, 5.5vw, 2rem)/1.1 var(--serif);
   }
 
-  .hero .identity::before {
-    flex-basis: 0.85rem;
-  }
+  .hero .identity::before { display: none; }
+  .hero .early-email { font-size: 0.875rem; }
 
   .hero h1 {
-    margin-block-start: 0.7rem;
-    font-size: clamp(1.9rem, 7vw, 3.1rem);
-    letter-spacing: -0.047em;
+    margin-block-start: 1.08rem;
+    font-size: clamp(2rem, 8vw, 3.25rem);
+    letter-spacing: -0.04em;
     line-height: 1.02;
-    text-wrap: initial;
   }
 
   .hero .portrait {
@@ -1772,8 +1777,9 @@ input {
     block-size: 1rem;
   }
 
-  .hero-lead {
-    margin-block: 1.1rem 1.35rem;
+  .hero .intro-tasks {
+    margin-block: 0.9rem 1.15rem;
+    font-size: 0.9375rem;
   }
 
   .hero .actions {
@@ -1781,8 +1787,9 @@ input {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero .button {
-    justify-content: center;
+  .hero .button-primary {
+    justify-content: space-between;
+    padding-inline: 1rem;
   }
 }
 
@@ -2815,10 +2822,14 @@ input {
         <div class="hero-intro">
           <p class="identity">Туркин Владимир Владимирович</p>
           <a class="early-email" href="mailto:gossinternet@internet.ru"><span>Почта</span><span>gossinternet@internet.ru</span></a>
-          <h1 id="intro">Делаю сайты <span>удобнее для людей</span></h1>
         </div>
         <div class="hero-details">
-          <p class="hero-lead">Помогаю собрать заявки в одном месте, вовремя обновлять информацию на сайте и меньше делать вручную.</p>
+          <h1 id="intro">Сайты, заявки <span>и автоматизация</span></h1>
+          <ul class="intro-tasks">
+            <li>Собрать заявки из разных форм в один список</li>
+            <li>Обновлять данные на сайте автоматически</li>
+            <li>Убрать повторяющиеся ручные действия</li>
+          </ul>
           <div class="actions">
             <a class="button button-primary" href="#cases">Смотреть 9 работ</a>
             <a class="button button-secondary" href="https://t.me/wturkin">Написать в Telegram</a>
