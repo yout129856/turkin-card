@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Визитка с работами по QR — Владимир Туркин</title>
   <meta name="description" content="После первой загрузки все работы и возврат к списку прошли проверку в браузере без сети.">
-  <meta name="theme-color" content="#181a16">
+  <meta name="theme-color" content="#f7f6f1">
   <meta name="googlebot" content="noindex">
   <meta name="bingbot" content="noindex">
   <link rel="canonical" href="https://yout129856.github.io/turkin-card/cases/qr.html">
@@ -2804,6 +2804,82 @@ input {
 .quick-card > .early-email + .quick-lead { margin-block-start: 0.25rem; }
 .case-header-contact { border-block-start: 1px solid var(--dark-rule); }
 .case-contact-methods { display: grid; min-inline-size: 0; }
+
+/* Shared typography and navigation for the card and the case pages. */
+:root {
+  --paper: #f7f6f1;
+  --paper-light: #fffefa;
+  --ink: #1c211d;
+  --quiet: #51594f;
+  --rule: #d6d9cd;
+  --control-border: #8a9285;
+  --bronze: #4a5942;
+  --focus: #426339;
+  --section-space: clamp(2.85rem, 7vw, 6.25rem);
+  --anchor-offset: 0.9rem;
+}
+
+.site-header {
+  --focus: #426339;
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.topbar { min-block-size: clamp(3.55rem, 6.2vw, 4.6rem); }
+
+.site-header .monogram {
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper-light);
+  letter-spacing: -0.07em;
+}
+
+.site-header .site-nav a { color: var(--quiet); font-weight: 580; }
+.site-header .site-nav a:is(:hover, :focus-visible) { color: var(--ink); }
+.site-header .site-nav a:last-child { color: var(--ink); }
+.case-header-contact { border-color: var(--rule); }
+.site-header .early-email { color: var(--ink); }
+.site-header .early-email span:first-child { color: var(--quiet); }
+.site-header .early-email:focus-visible { outline-color: var(--focus); }
+
+.case-study--featured {
+  background-color: #222b23;
+  background-image: linear-gradient(140deg, #303a2c, #222b23 65%);
+  border-color: #424a3c;
+}
+
+.case--compact .case-summary :is(h1, h3) {
+  font: 645 clamp(1.85rem, 3.65vw, 3.35rem)/1.07 var(--sans);
+  letter-spacing: -0.056em;
+  overflow-wrap: normal;
+  text-wrap: pretty;
+}
+
+.case--compact .case-field { letter-spacing: 0; }
+.case--compact .case-highlights { border-radius: 0.2rem; }
+.case--compact .case-next { border-radius: 0.2rem; }
+.case--compact .case-next :is(h2, h4) { letter-spacing: -0.033em; }
+
+.workflow .section-heading h2,
+.contact h2 {
+  font: 620 clamp(2.25rem, 5.5vw, 4.75rem)/0.99 var(--sans);
+  letter-spacing: -0.067em;
+  text-wrap: balance;
+}
+
+.workflow-list h3 { font-family: var(--sans); letter-spacing: -0.04em; }
+.contact, .site-footer { background-color: #222b23; }
+.contact .button-primary { background: #e4d8b8; border-color: #e4d8b8; }
+.contact .button-primary:hover { background: #f6e8c1; border-color: #f6e8c1; }
+
+@media (max-width: 22.5rem) {
+  .site-header .site-nav { gap: 0 0.55rem; }
+  .site-header .site-nav a { font-size: 0.8125rem; }
+}
   </style>
 </head>
 <body class="case-page">
@@ -2815,7 +2891,7 @@ input {
         <span class="wordmark-name">Владимир Туркин</span>
       </a>
       <nav class="site-nav" aria-label="Портфолио">
-        <a href="../#cases">Все работы</a>
+        <a href="../card.html#cases">Все работы</a>
       </nav>
     </div>
     <div class="page-width case-header-contact">
