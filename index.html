@@ -794,6 +794,7 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
 .case-next{gap:.75rem}
 .case-checks dd{line-height:1.4}
 }
+  .draft-copy{display:inline-flex;align-items:center;gap:.46rem;color:var(--gold);min-height:2.8rem;font-size:.91rem;line-height:1.28;font-weight:580;background:transparent;padding:.45rem 0;}.draft-copy:hover{text-decoration:underline;text-underline-offset:.2em}.draft-feedback:not(:empty){display:block;font-size:.88rem;line-height:1.5;padding:0 0 .65rem;color:var(--ivory);}.message-preview p{margin-block-end:.1rem;-webkit-user-select:text}.catalog-shortcuts a[aria-current]{background:var(--forest);color:var(--ivory);border-color:var(--forest)}.catalog-shortcuts [aria-current] .icon{color:var(--gold)}.catalog-shortcuts a{scroll-margin-block-start:1rem}.catalog-shortcuts .icon{width:1.12rem;height:1.12rem}.topic-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:1.25rem;padding:.75rem 1.1rem;color:var(--ivory);margin-block:-1.55rem 1.8rem;border-radius:.6rem;background:var(--graphite);}.topic-author,.topic-actions,.topic-actions > *{display:flex;align-items:center;gap:.48rem}.topic-author{gap:.83rem;min-block-size:2.8rem}.topic-author img{inline-size:2.95rem;block-size:3.25rem;object-fit:cover;border-radius:.3rem}.topic-author > span{font:500 1.4rem/1.16 "VT Folio",Georgia,serif;letter-spacing:-.015em}.topic-author small{display:block;color:var(--gold);font:500 .89rem/1.36 system-ui,sans-serif;letter-spacing:0;margin-top:.16rem}.topic-author .icon{color:var(--gold);width:.98rem;height:.98rem;flex:none}.topic-feedback:empty{position:absolute}.topic-actions{gap:1.32rem;justify-content:space-between}.topic-actions > *{font-size:.95rem;line-height:1.25;min-block-size:2.8rem;font-weight:580}.topic-copy{color:var(--gold);background:transparent;padding:0;text-align:left}.topic-actions .icon{flex:none}.topic-actions > *:hover{text-decoration:underline;text-underline-offset:.2em}.topic-feedback:not(:empty){font-size:.9rem;flex-basis:100%;padding-block:.42rem}.topic-url{width:100%;min-width:0;padding:.62rem;border:1px solid var(--gold);background:var(--ivory);color:var(--graphite);border-radius:.35rem;font-size:1rem}.case-index[data-topic] > a > strong{font-size:clamp(1.38rem,2.1vw,1.7rem)}@media (min-width:64rem){.case-index[data-topic]{grid-template-columns:repeat(3,minmax(0,1fr))}.cases .case-index[data-topic] > a:nth-child(n){grid-column:span 1;padding-block-start:0}.case-index[data-topic] .case-index-visual{min-block-size:12rem}}@media (min-width:43rem) and (max-width:63.99rem){.case-index[data-topic] > .topic-last{grid-column:1 / -1}.case-index[data-topic] > a:not(.topic-last){padding-block-start:0}}@media (max-width:61.99rem){.topic-bar{margin-block:-.6rem 1.4rem}}@media (max-width:46rem){.topic-bar{padding:.91rem 1rem .17rem;margin-block:-.65rem 1.23rem;gap:.68rem}.topic-author,.topic-actions{width:100%}.topic-author .icon{margin-left:auto}.topic-actions{gap:.6rem;border-block-start:1px solid #53675c}.topic-actions > *{font-size:.9rem;gap:.4rem}.topic-actions a .icon{display:none}.topic-actions a{text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#8f9f92}.topic-feedback:not(:empty),.topic-url{margin-block:-.53rem .67rem}.topic-feedback:not(:empty){padding:0}}@media (max-width:43rem){.catalog-shortcuts a{flex-direction:column;gap:.36rem;padding-block:.65rem;font-size:.92rem;justify-content:start}.catalog-shortcuts a .icon{display:block;width:1.32rem;height:1.32rem}.catalog-shortcuts a span{max-inline-size:9.25ch}.case-index[data-topic] > a > strong{font-size:1.53rem}}@media (max-width:23rem){.catalog-shortcuts a{font-size:.84rem}.topic-bar{padding-inline:.72rem}.topic-author{gap:.55rem}.topic-author > span{font-size:1.27rem}.topic-author small{font-size:.81rem}.topic-actions > *{font-size:.83rem}.topic-actions{gap:.32rem}}@media print{.topic-bar,.catalog-shortcuts,.draft-copy,.draft-feedback{display:none !important}.case-index[data-topic] > a[hidden]{display:grid !important}}
   </style>
 </head>
 <body id="top">
@@ -860,42 +861,44 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
           </div>
         </header>
         <div class="catalog-guide">
-          <nav class="catalog-shortcuts" aria-label="Популярные задачи">
-            <a href="#case-registration"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-form"></use></svg><span>Собрать заявки</span></a>
-            <a href="#case-data"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-site"></use></svg><span>Обновить сайт</span></a>
-            <a href="#case-knowledge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-folder"></use></svg><span>Файлы без копий</span></a>
-          </nav>
+          <nav class="catalog-shortcuts" aria-label="Подборки работ" hidden>
+            <a id="topic-site" href="#topic-site" data-members="registration data navigation" aria-controls="portfolio-grid"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-site"></use></svg><span>Сайт и заявки</span></a>
+            <a id="topic-team" href="#topic-team" data-members="knowledge ai remote" aria-controls="portfolio-grid"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-folder"></use></svg><span>Для команды</span></a>
+            <a id="topic-media" href="#topic-media" data-members="qr preview motion" aria-controls="portfolio-grid"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-sound"></use></svg><span>Визитка и видео</span></a>
+            </nav>
           <details id="expertise" class="case-picker" tabindex="-1">
             <summary>Найти по своей задаче</summary>
             <nav class="expertise-list" aria-label="Найти работу по задаче">
-              <div class="expertise-item">
-                <h3>Заявки, сайт и файлы</h3>
-                <ul role="list" class="expertise-cases">
-                  <li><a href="#case-registration"><i aria-hidden="true">01</i>Заявки приходят из разных форм</a></li>
-                  <li><a href="#case-data"><i aria-hidden="true">02</i>На сайте остаются старые данные</a></li>
-                  <li><a href="#case-knowledge"><i aria-hidden="true">03</i>У одного файла несколько копий</a></li>
-                </ul>
-              </div>
-              <div class="expertise-item">
-                <h3>Ассистент, меню и доступ</h3>
-                <ul role="list" class="expertise-cases">
-                  <li><a href="#case-ai"><i aria-hidden="true">04</i>Нужно отменить один из двух переносов</a></li>
-                  <li><a href="#case-navigation"><i aria-hidden="true">05</i>С телефона трудно найти нужный раздел</a></li>
-                  <li><a href="#case-remote"><i aria-hidden="true">06</i>С VPN не открывается рабочий стол</a></li>
-                </ul>
-              </div>
-              <div class="expertise-item">
-                <h3>Визитка, ссылки и видео</h3>
-                <ul role="list" class="expertise-cases">
-                  <li><a href="#case-qr"><i aria-hidden="true">07</i>QR ведёт через лишнюю страницу</a></li>
-                  <li><a href="#case-preview"><i aria-hidden="true">08</i>В Telegram у ссылки нет фото</a></li>
-                  <li><a href="#case-motion"><i aria-hidden="true">09</i>Есть текст, нужен ролик с озвучкой</a></li>
-                </ul>
-              </div>
+              <div class="expertise-item"><h3>Сайт и заявки</h3><ul role="list" class="expertise-cases">
+              <li><a href="#case-registration"><i aria-hidden="true">01</i>Заявки приходят из разных форм</a></li>
+              <li><a href="#case-data"><i aria-hidden="true">02</i>На сайте остаются старые данные</a></li>
+              <li><a href="#case-navigation"><i aria-hidden="true">05</i>С телефона трудно найти нужный раздел</a></li>
+              </ul></div>
+              <div class="expertise-item"><h3>Для команды</h3><ul role="list" class="expertise-cases">
+              <li><a href="#case-knowledge"><i aria-hidden="true">03</i>У одного файла несколько копий</a></li>
+              <li><a href="#case-ai"><i aria-hidden="true">04</i>Нужно отменить один из двух переносов</a></li>
+              <li><a href="#case-remote"><i aria-hidden="true">06</i>С VPN не открывается рабочий стол</a></li>
+              </ul></div>
+              <div class="expertise-item"><h3>Визитка и видео</h3><ul role="list" class="expertise-cases">
+              <li><a href="#case-qr"><i aria-hidden="true">07</i>QR ведёт через лишнюю страницу</a></li>
+              <li><a href="#case-preview"><i aria-hidden="true">08</i>В Telegram у ссылки нет фото</a></li>
+              <li><a href="#case-motion"><i aria-hidden="true">09</i>Есть текст, нужен ролик с озвучкой</a></li>
+              </ul></div>
             </nav>
           </details>
         </div>
-        <nav class="case-index case-index--curated" aria-label="Все девять работ">
+        <section class="topic-bar" aria-label="Выбранная подборка" hidden>
+          <a class="topic-author" href="#top" title="К началу визитки">
+            <span>Владимир Туркин<small></small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg>
+          </a>
+          <div class="topic-actions">
+            <button type="button" class="topic-copy" aria-label="Скопировать ссылку на подборку"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-copy"></use></svg>Скопировать ссылку</button>
+            <a href="#cases">Все 9 работ<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-menu"></use></svg></a>
+          </div>
+          <span class="topic-feedback" role="status"></span>
+          <input type="text" aria-label="Ссылка на подборку" class="topic-url" readonly hidden>
+        </section>
+        <nav class="case-index case-index--curated" id="portfolio-grid" aria-label="Все девять работ">
           <a class="case-index-featured" id="work-registration" href="#case-registration">
             <span class="case-index-action"><i aria-hidden="true">01</i>Заявки</span>
             <strong>Запись и лист ожидания</strong>
@@ -1184,6 +1187,8 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                 <details class="message-preview">
                   <summary>Посмотреть черновик</summary>
                   <p>Владимир, добрый день! Хочу обсудить учёт заявок из нескольких форм и статусы для участников.</p>
+                  <button type="button" class="draft-copy" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-copy"></use></svg>Скопировать текст</button>
+                  <span class="draft-feedback" role="status"></span>
                 </details>
                 <a class="case-email" href="mailto:gossinternet@internet.ru?subject=%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D1%8C%20%D0%B8%20%D0%BB%D0%B8%D1%81%D1%82%20%D0%BE%D0%B6%D0%B8%D0%B4%D0%B0%D0%BD%D0%B8%D1%8F&amp;body=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%20%D0%B8%D0%B7%20%D0%BD%D0%B5%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%B8%D1%85%20%D1%84%D0%BE%D1%80%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2." aria-label="Написать на почту gossinternet@internet.ru по этой задаче">gossinternet@internet.ru</a>
               </div>
@@ -1355,6 +1360,8 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                   <details class="message-preview">
                     <summary>Посмотреть черновик</summary>
                     <p>Владимир, добрый день! Хочу обсудить обновление карточек сайта из внешнего источника.</p>
+                  <button type="button" class="draft-copy" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-copy"></use></svg>Скопировать текст</button>
+                  <span class="draft-feedback" role="status"></span>
                   </details>
                   <a class="case-email" href="mailto:gossinternet@internet.ru?subject=%D0%9E%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B5&amp;body=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B8%D0%B7%20%D0%B2%D0%BD%D0%B5%D1%88%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0." aria-label="Написать на почту gossinternet@internet.ru по этой задаче">gossinternet@internet.ru</a>
                 </div>
@@ -1515,6 +1522,8 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                   <details class="message-preview">
                     <summary>Посмотреть черновик</summary>
                     <p>Владимир, добрый день! Хочу обсудить общий каталог результатов и защиту от дублей.</p>
+                  <button type="button" class="draft-copy" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-copy"></use></svg>Скопировать текст</button>
+                  <span class="draft-feedback" role="status"></span>
                   </details>
                   <a class="case-email" href="mailto:gossinternet@internet.ru?subject=%D0%9E%D0%B4%D0%B8%D0%BD%20%D1%84%D0%B0%D0%B9%D0%BB%20%D0%BD%D0%B0%20%D0%B4%D0%B2%D1%83%D1%85%20%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%B0%D1%85&amp;body=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%89%D0%B8%D0%B9%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2%20%D0%B8%20%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%83%20%D0%BE%D1%82%20%D0%B4%D1%83%D0%B1%D0%BB%D0%B5%D0%B9." aria-label="Написать на почту gossinternet@internet.ru по этой задаче">gossinternet@internet.ru</a>
                 </div>
@@ -1697,6 +1706,8 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                   <details class="message-preview">
                     <summary>Посмотреть черновик</summary>
                     <p>Владимир, добрый день! Хочу обсудить проверку команд ассистента в расписании.</p>
+                  <button type="button" class="draft-copy" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-copy"></use></svg>Скопировать текст</button>
+                  <span class="draft-feedback" role="status"></span>
                   </details>
                   <a class="case-email" href="mailto:gossinternet@internet.ru?subject=%D0%9E%D1%82%D0%BC%D0%B5%D0%BD%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81%D0%B0%20%D0%BF%D0%BE%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8E&amp;body=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D1%83%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B2%20%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B8." aria-label="Написать на почту gossinternet@internet.ru по этой задаче">gossinternet@internet.ru</a>
                 </div>
@@ -1884,6 +1895,8 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                   <details class="message-preview">
                     <summary>Посмотреть черновик</summary>
                     <p>Владимир, добрый день! Хочу обсудить мобильное меню и доступность кнопки связи.</p>
+                  <button type="button" class="draft-copy" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-copy"></use></svg>Скопировать текст</button>
+                  <span class="draft-feedback" role="status"></span>
                   </details>
                   <a class="case-email" href="mailto:gossinternet@internet.ru?subject=%D0%9C%D0%B5%D0%BD%D1%8E%20%D0%B8%20%D1%81%D0%B2%D1%8F%D0%B7%D1%8C%20%D0%BD%D0%B0%20%D0%BE%D0%B4%D0%BD%D0%BE%D0%BC%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B5&amp;body=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B5%D0%BD%D1%8E%20%D0%B8%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D0%B8%20%D1%81%D0%B2%D1%8F%D0%B7%D0%B8." aria-label="Написать на почту gossinternet@internet.ru по этой задаче">gossinternet@internet.ru</a>
                 </div>
@@ -2048,6 +2061,8 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                   <details class="message-preview">
                     <summary>Посмотреть черновик</summary>
                     <p>Владимир, добрый день! Хочу обсудить подключение к рабочему серверу при включённом VPN.</p>
+                  <button type="button" class="draft-copy" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-copy"></use></svg>Скопировать текст</button>
+                  <span class="draft-feedback" role="status"></span>
                   </details>
                   <a class="case-email" href="mailto:gossinternet@internet.ru?subject=%D0%A0%D0%B0%D0%B1%D0%BE%D1%87%D0%B8%D0%B9%20%D1%81%D1%82%D0%BE%D0%BB%20%D1%81%20%D0%B2%D0%BA%D0%BB%D1%8E%D1%87%D1%91%D0%BD%D0%BD%D1%8B%D0%BC%20VPN&amp;body=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B5%D0%BC%D1%83%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%83%20%D0%BF%D1%80%D0%B8%20%D0%B2%D0%BA%D0%BB%D1%8E%D1%87%D1%91%D0%BD%D0%BD%D0%BE%D0%BC%20VPN." aria-label="Написать на почту gossinternet@internet.ru по этой задаче">gossinternet@internet.ru</a>
                 </div>
@@ -2216,6 +2231,8 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                   <details class="message-preview">
                     <summary>Посмотреть черновик</summary>
                     <p>Владимир, добрый день! Хочу обсудить визитку с прямым QR и портфолио.</p>
+                  <button type="button" class="draft-copy" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-copy"></use></svg>Скопировать текст</button>
+                  <span class="draft-feedback" role="status"></span>
                   </details>
                   <a class="case-email" href="mailto:gossinternet@internet.ru?subject=%D0%9E%D1%82%20QR%20%D1%81%D1%80%D0%B0%D0%B7%D1%83%20%D0%BA%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%BC&amp;body=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D1%81%20%D0%BF%D1%80%D1%8F%D0%BC%D1%8B%D0%BC%20QR%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE." aria-label="Написать на почту gossinternet@internet.ru по этой задаче">gossinternet@internet.ru</a>
                 </div>
@@ -2383,6 +2400,8 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                   <details class="message-preview">
                     <summary>Посмотреть черновик</summary>
                     <p>Владимир, добрый день! Хочу обсудить обложку и превью ссылки в Telegram.</p>
+                  <button type="button" class="draft-copy" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-copy"></use></svg>Скопировать текст</button>
+                  <span class="draft-feedback" role="status"></span>
                   </details>
                   <a class="case-email" href="mailto:gossinternet@internet.ru?subject=%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D1%81%20%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%D0%BE%D0%BC%20%D0%B2%20Telegram&amp;body=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D1%83%20%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B8%20%D0%B2%20Telegram." aria-label="Написать на почту gossinternet@internet.ru по этой задаче">gossinternet@internet.ru</a>
                 </div>
@@ -2552,6 +2571,8 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                   <details class="message-preview">
                     <summary>Посмотреть черновик</summary>
                     <p>Владимир, добрый день! Хочу обсудить вертикальный ролик с озвучкой и титрами.</p>
+                  <button type="button" class="draft-copy" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-copy"></use></svg>Скопировать текст</button>
+                  <span class="draft-feedback" role="status"></span>
                   </details>
                   <a class="case-email" href="mailto:gossinternet@internet.ru?subject=%D0%92%D0%B5%D1%80%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D1%81%20%D0%BE%D0%B7%D0%B2%D1%83%D1%87%D0%BA%D0%BE%D0%B9&amp;body=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B5%D1%80%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D1%81%20%D0%BE%D0%B7%D0%B2%D1%83%D1%87%D0%BA%D0%BE%D0%B9%20%D0%B8%20%D1%82%D0%B8%D1%82%D1%80%D0%B0%D0%BC%D0%B8." aria-label="Написать на почту gossinternet@internet.ru по этой задаче">gossinternet@internet.ru</a>
                 </div>
@@ -2761,6 +2782,149 @@ for (const control of document.querySelectorAll("[data-share-control]")) {
   link.hidden = true;
   button.hidden = false;
 }
+;(() => {
+for (const preview of document.querySelectorAll('.message-preview')) {
+const button = preview.querySelector('.draft-copy');
+const status = preview.querySelector('.draft-feedback');
+const body = preview.querySelector('p');
+button.hidden = false;
+preview.addEventListener('toggle', () => { if (!preview.open) status.textContent = ''; });
+button.addEventListener('click', async () => {
+status.textContent = '';
+try {
+await navigator.clipboard.writeText(body.textContent.trim());
+status.textContent = 'Текст скопирован.';
+} catch {
+const range = document.createRange();
+range.selectNodeContents(body);
+const selection = window.getSelection();
+selection?.removeAllRanges();
+selection?.addRange(range);
+status.textContent = 'Скопируйте текст вручную. На телефоне удерживайте палец на тексте.';
+}
+});
+}
+})();
+;(() => {
+const toolbar = document.querySelector('.catalog-shortcuts');
+const picker = document.getElementById('expertise');
+const gallery = document.getElementById('portfolio-grid');
+const bar = document.querySelector('.topic-bar');
+const input = bar.querySelector('.topic-url');
+const feedback = bar.querySelector('.topic-feedback');
+const portrait = document.querySelector('.profile-portrait img').cloneNode();
+portrait.alt = '';
+bar.querySelector('.topic-author').prepend(portrait);
+const label = gallery.getAttribute('aria-label');
+const topics = new Map([...toolbar.querySelectorAll('a')].map(link => [link.id, {
+link, members: link.dataset.members.split(' '), name: link.textContent.trim()
+}]));
+const links = ['previous','next'].map(dir => document.querySelector('.case-'+dir+'-work'));
+const contact = document.querySelector('.case-neighbors a[href="#contact"]');
+const cards = [...gallery.children].map(tile => {
+const key = tile.id.slice(5);
+const article = document.getElementById('case-'+key);
+const nav = article.querySelector('.case-neighbors');
+const header = article.querySelector('.case-reading-head');
+const count = header.querySelector('.case-count');
+const back = header.querySelector('.case-back-link');
+return {key,tile,nav,header,count,back,original:[...nav.children],caption:count.textContent,pos:header.style.getPropertyValue('--position')};
+});
+let active;
+function neighbor(link,key) {
+const node = link.cloneNode(true);
+node.setAttribute('href','#case-'+key);
+node.querySelector('strong').textContent = document.querySelector('#work-'+key+' strong').textContent;
+return node;
+}
+function display(topic) {
+if (topic === active) return;
+active = topic;
+for (const item of topics.values()) {
+if (item === active) item.link.setAttribute('aria-current','true');
+else item.link.removeAttribute('aria-current');
+}
+const group = active?.members;
+for (const card of cards) {
+const i = group?.indexOf(card.key) ?? -1;
+card.tile.hidden = !!active && i < 0;
+card.tile.classList.toggle('topic-last', i === 2);
+card.count.textContent = i < 0 ? card.caption : 'В подборке '+(i+1)+' из 3';
+card.back.setAttribute('href',i < 0 ? '#cases' : active.link.hash);
+card.back.lastChild.textContent = i < 0 ? 'Все работы' : 'К подборке';
+card.header.style.setProperty('--position',i < 0 ? card.pos : (i+1)*3);
+if (i < 0) card.nav.replaceChildren(...card.original);
+else {
+const route = [];
+if (i > 0) route.push(neighbor(links[0],group[i-1]));
+if (i < 2) route.push(neighbor(links[1],group[i+1]));
+else route.push(contact.cloneNode(true));
+card.nav.replaceChildren(...route);
+}
+}
+gallery.toggleAttribute('data-topic',!!active);
+gallery.setAttribute('aria-label',active ? active.name+' · 3 работы' : label);
+bar.hidden = !active;
+bar.querySelector('small').textContent = active ? active.name+' · 3 работы' : '';
+input.hidden = true;
+input.value = '';
+feedback.textContent = '';
+}
+function route() {
+const key = location.hash.slice(1);
+const target = document.getElementById(key);
+const slug = target?.closest('.case-study, .case-index > a')?.id.slice(5);
+let next = topics.get(key);
+if (next) picker.open = false;
+if (slug) {
+const current = history.state?.vtCollection === undefined ? active : topics.get(history.state.vtCollection);
+if (current?.members.includes(slug)) {
+next = current;
+}
+if (history.state?.vtCollection === undefined) {
+try { history.replaceState({...history.state,vtCollection:next?.link.id || ''},''); } catch {}
+}
+}
+const moved = next !== active;
+display(next);
+if (moved && target && (slug || key === 'contact' || next)) {
+target.scrollIntoView({block:'start'});
+}
+}
+bar.querySelector('.topic-copy').addEventListener('click',async () => {
+const source = active;
+if (!source) return;
+const destination = new URL(location.href);
+destination.search = '';
+destination.hash = source.link.hash;
+const url = destination.href;
+feedback.textContent = '';
+try {
+await navigator.clipboard.writeText(url);
+if (source !== active) return;
+input.hidden = true;
+feedback.textContent = 'Ссылка скопирована.';
+} catch {
+if (source !== active) return;
+input.value = url;
+input.hidden = false;
+input.focus();
+input.select();
+feedback.textContent = 'Скопируйте выделенную ссылку.';
+}
+});
+document.querySelector('.work-intro p').textContent = 'Все девять работ — со сравнением «до и после». Выберите тему, чтобы увидеть три примера.';
+toolbar.addEventListener('click',event => {
+const choice = event.target.closest('a');
+if (choice && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+picker.open = false;
+display(topics.get(choice.id));
+}
+});
+toolbar.hidden = false;
+window.addEventListener('hashchange',route);
+route();
+})();
   </script>
 </body>
 </html>
