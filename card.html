@@ -3093,6 +3093,87 @@ input {
   .catalog-shortcuts a::after { display: none; }
   .case-index--curated > a:not(.case-index-featured) .case-change { font-size: 0.8125rem; }
 }
+
+.case.case--verified {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "summary" "example" "proof" "details" "contact" "actions";
+}
+
+.case--verified > .case-proof--visible {
+  grid-area: proof;
+  margin: 0;
+  padding: clamp(0.82rem, 2.2vw, 1.15rem);
+  border: 1px solid var(--case-rule);
+  border-inline-start: 2px solid var(--case-accent);
+  border-radius: 0.2rem;
+  background: var(--case-result-bg);
+  scroll-margin-block-start: 1rem;
+}
+
+.case-proof--visible :is(h2, h4) {
+  font: 675 clamp(1.16rem, 2.25vw, 1.38rem)/1.16 var(--sans);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.case-proof--visible .case-checks > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem;
+  padding: 0.62rem 0;
+  border: 0;
+  border-block-start: 1px solid var(--case-rule);
+  background: none;
+}
+
+.case-proof--visible .case-checks > div:last-child { padding-block-end: 0; }
+.case-proof--visible .case-checks dt { font-weight: 675; }
+.case-proof--visible .case-checks dd { color: inherit; line-height: 1.45; }
+
+.case-reading-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+  margin-block-start: 0.65rem;
+}
+
+.case-reading-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--case-rule);
+  border-radius: 0.2rem;
+  color: var(--case-accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.case-reading-links a::after {
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 1.4px 1.4px 0;
+  transform: translateY(-0.15rem) rotate(45deg);
+  content: "";
+}
+
+.case-reading-links a:is(:hover, :focus-visible) { border-color: var(--case-accent); text-decoration: underline; }
+.case--verified .case-example-process { margin-block: 0.85rem 0.38rem; color: var(--demo-quiet); font-size: 0.875rem; font-weight: 650; }
+.case--verified .data-flow-steps { margin-block-end: 0; }
+.case--verified .data-flow-steps::after { content: none; }
+.case--verified .registration-flow { margin-block-start: 0; }
+.case--verified :is(.demo-caption strong, .demo-option) { overflow-wrap: normal; }
+.case--verified .demo-option { min-block-size: 2.75rem; }
+
+@media (min-width: 55rem) {
+  .case.case--verified {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
+    grid-template-areas: "summary example" "proof example" "details details" "contact contact" "actions actions";
+  }
+}
   </style>
 </head>
 <body id="top">
@@ -3378,7 +3459,7 @@ input {
           <a class="work-contact" href="#contact">Связаться</a>
         </div>
         <div class="case-study case-study--featured" id="case-registration" tabindex="-1">
-          <article class="case case--compact" aria-labelledby="registration-title">
+          <article class="case case--compact case--verified" aria-labelledby="registration-title">
             <header class="case-summary">
               <div class="case-reading-head">
                 <p class="case-field">Заявки</p>
@@ -3387,32 +3468,20 @@ input {
               <h3 id="registration-title">Запись и лист ожидания</h3>
               <dl class="case-highlights">
                 <div><dt>Задача</dt><dd>У двух форм был общий лимит мест.</dd></div>
-                <div><dt>Что сделал</dt><dd>Свёл заявки в один список и связал его со страницей участника.</dd></div>
-                <div><dt>Что получилось</dt><dd>Участник увидел «Запись подтверждена» в той же вкладке.</dd></div>
+                <div><dt>Что сделал</dt><dd>Свёл заявки в один реестр и связал его со страницей участника.</dd></div>
+                <div><dt>Что получилось</dt><dd>После выделения места статус изменился на «Запись подтверждена» в той же вкладке.</dd></div>
               </dl>
+              <nav class="case-reading-links" aria-label="Разделы кейса">
+                <a href="#demo-registration">К примеру</a>
+                <a href="#proof-registration">К проверке</a>
+              </nav>
             </header>
 
             <figure id="demo-registration" tabindex="-1" class="case-demo registration-demo" data-registration-demo data-registration-state="waiting">
               <figcaption class="demo-caption">
-                <strong>От заявки до места</strong>
+                <strong>Что видит участник</strong>
                 <span>Обезличенный пример</span>
               </figcaption>
-              <div class="case-diagram registration-flow">
-                <ul class="diagram-forms diagram-forms--merge" role="list" aria-label="Откуда пришли заявки">
-                  <li>Форма А</li>
-                  <li>Форма Б</li>
-                </ul>
-                <table class="registration-ledger">
-                  <caption>Общий список заявок</caption>
-                  <tbody>
-                    <tr><th scope="row">Заявка А</th><td>Подтверждена</td></tr>
-                    <tr class="registration-tracked">
-                      <th scope="row">Заявка Б</th>
-                      <td><span data-demo-view="waiting">В ожидании</span><span data-demo-view="confirmed" hidden>Подтверждена</span></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
               <fieldset class="demo-controls" hidden>
                 <legend>Что происходит с заявкой Б</legend>
                 <div class="demo-options">
@@ -3435,24 +3504,38 @@ input {
                 <p class="demo-status-text" data-demo-status>В листе ожидания</p>
                 <p class="demo-explanation" data-demo-explanation>Заявка принята. Место пока не выделено.</p>
               </div>
+              <p class="case-example-process">Как заявки сходятся в один список</p>
+              <div class="case-diagram registration-flow">
+                <ul class="diagram-forms diagram-forms--merge" role="list" aria-label="Откуда пришли заявки">
+                  <li>Форма А</li>
+                  <li>Форма Б</li>
+                </ul>
+                <table class="registration-ledger">
+                  <caption>Общий список заявок</caption>
+                  <tbody>
+                    <tr><th scope="row">Заявка А</th><td>Подтверждена</td></tr>
+                    <tr class="registration-tracked">
+                      <th scope="row">Заявка Б</th>
+                      <td><span data-demo-view="waiting">В ожидании</span><span data-demo-view="confirmed" hidden>Подтверждена</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               <noscript>
                 <p class="demo-explanation demo-fallback">После выделения места та же вкладка покажет «Запись подтверждена».</p>
               </noscript>
             </figure>
 
-            <div class="case-next" id="contact-registration">
-              <div>
-                <h4>Обсудим запись</h4>
-                <p id="contact-task-registration">Расскажите, откуда приходят заявки и как вы сообщаете о местах.</p>
-              </div>
-              <div class="case-contact-methods">
-                <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%20%D0%B8%D0%B7%20%D0%BD%D0%B5%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%B8%D1%85%20%D1%84%D0%BE%D1%80%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2." aria-describedby="contact-task-registration">Написать в Telegram</a>
-                <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-              </div>
-            </div>
+              <section id="proof-registration" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-registration-title">
+                <h4 id="proof-registration-title">Чем подтверждён результат</h4>
+                <dl class="case-checks">
+                  <div><dt>Заявки из обеих форм</dt><dd>Провёл заявки через обе формы и сверил записи в системе учёта и общем реестре.</dd></div>
+                  <div><dt>Статус в открытой вкладке</dt><dd>Подтвердил место. На той же странице участника появился статус «Запись подтверждена».</dd></div>
+                </dl>
+              </section>
 
             <details class="case-details" id="details-registration">
-              <summary>Схема «до и после» и проверка</summary>
+              <summary>Схема «до и после»</summary>
               <figure id="comparison-registration" tabindex="-1" class="case-comparison" aria-labelledby="registration-before-after">
                 <figcaption id="registration-before-after">До и после <span>Обезличенная схема</span></figcaption>
                 <div class="comparison-grid">
@@ -3507,15 +3590,19 @@ input {
                     </dd>
                   </div>
                 </dl>
-                <div class="case-proof">
-                  <h4>Как проверил</h4>
-                  <dl class="case-checks">
-                    <div><dt>Две формы</dt><dd>Провёл заявки через обе формы и сверил записи в CRM и реестре.</dd></div>
-                    <div><dt>Та же вкладка</dt><dd>Подтвердил место и проверил, что открытая страница участника показала новый статус.</dd></div>
-                  </dl>
-                </div>
               </div>
             </details>
+
+            <div class="case-next" id="contact-registration">
+              <div>
+                <h4>Обсудим запись</h4>
+                <p id="contact-task-registration">Расскажите, откуда приходят заявки и как вы сообщаете о местах.</p>
+              </div>
+              <div class="case-contact-methods">
+                <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%20%D0%B8%D0%B7%20%D0%BD%D0%B5%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%B8%D1%85%20%D1%84%D0%BE%D1%80%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2." aria-describedby="contact-task-registration">Написать в Telegram</a>
+                <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+              </div>
+            </div>
 
             <div class="case-nav-actions">
               <a class="case-return" href="#cases">К списку работ</a>
@@ -3536,7 +3623,7 @@ input {
 
         <div class="cases-grid">
           <div class="case-study" id="case-data" tabindex="-1">
-            <article class="case case--compact" aria-labelledby="data-case-title">
+            <article class="case case--compact case--verified" aria-labelledby="data-case-title">
               <header class="case-summary">
                 <div class="case-reading-head">
                   <p class="case-field">Сайт</p>
@@ -3544,15 +3631,19 @@ input {
                 </div>
                 <h3 id="data-case-title">Актуальные сведения на сайте</h3>
                 <dl class="case-highlights">
-                  <div><dt>Задача</dt><dd>Значение на сайте расходилось с данными источника.</dd></div>
-                  <div><dt>Что сделал</dt><dd>Связал поля источника и сайта. Настроил проверку ответа перед сохранением.</dd></div>
-                  <div><dt>Что получилось</dt><dd>Сверил одну рабочую карточку с источником. В тесте сбоя сохранилось прежнее значение.</dd></div>
+                  <div><dt>Задача</dt><dd>Сведения в карточке сайта расходились с данными источника.</dd></div>
+                  <div><dt>Что сделал</dt><dd>Связал поля источника и сайта. Настроил проверку ответа перед обновлением нужной карточки.</dd></div>
+                  <div><dt>Что получилось</dt><dd>Опубликованное значение совпало с источником. В тесте сбоя сохранилось последнее проверенное значение.</dd></div>
                 </dl>
+                <nav class="case-reading-links" aria-label="Разделы кейса">
+                  <a href="#demo-data">К примеру</a>
+                  <a href="#proof-data">К проверке</a>
+                </nav>
               </header>
 
               <figure id="demo-data" tabindex="-1" class="case-demo data-demo" data-case-demo data-demo-state="available">
                 <figcaption class="demo-caption">
-                  <strong>От источника до страницы</strong>
+                  <strong>Что видит посетитель</strong>
                   <span>Обезличенный пример</span>
                 </figcaption>
                 <fieldset class="demo-controls" hidden>
@@ -3573,36 +3664,34 @@ input {
                   </div>
                 </fieldset>
                 <div class="demo-outcome data-flow-example" role="status" aria-atomic="true">
-                  <dl class="data-flow-steps" aria-label="Как сайт обновляет данные">
-                    <div><dt>Источник</dt><dd data-demo-status>По предварительной записи</dd></div>
-                    <div><dt>Сайт</dt><dd data-demo-explanation>Проверяет, что ответ относится к нужной карточке, и сохраняет значение.</dd></div>
-                  </dl>
                   <div class="sample-card">
-                    <p class="demo-outcome-label">Видит посетитель</p>
+                    <p class="demo-outcome-label">Карточка сайта</p>
                     <dl>
                       <dt>Условия посещения</dt>
                       <dd>По предварительной записи</dd>
                     </dl>
                   </div>
+                  <p class="case-example-process">Что происходит с данными</p>
+                  <dl class="data-flow-steps" aria-label="Как сайт обновляет данные">
+                    <div><dt>Источник</dt><dd data-demo-status>По предварительной записи</dd></div>
+                    <div><dt>Сайт</dt><dd data-demo-explanation>Проверяет, что ответ относится к нужной карточке, и сохраняет значение.</dd></div>
+                  </dl>
                 </div>
                 <noscript>
                   <p class="demo-explanation demo-fallback">При сбое карточка показывает данные последнего успешного обновления.</p>
                 </noscript>
               </figure>
 
-              <div class="case-next" id="contact-data">
-                <div>
-                  <h4>Обсудить обновление сайта</h4>
-                  <p id="contact-task-data">Пришлите страницу и расскажите, откуда на неё должны поступать сведения.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B8%D0%B7%20%D0%B2%D0%BD%D0%B5%D1%88%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0." aria-describedby="contact-task-data">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
+                <section id="proof-data" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-data-title">
+                  <h4 id="proof-data-title">Чем подтверждён результат</h4>
+                  <dl class="case-checks">
+                    <div><dt>Сверка публичной карточки</dt><dd>Обновил одну карточку и сравнил опубликованное значение с источником. Значения совпали.</dd></div>
+                    <div><dt>Тест недоступности источника</dt><dd>Проверил сценарий сбоя. Карточка продолжила показывать последнее проверенное значение.</dd></div>
+                  </dl>
+                </section>
 
               <details class="case-details" id="details-data">
-                <summary>Схема «до и после» и проверка</summary>
+                <summary>Схема «до и после»</summary>
                 <figure id="comparison-data" tabindex="-1" class="case-comparison" aria-labelledby="data-before-after">
                   <figcaption id="data-before-after">До и после <span>Обезличенная схема</span></figcaption>
                   <div class="comparison-grid">
@@ -3653,15 +3742,19 @@ input {
                       </dd>
                     </div>
                   </dl>
-                  <div class="case-proof">
-                    <h4>Как проверил</h4>
-                    <dl class="case-checks">
-                      <div><dt>Публичная карточка</dt><dd>Обновил одну карточку и сравнил опубликованное значение с источником.</dd></div>
-                      <div><dt>Тест недоступности</dt><dd>Отдельно проверил, что при недоступном источнике сохраняется последнее подтверждённое значение.</dd></div>
-                    </dl>
-                  </div>
                 </div>
               </details>
+
+              <div class="case-next" id="contact-data">
+                <div>
+                  <h4>Обсудить обновление сайта</h4>
+                  <p id="contact-task-data">Пришлите страницу и расскажите, откуда на неё должны поступать сведения.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B8%D0%B7%20%D0%B2%D0%BD%D0%B5%D1%88%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0." aria-describedby="contact-task-data">Написать в Telegram</a>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
