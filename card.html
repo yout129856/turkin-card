@@ -2583,461 +2583,6 @@ input {
 .registration-demo .demo-controls { margin-block-start: 0.9rem; }
 .registration-demo .registration-ticket { margin-block-start: 0.72rem; }
 
-.case-preview,
-.case-preview * {
-  box-sizing: border-box;
-}
-
-.case-preview {
-  --case-preview-muted: #595347;
-  --case-preview-positive: #225541;
-  --case-preview-rule: #d7d1c3;
-  --case-preview-paper: #fffdf7;
-  display: grid;
-  gap: 0.32rem;
-  inline-size: 100%;
-  min-inline-size: 0;
-  align-self: end;
-  margin-block-start: 0.4rem;
-  padding: 0.42rem;
-  border: 1px solid var(--case-preview-rule);
-  border-radius: 0.22rem;
-  background: #f0ede4;
-  color: #282820;
-  font: 500 0.75rem/1.26 var(--sans, system-ui, sans-serif);
-  letter-spacing: normal;
-  text-align: start;
-  text-wrap: wrap;
-  overflow-wrap: break-word;
-  container: case-preview / inline-size;
-}
-
-.case-preview__note {
-  color: var(--case-preview-muted);
-  font-size: inherit;
-  font-weight: 500;
-}
-
-.case-preview__positive {
-  color: var(--case-preview-positive);
-  font-weight: 700;
-}
-
-.case-preview--registration {
-  --case-preview-muted: #dcd0bb;
-  --case-preview-positive: #b7e5c1;
-  --case-preview-rule: #566256;
-  padding: 0.55rem 0.65rem;
-  gap: 0.36rem;
-  background: #262e27;
-  color: #faf2e4;
-}
-
-.case-preview__forms {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  justify-items: center;
-  gap: 0.45rem;
-  padding-block-end: 0.45rem;
-}
-
-.case-preview__forms::after {
-  position: absolute;
-  inset: auto 25% 0;
-  block-size: 0.4rem;
-  border: solid var(--case-preview-rule);
-  border-width: 0 1px 1px;
-  content: "";
-}
-
-.case-preview__form {
-  font-weight: 650;
-}
-
-.case-preview__registry {
-  justify-self: center;
-  color: #f3d9a8;
-  font-weight: 700;
-}
-
-.case-preview__participant {
-  display: grid;
-  gap: 0.28rem;
-  padding: 0.36rem 0.4rem;
-  border: 1px solid var(--case-preview-rule);
-  background: #303b32;
-}
-
-.case-preview__transition {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1.25fr);
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.case-preview__waiting {
-  color: #ffddaa;
-}
-
-.case-preview__arrow {
-  color: var(--case-preview-muted);
-  font-size: 0.95rem;
-  line-height: 1;
-}
-
-.case-preview--data {
-  --case-preview-rule: #cdd7cb;
-  background: #edf2e9;
-}
-
-.case-preview__data-rows {
-  display: grid;
-  border-block-start: 1px solid var(--case-preview-rule);
-  background: var(--case-preview-paper);
-}
-
-.case-preview__data-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.18rem 0.3rem;
-  border-block-end: 1px solid var(--case-preview-rule);
-}
-
-.case-preview__value {
-  color: var(--case-preview-positive);
-  font-size: 0.9rem;
-}
-
-.case-preview--knowledge {
-  --case-preview-rule: #d6cec1;
-  background: #f3eee2;
-}
-
-.case-preview__code {
-  color: #543c25;
-  font-weight: 700;
-}
-
-.case-preview__catalog-items {
-  display: grid;
-  grid-template-columns: minmax(2.4rem, 0.8fr) minmax(3.55rem, 1.2fr);
-  gap: 0.28rem;
-  padding-block-start: 0.23rem;
-  border-block-start: 1px dashed #aa9881;
-}
-
-.case-preview__catalog-item {
-  display: grid;
-  align-content: start;
-  gap: 0.06rem;
-  padding: 0.24rem 0.2rem;
-  border: 1px solid var(--case-preview-rule);
-  background: var(--case-preview-paper);
-}
-
-.case-preview__count {
-  color: #543c25;
-  font-size: 0.95rem;
-}
-
-.case-preview--ai {
-  --case-preview-rule: #ded0c4;
-  background: #f5eee8;
-}
-
-.case-preview__reply {
-  padding-inline-start: 0.35rem;
-  border-inline-start: 2px solid #9a6b55;
-  font-weight: 650;
-}
-
-.case-preview__decision {
-  display: grid;
-  grid-template-columns: 1rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 0.2rem;
-  padding-block-start: 0.22rem;
-  border-block-start: 1px solid var(--case-preview-rule);
-}
-
-.case-preview__letter {
-  color: #665348;
-  font-weight: 650;
-}
-
-.case-preview__cancelled {
-  color: #873e2f;
-}
-
-.case-preview--navigation {
-  --case-preview-rule: #cad3d9;
-  background: #ecf1f3;
-}
-
-.case-preview__mobile-menu {
-  border: 1px solid #aebcc6;
-  border-block-start: 2px solid #526f80;
-  background: #fafdfe;
-}
-
-.case-preview__menu-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.12rem 0.25rem;
-  padding: 0.22rem 0.28rem;
-  border-block-end: 1px solid var(--case-preview-rule);
-  color: #2e4657;
-}
-
-.case-preview__contact {
-  color: #2d5168;
-}
-
-.case-preview__menu-items {
-  display: grid;
-  gap: 0.16rem;
-  padding: 0.25rem 0.28rem;
-}
-
-.case-preview__menu-item {
-  padding-inline-start: 0.36rem;
-  border-inline-start: 1px solid #adbfc9;
-}
-
-.case-preview--remote {
-  --case-preview-positive: #b5e5c5;
-  background: #e9efeb;
-}
-
-.case-preview__remote-window {
-  display: grid;
-  border: 1px solid #3d504a;
-  border-radius: 0.16rem;
-  background: #24352f;
-  color: #f1f6f0;
-}
-
-.case-preview__remote-bar {
-  padding: 0.2rem 0.27rem;
-  border-block-end: 1px solid #6b8176;
-  background: #344a40;
-  font-weight: 650;
-}
-
-.case-preview__remote-path {
-  display: grid;
-  gap: 0.24rem;
-  padding: 0.27rem;
-}
-
-.case-preview__route {
-  color: #e4e9e4;
-}
-
-.case-preview--qr {
-  --case-preview-rule: #d5ccbb;
-  background: #f3eee1;
-}
-
-.case-preview__qr-flow {
-  display: grid;
-  gap: 0.32rem;
-}
-
-.case-preview__qr-origin {
-  display: flex;
-  align-items: center;
-  gap: 0.42rem;
-  color: #624624;
-}
-
-.case-preview__qr-arrow {
-  transform: rotate(90deg);
-  font-size: 1rem;
-  line-height: 1;
-}
-
-.case-preview__page {
-  display: grid;
-  align-content: center;
-  gap: 0.14rem;
-  padding: 0.26rem 0.3rem;
-  border: 1px solid var(--case-preview-rule);
-  background: var(--case-preview-paper);
-}
-
-.case-preview__page-heading {
-  padding-block-end: 0.14rem;
-  border-block-end: 1px solid var(--case-preview-rule);
-  color: #624624;
-}
-
-.case-preview--link {
-  --case-preview-rule: #d4cedc;
-  background: #f0edf4;
-}
-
-.case-preview__link-source {
-  color: #55435e;
-}
-
-.case-preview__link-card {
-  display: grid;
-  gap: 0.22rem;
-  padding: 0.22rem;
-  border-inline-start: 2px solid #826693;
-  background: #fcfaff;
-}
-
-.case-preview__portrait {
-  position: relative;
-  display: block;
-  min-block-size: 1.8rem;
-  overflow: hidden;
-  background: #e4dbe8;
-}
-
-.case-preview__portrait::before,
-.case-preview__portrait::after {
-  position: absolute;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  background: #806887;
-  content: "";
-}
-
-.case-preview__portrait::before {
-  inset-block-start: 0.23rem;
-  inline-size: 0.66rem;
-  block-size: 0.66rem;
-  border-radius: 50%;
-}
-
-.case-preview__portrait::after {
-  inset-block-start: 0.98rem;
-  inline-size: 1.3rem;
-  block-size: 1.4rem;
-  border-radius: 60% 60% 0 0;
-}
-
-.case-preview__link-copy {
-  display: grid;
-  align-content: center;
-  gap: 0.08rem;
-}
-
-.case-preview--motion {
-  --case-preview-rule: #cbd6d3;
-  background: #edf1ed;
-}
-
-.case-preview__motion-body {
-  display: grid;
-  gap: 0.28rem;
-}
-
-.case-preview__tracks {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-content: center;
-  align-items: center;
-  gap: 0.18rem 0.32rem;
-}
-
-.case-preview__track {
-  --case-preview-track: #467365;
-  --case-preview-split: var(--case-preview-paper);
-  block-size: 0.46rem;
-  background: linear-gradient(to right,
-    var(--case-preview-track) 36%, var(--case-preview-split) 36% 41%,
-    var(--case-preview-track) 41% 68%, var(--case-preview-split) 68% 73%,
-    var(--case-preview-track) 73%);
-}
-
-.case-preview__track--titles {
-  --case-preview-track: #9c6c48;
-  block-size: 0.31rem;
-}
-
-.case-preview__track--scenes {
-  --case-preview-track: #667e99;
-}
-
-.case-preview__export {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding-block-start: 0.25rem;
-  border-block-start: 1px solid var(--case-preview-rule);
-  color: #2a5346;
-}
-
-.case-preview__portrait-frame {
-  inline-size: 0.82rem;
-  aspect-ratio: 9 / 16;
-  flex: none;
-  border: 1px solid #3c6456;
-  background: linear-gradient(155deg, #c0dace 0 47%, #87ae9b 47%);
-}
-
-.case-preview__export-label {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.08rem 0.3rem;
-}
-
-.case-preview__duration {
-  white-space: nowrap;
-}
-
-@container case-preview (max-width: 6.5rem) {
-  .case-preview__catalog-items {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@container case-preview (min-width: 10.5rem) {
-  .case-preview__qr-flow {
-    grid-template-columns: max-content minmax(0, 1fr);
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .case-preview__qr-arrow {
-    transform: none;
-  }
-
-  .case-preview__link-card {
-    grid-template-columns: minmax(2.65rem, 0.38fr) minmax(0, 1fr);
-  }
-
-  .case-preview__portrait::before {
-    inset-block-start: calc(50% - 0.73rem);
-  }
-
-  .case-preview__portrait::after {
-    inset-block-start: calc(50% + 0.03rem);
-  }
-
-  .case-preview__motion-body {
-    grid-template-columns: minmax(0, 1fr) max-content;
-    align-items: center;
-    gap: 0.55rem;
-  }
-
-  .case-preview__export {
-    padding-block-start: 0;
-    padding-inline-start: 0.45rem;
-    border-block-start: 0;
-    border-inline-start: 1px solid var(--case-preview-rule);
-  }
-}
-
 /* Shared typography and navigation for the card and the case pages. */
 :root {
   --paper: #f7f6f1;
@@ -3254,7 +2799,7 @@ input {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1rem;
   grid-template-rows: auto auto auto 1fr;
-  grid-template-areas: "visual visual" "topic arrow" "name arrow" "outcome outcome";
+  grid-template-areas: "topic arrow" "name arrow" "visual visual" "outcome outcome";
   align-items: start;
   gap: 0.28rem 0.65rem;
   min-inline-size: 0;
@@ -3304,15 +2849,6 @@ input {
 .case-index--curated .case-index-featured:first-child .case-index-visual {
   border-color: #313e33;
   background: #333f34;
-}
-
-.case-index-visual > .case-preview {
-  align-self: center;
-  max-inline-size: 22rem;
-  margin: 0;
-  padding: 0.62rem 0.65rem;
-  font-size: 0.8125rem;
-  box-shadow: 0 0.12rem 0.35rem #212c2311;
 }
 
 .case-index-action { grid-area: topic; color: var(--bronze); font-size: 0.8125rem; font-weight: 660; }
@@ -3412,6 +2948,151 @@ input {
   .profile-actions { max-inline-size: none; }
   .work-intro { margin-block-end: 1rem; }
 }
+
+/* Continue from the finished case without returning to the top of the page. */
+.case-next-work {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template: auto auto / minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.18rem 0.85rem;
+  min-block-size: 3.65rem;
+  margin-block-start: 0.5rem;
+  padding: clamp(0.65rem, 2vw, 0.9rem) clamp(0.85rem, 2.4vw, 1.15rem);
+  border: 1px solid var(--case-rule);
+  border-radius: 0.2rem;
+  background: var(--case-result-bg);
+  color: inherit;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.case-next-work::after {
+  grid-area: 1 / 2 / span 2;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  margin-inline-end: 0.15rem;
+  border: solid var(--case-accent);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.case-next-work__label { color: var(--case-accent); font-size: 0.8125rem; font-weight: 650; }
+.case-next-work > strong { grid-column: 1; align-self: center; font-size: clamp(1rem, 1.8vw, 1.15rem); }
+.case-next-work:not(:has(.case-next-work__label)) > strong { grid-row: 1 / -1; }
+.case-next-work:is(:hover, :focus-visible) > strong { text-decoration: underline; }
+.case-study--featured .case-next-work:focus-visible { outline-color: var(--gold); }
+
+.case--compact .case-details summary { text-underline-offset: 0.2em; }
+.case--compact .case-details summary:hover { text-decoration: underline; }
+
+.profile-lead { max-inline-size: 43ch; }
+.profile-portrait { box-shadow: 0 0.42rem 1.45rem #34433b16; }
+.profile-actions .button-primary { border-color: #284335; background: #284335; }
+.profile-actions .button-primary:hover { border-color: #375845; background: #375845; }
+
+.catalog-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem clamp(0.5rem, 1.4vw, 1rem);
+  margin-block: 0.25rem clamp(1.45rem, 3.6vw, 2.6rem);
+  padding-block: 0.55rem;
+  border-block: 1px solid var(--rule);
+}
+
+.catalog-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.57rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.68rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.18rem;
+  background: #eef0e8;
+  color: #2c4635;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.28;
+  text-decoration: none;
+}
+
+.catalog-shortcuts a::after {
+  flex: 0 0 auto;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border: solid currentColor;
+  border-width: 1.4px 1.4px 0 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.catalog-shortcuts a:is(:hover, :focus-visible) { border-color: #82927d; background: #e6ebdf; }
+.case-index--curated > a { row-gap: 0.26rem; }
+.case-index--curated > a:focus-visible { outline-offset: 0.22rem; }
+.case-index-visual { margin-block: 0.48rem 0.44rem; }
+.case-index--curated > a:not(.case-index-featured):nth-child(3n + 1) .case-index-visual { background: #f0ede5; }
+.case-index--curated > a:not(.case-index-featured):nth-child(3n + 2) .case-index-visual { background: #e9eee9; }
+.case-index-result { max-inline-size: 53ch; }
+.case-change__panel { overflow-wrap: anywhere; }
+.case-change__panel--result { background: #f8faf2; }
+
+.case-index--curated > a:not(.case-index-featured) .case-change {
+  gap: 0.37rem;
+  font-size: 0.75rem;
+}
+
+.case-index--curated > a:not(.case-index-featured) .case-change__panel {
+  grid-template-rows: auto minmax(2.45em, auto) auto auto;
+  gap: 0.36rem;
+  padding: clamp(0.38rem, 0.8vw, 0.63rem);
+}
+
+.case-index--curated > a:not(.case-index-featured) .case-change__title { align-self: start; font-size: 0.84rem; }
+.case-index--curated > a:not(.case-index-featured) .case-change__arrow { font-size: 1rem; }
+
+@media (min-width: 41rem) {
+  .case-index--curated > a:not(.case-index-featured) > strong { min-block-size: 2.28em; }
+  .case-index--curated > a:not(.case-index-featured) .case-index-visual { padding-inline: clamp(0.55rem, 1.1vw, 1rem); }
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 41rem) {
+    .case-index--curated { row-gap: 0; }
+    .case-index--curated > a {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      grid-template-areas: none;
+      margin-block-end: 1.5rem;
+    }
+    .case-index--curated > a > .case-index-action { grid-area: 1 / 1; }
+    .case-index--curated > a > strong { grid-area: 2 / 1; }
+    .case-index--curated > a:not(.case-index-featured) > strong { min-block-size: 0; }
+    .case-index--curated > a::after { grid-area: 1 / 2 / span 2; }
+    .case-index--curated > a > .case-index-visual { grid-area: 3 / 1 / 4 / -1; align-self: stretch; }
+    .case-index--curated > a > .case-index-result { grid-area: 4 / 1 / 5 / -1; }
+  }
+}
+
+@media (max-width: 39rem) {
+  .catalog-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.32rem;
+  }
+
+  .catalog-shortcuts a {
+    justify-content: center;
+    min-inline-size: 0;
+    padding: 0.42rem 0.32rem;
+    font-size: 0.8125rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .catalog-shortcuts a::after { display: none; }
+  .case-index--curated > a:not(.case-index-featured) .case-change { font-size: 0.8125rem; }
+}
   </style>
 </head>
 <body id="top">
@@ -3440,7 +3121,7 @@ input {
           <img src="data:image/webp;base64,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" width="384" height="384" decoding="async" alt="Портрет Владимира Туркина">
         </figure>
         <div class="profile-offer">
-          <p class="profile-lead">Собираю заявки в одном месте, настраиваю обновление сайта и убираю повторяющуюся ручную работу.</p>
+          <p class="profile-lead">Собираю заявки из разных форм в один список, настраиваю обновление сайта и помогаю навести порядок в рабочих файлах.</p>
           <a class="early-email" href="mailto:gossinternet@internet.ru"><span>Почта</span><span>gossinternet@internet.ru</span></a>
           <nav class="profile-actions" aria-label="Портфолио и контакты">
             <a class="button button-primary" href="#cases">Смотреть 9 работ</a>
@@ -3456,7 +3137,7 @@ input {
         <header class="work-intro">
           <div>
             <h2 id="cases-title">Примеры работ</h2>
-            <p>Выберите задачу и посмотрите, что изменилось.</p>
+            <p>Сравните, как было и что стало.</p>
           </div>
           <details class="case-picker">
             <summary>Найти работу по задаче</summary>
@@ -3488,8 +3169,15 @@ input {
             </nav>
           </details>
         </header>
+        <nav class="catalog-shortcuts" aria-label="Популярные задачи">
+          <a href="#case-registration">Собрать заявки</a>
+          <a href="#case-data" aria-label="Обновить данные на сайте">Обновить данные</a>
+          <a href="#case-knowledge">Файлы без копий</a>
+        </nav>
         <nav class="case-index case-index--curated" aria-label="Все девять работ">
           <a href="#case-registration" class="case-index-featured">
+            <span class="case-index-action">Заявки</span>
+            <strong>Запись и лист ожидания</strong>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3502,16 +3190,16 @@ input {
                 <span class="case-change__panel case-change__panel--result">
                   <small class="case-change__phase">После</small>
                   <b class="case-change__title">Общий список</b>
-                  <span class="case-change__line case-change__line--confirmed">А · Подтверждена</span>
-                  <span class="case-change__line case-change__line--waiting">Б · В ожидании</span>
+                  <span class="case-change__line">Места считаются вместе</span>
+                  <span class="case-change__line case-change__line--confirmed">Статус в той же вкладке</span>
                 </span>
               </span>
             </span>
-            <span class="case-index-action">Заявки</span>
-            <strong>Запись и лист ожидания</strong>
-            <span class="case-index-result">Свёл заявки из двух форм в один список.</span>
+            <span class="case-index-result">Свёл заявки в один список. Участник увидел подтверждение в той же вкладке.</span>
           </a>
           <a href="#case-data" class="case-index-featured">
+            <span class="case-index-action">Сайт</span>
+            <strong>Данные на сайте</strong>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3524,151 +3212,166 @@ input {
                 <span class="case-change__panel case-change__panel--result">
                   <small class="case-change__phase">После</small>
                   <b class="case-change__title">Карточка сверена</b>
-                  <span class="case-change__line case-change__line--confirmed">Источник · А</span>
+                  <span class="case-change__line">Источник · А</span>
                   <span class="case-change__line case-change__line--confirmed">На сайте · А</span>
                 </span>
               </span>
             </span>
-            <span class="case-index-action">Сайт</span>
-            <strong>Данные на сайте</strong>
-            <span class="case-index-result">Связал карточку с источником и проверил обновление.</span>
+            <span class="case-index-result">Связал источник с карточкой. В тесте сбоя сохранилось проверенное значение.</span>
           </a>
           <a href="#case-knowledge">
+            <span class="case-index-action">Рабочие файлы</span>
+            <strong>Каталог без копий</strong>
             <span class="case-index-visual" aria-hidden="true">
-              <span class="case-preview case-preview--knowledge" aria-hidden="true">
-                <small class="case-preview__note">Контрольный повтор</small>
-                <b class="case-preview__code">Тот же код</b>
-                <span class="case-preview__catalog-items">
-                  <span class="case-preview__catalog-item"><b class="case-preview__count">1</b> файл</span>
-                  <span class="case-preview__catalog-item"><b class="case-preview__count">1</b> карточка</span>
+              <span class="case-change">
+                <span class="case-change__panel">
+                  <small class="case-change__phase">До</small>
+                  <b class="case-change__title">Два рабочих места</b>
+                  <span class="case-change__line">ПК 1 · документ</span>
+                  <span class="case-change__line">ПК 2 · нужен файл</span>
+                </span>
+                <span class="case-change__arrow">→</span>
+                <span class="case-change__panel case-change__panel--result">
+                  <small class="case-change__phase">После</small>
+                  <b class="case-change__title">Общий каталог</b>
+                  <span class="case-change__line">1 файл</span>
+                  <span class="case-change__line case-change__line--confirmed">1 карточка</span>
                 </span>
               </span>
             </span>
-            <span class="case-index-action">Организация работы</span>
-            <strong>Общий каталог</strong>
-            <span class="case-index-result">При повторе остались один файл и одна карточка.</span>
+            <span class="case-index-result">Связал файл и карточку одним кодом. Повтор сохранил один комплект.</span>
           </a>
           <a href="#case-ai">
-            <span class="case-index-visual" aria-hidden="true">
-              <span class="case-preview case-preview--ai" aria-hidden="true">
-                <small class="case-preview__note">Схема теста</small>
-                <b class="case-preview__reply">Ответ на реплику А</b>
-                <span class="case-preview__decision">
-                  <span class="case-preview__letter">А</span>
-                  <b class="case-preview__cancelled">Отменён</b>
-                </span>
-                <span class="case-preview__decision">
-                  <span class="case-preview__letter">Б</span>
-                  <b class="case-preview__positive">Сохранён</b>
-                </span>
-              </span>
-            </span>
             <span class="case-index-action">Автоматизация</span>
             <strong>Отмена переноса</strong>
-            <span class="case-index-result">В тесте отменился нужный перенос.</span>
+            <span class="case-index-visual" aria-hidden="true">
+              <span class="case-change">
+                <span class="case-change__panel">
+                  <small class="case-change__phase">До</small>
+                  <b class="case-change__title">Один срок</b>
+                  <span class="case-change__line">Перенос А</span>
+                  <span class="case-change__line">Перенос Б</span>
+                </span>
+                <span class="case-change__arrow">→</span>
+                <span class="case-change__panel case-change__panel--result">
+                  <small class="case-change__phase">После</small>
+                  <b class="case-change__title">Выбрана реплика А</b>
+                  <span class="case-change__line">А · отменён</span>
+                  <span class="case-change__line case-change__line--confirmed">Б · сохранён</span>
+                </span>
+              </span>
+            </span>
+            <span class="case-index-result">Привязал команду к нужной реплике. В тесте соседняя запись сохранилась.</span>
           </a>
           <a href="#case-navigation">
-            <span class="case-index-visual" aria-hidden="true">
-              <span class="case-preview case-preview--navigation" aria-hidden="true">
-                <small class="case-preview__note">Схема шапки</small>
-                <span class="case-preview__mobile-menu">
-                  <span class="case-preview__menu-header">
-                    <b class="case-preview__label">Меню</b>
-                    <b class="case-preview__contact">Связь</b>
-                  </span>
-                  <span class="case-preview__menu-items">
-                    <span class="case-preview__menu-item">Главная</span>
-                    <span class="case-preview__menu-item">Каталог</span>
-                    <span class="case-preview__menu-item">О проекте</span>
-                  </span>
-                </span>
-              </span>
-            </span>
             <span class="case-index-action">Удобство сайта</span>
             <strong>Меню на телефоне</strong>
-            <span class="case-index-result">На телефоне разделы и связь видны в меню.</span>
+            <span class="case-index-visual" aria-hidden="true">
+              <span class="case-change">
+                <span class="case-change__panel">
+                  <small class="case-change__phase">До</small>
+                  <b class="case-change__title">Узкий экран</b>
+                  <span class="case-change__line">Часть ссылок скрыта</span>
+                  <span class="case-change__line">Связь смещалась</span>
+                </span>
+                <span class="case-change__arrow">→</span>
+                <span class="case-change__panel case-change__panel--result">
+                  <small class="case-change__phase">После</small>
+                  <b class="case-change__title">Меню по ширине</b>
+                  <span class="case-change__line">Разделы доступны</span>
+                  <span class="case-change__line case-change__line--confirmed">Связь рядом</span>
+                </span>
+              </span>
+            </span>
+            <span class="case-index-result">Собрал разделы в меню. Кнопка связи осталась рядом при прокрутке.</span>
           </a>
           <a href="#case-remote">
-            <span class="case-index-visual" aria-hidden="true">
-              <span class="case-preview case-preview--remote" aria-hidden="true">
-                <small class="case-preview__note">Проверка входа</small>
-                <span class="case-preview__remote-window">
-                  <b class="case-preview__remote-bar">VPN включён</b>
-                  <span class="case-preview__remote-path">
-                    <span class="case-preview__route">Временный путь</span>
-                    <b class="case-preview__positive">Сеанс открыт</b>
-                  </span>
-                </span>
-              </span>
-            </span>
             <span class="case-index-action">Рабочий доступ</span>
             <strong>Удалённый доступ</strong>
-            <span class="case-index-result">Рабочий стол открылся с включённым VPN.</span>
+            <span class="case-index-visual" aria-hidden="true">
+              <span class="case-change">
+                <span class="case-change__panel">
+                  <small class="case-change__phase">До</small>
+                  <b class="case-change__title">Соединение</b>
+                  <span class="case-change__line">VPN включён</span>
+                  <span class="case-change__line">Вход прерван</span>
+                </span>
+                <span class="case-change__arrow">→</span>
+                <span class="case-change__panel case-change__panel--result">
+                  <small class="case-change__phase">После</small>
+                  <b class="case-change__title">Сеанс открыт</b>
+                  <span class="case-change__line">VPN включён</span>
+                  <span class="case-change__line case-change__line--confirmed">Рабочий стол доступен</span>
+                </span>
+              </span>
+            </span>
+            <span class="case-index-result">Настроил путь к одному серверу. В контрольном тесте рабочий стол открылся с VPN.</span>
           </a>
           <a href="#case-qr">
-            <span class="case-index-visual" aria-hidden="true">
-              <span class="case-preview case-preview--qr" aria-hidden="true">
-                <span class="case-preview__qr-flow">
-                  <span class="case-preview__qr-origin">
-                    <b class="case-preview__qr-label">Прямой QR</b>
-                    <span class="case-preview__qr-arrow">→</span>
-                  </span>
-                  <span class="case-preview__page">
-                    <b class="case-preview__page-heading">Визитка</b>
-                    <span class="case-preview__page-row">Контакты</span>
-                    <b class="case-preview__page-row">9 работ</b>
-                  </span>
-                </span>
-              </span>
-            </span>
             <span class="case-index-action">Цифровая визитка</span>
             <strong>Визитка по QR</strong>
-            <span class="case-index-result">Контакты и девять работ открываются одним QR.</span>
+            <span class="case-index-visual" aria-hidden="true">
+              <span class="case-change">
+                <span class="case-change__panel">
+                  <small class="case-change__phase">До</small>
+                  <b class="case-change__title">Через профиль</b>
+                  <span class="case-change__line">QR → профиль</span>
+                  <span class="case-change__line">Работы отдельно</span>
+                </span>
+                <span class="case-change__arrow">→</span>
+                <span class="case-change__panel case-change__panel--result">
+                  <small class="case-change__phase">После</small>
+                  <b class="case-change__title">Прямой QR</b>
+                  <span class="case-change__line">Контакты</span>
+                  <span class="case-change__line case-change__line--confirmed">9 работ сразу</span>
+                </span>
+              </span>
+            </span>
+            <span class="case-index-result">Собрал контакты и девять работ на одной странице, которую открывает QR.</span>
           </a>
           <a href="#case-preview">
-            <span class="case-index-visual" aria-hidden="true">
-              <span class="case-preview case-preview--link" aria-hidden="true">
-                <small class="case-preview__note">Схема теста</small>
-                <span class="case-preview__link-source">Отдельная ссылка</span>
-                <span class="case-preview__link-card">
-                  <span class="case-preview__portrait"></span>
-                  <span class="case-preview__link-copy">
-                    <b class="case-preview__label">Портфолио</b>
-                    <small class="case-preview__note">Работы и контакты</small>
-                  </span>
-                </span>
-              </span>
-            </span>
             <span class="case-index-action">Ссылки и обложки</span>
             <strong>Фото у ссылки</strong>
-            <span class="case-index-result">В тесте Telegram показал портрет у ссылки.</span>
-          </a>
-          <a href="#case-motion">
             <span class="case-index-visual" aria-hidden="true">
-              <span class="case-preview case-preview--motion" aria-hidden="true">
-                <small class="case-preview__note">Схема монтажа</small>
-                <span class="case-preview__motion-body">
-                  <span class="case-preview__tracks">
-                    <span class="case-preview__label">Голос</span>
-                    <span class="case-preview__track case-preview__track--voice"></span>
-                    <span class="case-preview__label">Титры</span>
-                    <span class="case-preview__track case-preview__track--titles"></span>
-                    <span class="case-preview__label">Сцены</span>
-                    <span class="case-preview__track case-preview__track--scenes"></span>
-                  </span>
-                  <span class="case-preview__export">
-                    <span class="case-preview__portrait-frame"></span>
-                    <span class="case-preview__export-label">
-                      <b class="case-preview__label">MP4</b>
-                      <span class="case-preview__duration">≈26 с</span>
-                    </span>
-                  </span>
+              <span class="case-change">
+                <span class="case-change__panel">
+                  <small class="case-change__phase">До</small>
+                  <b class="case-change__title">Обычная ссылка</b>
+                  <span class="case-change__line">Адрес в чате</span>
+                  <span class="case-change__line">Фото в профиле</span>
+                </span>
+                <span class="case-change__arrow">→</span>
+                <span class="case-change__panel case-change__panel--result">
+                  <small class="case-change__phase">После</small>
+                  <b class="case-change__title">Ссылка с фото</b>
+                  <span class="case-change__line">Портрет и заголовок</span>
+                  <span class="case-change__line case-change__line--confirmed">Описание в чате</span>
                 </span>
               </span>
             </span>
+            <span class="case-index-result">Подготовил страницу для пересылки. В тесте Telegram показал портрет и описание.</span>
+          </a>
+          <a href="#case-motion">
             <span class="case-index-action">Видео</span>
             <strong>Ролик с озвучкой</strong>
-            <span class="case-index-result">Собрал вертикальный MP4 с озвучкой, около 26 секунд.</span>
+            <span class="case-index-visual" aria-hidden="true">
+              <span class="case-change">
+                <span class="case-change__panel">
+                  <small class="case-change__phase">До</small>
+                  <b class="case-change__title">Сценарий</b>
+                  <span class="case-change__line">Текст реплик</span>
+                  <span class="case-change__line">План сцен</span>
+                </span>
+                <span class="case-change__arrow">→</span>
+                <span class="case-change__panel case-change__panel--result">
+                  <small class="case-change__phase">После</small>
+                  <b class="case-change__title">MP4 · 9:16</b>
+                  <span class="case-change__line">Сцены под голос</span>
+                  <span class="case-change__line case-change__line--confirmed">Около 26 секунд</span>
+                </span>
+              </span>
+            </span>
+            <span class="case-index-result">Подстроил сцены и титры под голос. Собрал вертикальный MP4 около 26 секунд.</span>
           </a>
         </nav>
         <div class="catalog-tools">
@@ -3823,6 +3526,10 @@ input {
                 <span class="share-feedback" data-share-feedback role="status"></span>
                 <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о регистрации" readonly hidden>
               </div>
+              <a class="case-next-work" href="#case-data">
+                <span class="case-next-work__label">Следующая работа</span>
+                <strong>Данные на сайте</strong>
+              </a>
             </div>
           </article>
         </div>
@@ -3965,6 +3672,10 @@ input {
                   <span class="share-feedback" data-share-feedback role="status"></span>
                   <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о данных" readonly hidden>
                 </div>
+                <a class="case-next-work" href="#case-knowledge">
+                  <span class="case-next-work__label">Следующая работа</span>
+                  <strong>Каталог без копий</strong>
+                </a>
               </div>
             </article>
           </div>
@@ -4098,6 +3809,10 @@ input {
                   <span class="share-feedback" data-share-feedback role="status"></span>
                   <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс" readonly hidden>
                 </div>
+                <a class="case-next-work" href="#case-ai">
+                  <span class="case-next-work__label">Следующая работа</span>
+                  <strong>Отмена переноса</strong>
+                </a>
               </div>
             </article>
           </div>
@@ -4255,6 +3970,10 @@ input {
                   <span class="share-feedback" data-share-feedback role="status"></span>
                   <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс об ИИ-ассистенте" readonly hidden>
                 </div>
+                <a class="case-next-work" href="#case-navigation">
+                  <span class="case-next-work__label">Следующая работа</span>
+                  <strong>Меню на телефоне</strong>
+                </a>
               </div>
             </article>
           </div>
@@ -4419,6 +4138,10 @@ input {
                   <span class="share-feedback" data-share-feedback role="status"></span>
                   <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о навигации" readonly hidden>
                 </div>
+                <a class="case-next-work" href="#case-remote">
+                  <span class="case-next-work__label">Следующая работа</span>
+                  <strong>Удалённый доступ</strong>
+                </a>
               </div>
             </article>
           </div>
@@ -4547,6 +4270,10 @@ input {
                   <span class="share-feedback" data-share-feedback role="status"></span>
                   <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс" readonly hidden>
                 </div>
+                <a class="case-next-work" href="#case-qr">
+                  <span class="case-next-work__label">Следующая работа</span>
+                  <strong>Визитка по QR</strong>
+                </a>
               </div>
             </article>
           </div>
@@ -4688,6 +4415,10 @@ input {
                   <span class="share-feedback" data-share-feedback role="status"></span>
                   <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о визитке" readonly hidden>
                 </div>
+                <a class="case-next-work" href="#case-preview">
+                  <span class="case-next-work__label">Следующая работа</span>
+                  <strong>Фото у ссылки</strong>
+                </a>
               </div>
             </article>
           </div>
@@ -4829,6 +4560,10 @@ input {
                   <span class="share-feedback" data-share-feedback role="status"></span>
                   <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о превью" readonly hidden>
                 </div>
+                <a class="case-next-work" href="#case-motion">
+                  <span class="case-next-work__label">Следующая работа</span>
+                  <strong>Ролик с озвучкой</strong>
+                </a>
               </div>
             </article>
           </div>
@@ -4967,6 +4702,9 @@ input {
                   <span class="share-feedback" data-share-feedback role="status"></span>
                   <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс" readonly hidden>
                 </div>
+                <a class="case-next-work" href="#contact">
+                  <strong>Обсудить свою задачу</strong>
+                </a>
               </div>
             </article>
           </div>
@@ -5001,7 +4739,7 @@ input {
       <div class="page-width contact-layout">
         <div class="contact-copy">
           <h2 id="contact-title">Обсудим задачу</h2>
-          <p>Расскажите, что нужно изменить и какой результат нужен. Приложите ссылку или пример, если они есть.</p>
+          <p>Напишите, что хотите упростить. Если есть ссылка на сайт, форма или рабочий пример, приложите их к сообщению.</p>
         </div>
         <div class="contact-actions">
           <div class="actions">

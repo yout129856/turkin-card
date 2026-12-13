@@ -2929,6 +2929,44 @@ input {
   .site-header .site-nav { gap: 0 0.55rem; }
   .site-header .site-nav a { font-size: 0.8125rem; }
 }
+
+/* Continue from the finished case without returning to the top of the page. */
+.case-next-work {
+  display: grid;
+  flex: 1 1 100%;
+  grid-template: auto auto / minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.18rem 0.85rem;
+  min-block-size: 3.65rem;
+  margin-block-start: 0.5rem;
+  padding: clamp(0.65rem, 2vw, 0.9rem) clamp(0.85rem, 2.4vw, 1.15rem);
+  border: 1px solid var(--case-rule);
+  border-radius: 0.2rem;
+  background: var(--case-result-bg);
+  color: inherit;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.case-next-work::after {
+  grid-area: 1 / 2 / span 2;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  margin-inline-end: 0.15rem;
+  border: solid var(--case-accent);
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.case-next-work__label { color: var(--case-accent); font-size: 0.8125rem; font-weight: 650; }
+.case-next-work > strong { grid-column: 1; align-self: center; font-size: clamp(1rem, 1.8vw, 1.15rem); }
+.case-next-work:not(:has(.case-next-work__label)) > strong { grid-row: 1 / -1; }
+.case-next-work:is(:hover, :focus-visible) > strong { text-decoration: underline; }
+.case-study--featured .case-next-work:focus-visible { outline-color: var(--gold); }
+
+.case--compact .case-details summary { text-underline-offset: 0.2em; }
+.case--compact .case-details summary:hover { text-decoration: underline; }
   </style>
 </head>
 <body class="case-page">
@@ -3097,6 +3135,10 @@ input {
               <span class="share-feedback" data-share-feedback role="status"></span>
               <input class="share-address" type="text" data-share-address aria-label="Ссылка на кейс о регистрации" readonly hidden>
             </div>
+            <a class="case-next-work" href="data.html">
+              <span class="case-next-work__label">Следующая работа</span>
+              <strong>Данные на сайте</strong>
+            </a>
           </div>
         </article>
       </div>
