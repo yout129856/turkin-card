@@ -43,7 +43,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex-shrink:0;inline-size:0.49rem;block-size:0.49rem;margin:0 0.16rem 0.21rem auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
 :where(a,button,summary,input,[tabindex]):focus-visible{outline:2px solid var(--focus);outline-offset:0.21rem}
-:where(#cases,#contact,#expertise,.case-study,.case-demo,.case-proof,.case-index > a,.case-details,.case-comparison){scroll-margin-block-start:1rem}
+:where(#cases,#contact,#expertise,.case-study,.case-demo,.case-proof,.work-story,.case-details,.case-comparison){scroll-margin-block-start:1rem}
 .page-width{width:min(var(--measure),100% - var(--gutter) * 2);margin-inline:auto}
 .icons{position:absolute;pointer-events:none}
 .icon{flex:0 0 auto;width:1.16em;height:1.16em;vertical-align:middle}
@@ -74,7 +74,7 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
 .button-primary:hover{background:#305b45}
 .button-secondary:hover{border-color:var(--forest);background:#e8ede4}
 }
-@media (prefers-reduced-motion:no-preference){.button,.case-contact-inline,.catalog-shortcuts a,.case-picker > summary,.case-neighbors a,.case-index > a > .icon,.case-index-visual{transition:border-color 150ms ease,transform 150ms ease}
+@media (prefers-reduced-motion:no-preference){.button,.case-contact-inline,.catalog-shortcuts a,.case-picker > summary,.case-neighbors a,.case-index-visual{transition:border-color 150ms ease,transform 150ms ease}
 .button:active,.catalog-shortcuts a:active{transform:translateY(1px)}
 }
 @media (max-width:35rem){.site-nav a,.wordmark-name{font-size:0.88rem}
@@ -202,22 +202,12 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
 @media (max-width:22rem){.catalog-shortcuts a{font-size:0.81rem}
 }
 .case-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.65rem clamp(1rem,2.8vw,2.15rem)}
-.case-index > a{display:grid;grid-template-columns:minmax(0,1fr) 1.65rem;grid-template-rows:auto auto 1fr auto;align-items:start;gap:0.43rem 0.65rem;padding-block-end:clamp(1rem,2.1vw,1.55rem);border-block-end:1px solid var(--rule);min-inline-size:0}
-.case-index > a > strong{grid-area:2 / 1;font-size:clamp(1.4rem,2vw,1.75rem);letter-spacing:-0.035em;line-height:1.1;font-weight:640}
-.case-index .case-index-featured > strong{font-size:clamp(1.55rem,2.7vw,2.15rem)}
-.case-index > a > .icon{grid-area:2 / 2;justify-self:end;width:1.42rem;height:1.42rem;color:var(--bronze)}
-.case-index > a:target > strong{text-decoration:underline;text-decoration-color:var(--bronze);text-decoration-thickness:2px}
 .case-index-result{grid-column:1 / -1;max-width:56ch;color:var(--quiet);font-size:1rem;line-height:1.44}
-.case-index-visual{--surface:#e8ede7;--small-ink:#384b42;--highlight:#244b3a;grid-area:4 / 1 / 5 / -1;align-self:stretch;display:grid;align-items:center;container-type:inline-size;min-block-size:11.6rem;margin-block-start:0.43rem;padding:clamp(0.7rem,1.5vw,1.2rem);border:1px solid transparent;border-radius:var(--radius);background:var(--surface)}
-.case-index-featured .case-index-visual{min-block-size:clamp(12.4rem,18vw,15.5rem)}
-#work-registration .case-index-visual{--surface:#19382c;--small-ink:#e3ebe1;--highlight:#f2d6a2}
-#work-knowledge .case-index-visual,#work-navigation .case-index-visual,#work-qr .case-index-visual{--surface:#efebe1}
-#work-data .case-index-visual,#work-remote .case-index-visual,#work-preview .case-index-visual{--surface:#e4eceb;--highlight:#214841}
-#work-motion .case-index-visual{--surface:#293a34;--small-ink:#eef4ed;--highlight:#f3d9aa}
-@media (hover:hover){.case-index > a:hover > .icon{transform:translate(0.09rem,-0.09rem)}
-.case-index > a:hover .case-index-visual{border-color:var(--bronze)}
-.case-index > a:hover > strong{color:var(--bronze)}
-}
+.work-pair{min-width:0;display:grid;grid-template-rows:1fr auto;row-gap:.9rem;padding-block-end:clamp(1.13rem,2.1vw,1.55rem);border-block-end:1px solid var(--rule)}.work-story{display:grid;grid-template-rows:auto auto 1fr;min-width:0;align-items:start;gap:.43rem;scroll-margin-block-start:1rem}.work-story > strong{font-size:clamp(1.4rem,2vw,1.75rem);letter-spacing:-.035em;line-height:1.13;font-weight:640;text-wrap:balance}.case-index-featured .work-story > strong{font-size:clamp(1.55rem,2.7vw,2.15rem)}.work-story .case-index-action{display:flex;align-items:center;gap:.62rem;font-weight:600;line-height:1.22;scroll-margin-block-start:1rem}.work-read{display:inline-flex;align-items:center;gap:.27rem;margin-inline-start:auto;font-size:.86rem;color:var(--forest);font-weight:550;letter-spacing:0}.work-read .icon{width:1.03rem;height:1.03rem}.work-story:target strong,.work-story:has(:target) strong{color:var(--forest)}.work-open{--surface:#e8ede7;--small-ink:#384b42;--highlight:#244b3a;display:flex;flex-direction:column;border-radius:var(--radius);background:var(--surface);color:var(--small-ink);scroll-margin-block-start:1rem}.work-open .case-index-visual{display:grid;align-items:center;container-type:inline-size;flex:1;min-block-size:11.2rem;padding:clamp(.65rem,1.5vw,1.17rem)}.work-pair.case-index-featured .case-index-visual{min-block-size:clamp(12.4rem,18vw,15.5rem)}.work-call{display:flex;align-items:center;gap:.68rem;min-height:3.18rem;padding:.55rem clamp(.87rem,1.6vw,1.23rem);font-size:1rem;line-height:1.28;letter-spacing:-.012em;font-weight:570;border-radius:0 0 var(--radius) var(--radius);background:var(--forest);color:var(--ivory)}.work-call .play-glyph{width:1.48rem;height:1.48rem;color:var(--gold);flex:none}.work-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.work-call .icon{margin-inline-start:auto;width:1.22rem;height:1.22rem;flex:none;color:var(--gold)}.work-open:active .work-call,.work-open:focus-visible .work-call{background:var(--graphite)}.work-story:active .work-read,.work-story:focus-visible .work-read{text-decoration:underline;text-underline-offset:.25em}.work-story:focus-visible,.work-open:focus-visible{outline-offset:.25rem}@media (hover:hover){.work-story:hover .work-read{text-decoration:underline;text-underline-offset:.24em}.work-story:hover strong{color:var(--bronze)}.work-open:hover .work-call{background:var(--graphite)}}@media (prefers-reduced-motion:no-preference) and (hover:hover){.work-call{transition:background .16s ease}.work-call .icon,.work-read .icon{transition:transform .16s ease}.work-open:hover .work-call .icon{transform:translateX(.16rem)}.work-story:hover .work-read .icon{transform:translate(.08rem,-.08rem)}}@media (max-width:42.99rem){.work-story{gap:.42rem}.work-pair{row-gap:.79rem}.work-pair .work-open .case-index-visual{min-block-size:9.55rem}}@media (max-width:22rem){.work-story .case-index-action,.case-index-action i{gap:.39rem}.work-story .case-index-action i::after{width:1.08rem}.work-read{font-size:.82rem}}@media (min-width:43rem){@supports (grid-template-rows:subgrid){.work-story{grid-row:span 3;grid-template-rows:subgrid}.work-open{margin-block-start:.41rem}}}@media print{.work-call,.work-read{display:none}}
+#work-registration + .work-open{--surface:#19382c;--small-ink:#e3ebe1;--highlight:#f2d6a2}
+#work-knowledge + .work-open,#work-navigation + .work-open,#work-qr + .work-open{--surface:#efebe1}
+#work-data + .work-open,#work-remote + .work-open,#work-preview + .work-open{--surface:#e4eceb;--highlight:#214841}
+#work-motion + .work-open{--surface:#293a34;--small-ink:#eef4ed;--highlight:#f3d9aa}
 .case-change{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(0.4rem,2cqi,1.05rem);width:min(100%,28rem);margin:auto;color:var(--small-ink);font-size:clamp(0.8rem,3.55cqi,0.98rem);line-height:1.22}
 .case-change > .icon{width:1.42em;height:1.42em;color:var(--highlight)}
 .case-change__panel{display:grid;gap:0.52rem;grid-template-rows:auto 1fr auto;align-self:stretch;text-align:center}
@@ -274,19 +264,19 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
 .roster b .icon{display:none}
 .library,.mini-card,.mini-message{gap:0.32em}
 }
-@media (min-width:43rem){.case-index > a:last-child{grid-column:1 / -1}
+@media (min-width:43rem){.case-index > .work-pair:last-child{grid-column:1 / -1}
 @supports (grid-template-rows:subgrid){.case-index{row-gap:0.45rem}
-.case-index > a{grid-row:span 4;grid-template-rows:subgrid;padding-block-start:1.12rem}
-.case-index > a:nth-child(-n+2){padding-block-start:0}
+.case-index > .work-pair{grid-row:span 4;grid-template-rows:subgrid;padding-block-start:1.12rem}
+.case-index > .work-pair:nth-child(-n+2){padding-block-start:0}
 }
 }
 @media (min-width:64rem){.case-index{grid-template-columns:repeat(6,minmax(0,1fr))}
-.case-index > a,.case-index > a:last-child{grid-column:span 3}
-.case-index > a:nth-child(n+3):nth-child(-n+5){grid-column:span 2}
+.case-index > .work-pair,.case-index > .work-pair:last-child{grid-column:span 3}
+.case-index > .work-pair:nth-child(n+3):nth-child(-n+5){grid-column:span 2}
 }
 @media (max-width:42.99rem){.case-index{grid-template-columns:minmax(0,1fr);row-gap:1.3rem}
-.case-index > a{gap:0.36rem 0.5rem}
-.case-index-visual,.case-index-featured .case-index-visual{min-block-size:10.4rem}
+
+
 .case-index-action{font-size:0.81rem}
 .case-index-result{font-size:0.97rem}
 }
@@ -339,18 +329,17 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
 .expertise-cases a{justify-content:start}
 .expertise-cases a::after{margin-left:auto}
 .expertise-cases a i,.case-index-action i{font:500 .9rem/1 var(--sans);font-variant-numeric:tabular-nums;color:#805d32}
-.case-index > a .case-index-action{display:flex;align-items:center;gap:.68rem;font-weight:600}
 .case-index-action i{display:flex;align-items:center;gap:.68rem}
-.case-index-action i::after{content:"";width:1.72rem;border-top:1px solid #b5986d}
-.case-index > a > .icon{padding:.28rem;width:1.95rem;height:1.95rem;border:1px solid #9faea1;border-radius:50%}
-.case-index > a{grid-template-columns:minmax(0,1fr) 2rem}
-.case-index > a:target > strong{color:var(--forest)}
-.case-index > a:target > .icon,.case-index > a:hover > .icon{background:var(--forest);color:var(--ivory);border-color:var(--forest)}
+.case-index-action i::after{content:"";width:clamp(1rem,5vw,1.72rem);border-top:1px solid #b5986d}
+
+
+
+
 .case-index-visual{position:relative;border-radius:.42rem}
 .case-change__phase{display:inline-flex;align-items:center;justify-self:center;gap:.46em;font-weight:520}
 .case-change__phase::before{content:"";border:1px solid currentColor;width:.5em;height:.5em;border-radius:50%}
 .case-change__panel--result .case-change__phase::before{background:currentColor}
-#work-registration .case-index-visual,#work-motion .case-index-visual{--surface:#15312c}
+#work-registration + .work-open,#work-motion + .work-open{--surface:#15312c}
 .case-change__panel{gap:.7em}
 .case-change > .icon{width:1.55em;height:1.55em}
 .scene .source-grid{padding-inline:.48em}
@@ -783,7 +772,7 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
 .registration-demo .demo-option:not(:has(:checked)){background:var(--case-result-bg)}
 .case-email{justify-content:center;text-decoration-color:#ddc4979e}
 .case-email::after{content:"↗";line-height:1;text-decoration:none}
-.case-index > a:focus-visible{outline-offset:.28rem}
+
 @media (max-width:45.99rem){.case-reading-head{padding-block-end:.2rem;margin-block-end:.85rem}
 .case-outcome > p:nth-child(2){line-height:1.32}
 .case-checks > div{padding-inline-start:1.7rem}
@@ -793,7 +782,7 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
 .case-next{gap:.75rem}
 .case-checks dd{line-height:1.4}
 }
-  .draft-copy{display:inline-flex;align-items:center;gap:.46rem;color:var(--gold);min-height:2.8rem;font-size:.91rem;line-height:1.28;font-weight:580;background:transparent;padding:.45rem 0;}.draft-copy:hover{text-decoration:underline;text-underline-offset:.2em}.draft-feedback:not(:empty){display:block;font-size:.88rem;line-height:1.5;padding:0 0 .65rem;color:var(--ivory);}.message-preview p{margin-block-end:.1rem;-webkit-user-select:text}.catalog-shortcuts a[aria-current]{background:var(--forest);color:var(--ivory);border-color:var(--forest)}.catalog-shortcuts [aria-current] .icon{color:var(--gold)}.catalog-shortcuts a{scroll-margin-block-start:1rem}.catalog-shortcuts .icon{width:1.12rem;height:1.12rem}.topic-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:1.25rem;padding:.75rem 1.1rem;color:var(--ivory);margin-block:-1.55rem 1.8rem;border-radius:.6rem;background:var(--graphite);}.topic-author,.topic-actions,.topic-actions > *{display:flex;align-items:center;gap:.48rem}.topic-author{gap:.83rem;min-block-size:2.8rem}.topic-author img{inline-size:2.95rem;block-size:3.25rem;object-fit:cover;border-radius:.3rem}.topic-author > span{font:500 1.4rem/1.16 "VT Folio",Georgia,serif;letter-spacing:-.015em}.topic-author small{display:block;color:var(--gold);font:500 .89rem/1.36 system-ui,sans-serif;letter-spacing:0;margin-top:.16rem}.topic-author .icon{color:var(--gold);width:.98rem;height:.98rem;flex:none}.topic-feedback:empty{position:absolute}.topic-actions{gap:1.32rem;justify-content:space-between}.topic-actions > *{font-size:.95rem;line-height:1.25;min-block-size:2.8rem;font-weight:580}.topic-copy{color:var(--gold);background:transparent;padding:0;text-align:left}.topic-actions .icon{flex:none}.topic-actions > *:hover{text-decoration:underline;text-underline-offset:.2em}.topic-feedback:not(:empty){font-size:.9rem;flex-basis:100%;padding-block:.42rem}.topic-url{width:100%;min-width:0;padding:.62rem;border:1px solid var(--gold);background:var(--ivory);color:var(--graphite);border-radius:.35rem;font-size:1rem}.case-index[data-topic] > a > strong{font-size:clamp(1.38rem,2.1vw,1.7rem)}@media (min-width:64rem){.case-index[data-topic]{grid-template-columns:repeat(3,minmax(0,1fr))}.cases .case-index[data-topic] > a:nth-child(n){grid-column:span 1;padding-block-start:0}.case-index[data-topic] .case-index-visual{min-block-size:12rem}}@media (min-width:43rem) and (max-width:63.99rem){.case-index[data-topic] > .topic-last{grid-column:1 / -1}.case-index[data-topic] > a:not(.topic-last){padding-block-start:0}}@media (max-width:61.99rem){.topic-bar{margin-block:-.6rem 1.4rem}}@media (max-width:46rem){.topic-bar{padding:.91rem 1rem .17rem;margin-block:-.65rem 1.23rem;gap:.68rem}.topic-author,.topic-actions{width:100%}.topic-author .icon{margin-left:auto}.topic-actions{gap:.6rem;border-block-start:1px solid #53675c}.topic-actions > *{font-size:.9rem;gap:.4rem}.topic-actions a .icon{display:none}.topic-actions a{text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#8f9f92}.topic-feedback:not(:empty),.topic-url{margin-block:-.53rem .67rem}.topic-feedback:not(:empty){padding:0}}@media (max-width:43rem){.catalog-shortcuts a{flex-direction:column;gap:.36rem;padding-block:.65rem;font-size:.92rem;justify-content:start}.catalog-shortcuts a .icon{display:block;width:1.32rem;height:1.32rem}.catalog-shortcuts a span{max-inline-size:9.25ch}.case-index[data-topic] > a > strong{font-size:1.53rem}}@media (max-width:23rem){.catalog-shortcuts a{font-size:.84rem}.topic-bar{padding-inline:.72rem}.topic-author{gap:.55rem}.topic-author > span{font-size:1.27rem}.topic-author small{font-size:.81rem}.topic-actions > *{font-size:.83rem}.topic-actions{gap:.32rem}}@media print{.topic-bar,.catalog-shortcuts,.draft-copy,.draft-feedback{display:none !important}.case-index[data-topic] > a[hidden]{display:grid !important}}
+  .draft-copy{display:inline-flex;align-items:center;gap:.46rem;color:var(--gold);min-height:2.8rem;font-size:.91rem;line-height:1.28;font-weight:580;background:transparent;padding:.45rem 0;}.draft-copy:hover{text-decoration:underline;text-underline-offset:.2em}.draft-feedback:not(:empty){display:block;font-size:.88rem;line-height:1.5;padding:0 0 .65rem;color:var(--ivory);}.message-preview p{margin-block-end:.1rem;-webkit-user-select:text}.catalog-shortcuts a[aria-current]{background:var(--forest);color:var(--ivory);border-color:var(--forest)}.catalog-shortcuts [aria-current] .icon{color:var(--gold)}.catalog-shortcuts a{scroll-margin-block-start:1rem}.catalog-shortcuts .icon{width:1.12rem;height:1.12rem}.topic-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:1.25rem;padding:.75rem 1.1rem;color:var(--ivory);margin-block:-1.55rem 1.8rem;border-radius:.6rem;background:var(--graphite);}.topic-author,.topic-actions,.topic-actions > *{display:flex;align-items:center;gap:.48rem}.topic-author{gap:.83rem;min-block-size:2.8rem}.topic-author img{inline-size:2.95rem;block-size:3.25rem;object-fit:cover;border-radius:.3rem}.topic-author > span{font:500 1.4rem/1.16 "VT Folio",Georgia,serif;letter-spacing:-.015em}.topic-author small{display:block;color:var(--gold);font:500 .89rem/1.36 system-ui,sans-serif;letter-spacing:0;margin-top:.16rem}.topic-author .icon{color:var(--gold);width:.98rem;height:.98rem;flex:none}.topic-feedback:empty{position:absolute}.topic-actions{gap:1.32rem;justify-content:space-between}.topic-actions > *{font-size:.95rem;line-height:1.25;min-block-size:2.8rem;font-weight:580}.topic-copy{color:var(--gold);background:transparent;padding:0;text-align:left}.topic-actions .icon{flex:none}.topic-actions > *:hover{text-decoration:underline;text-underline-offset:.2em}.topic-feedback:not(:empty){font-size:.9rem;flex-basis:100%;padding-block:.42rem}.topic-url{width:100%;min-width:0;padding:.62rem;border:1px solid var(--gold);background:var(--ivory);color:var(--graphite);border-radius:.35rem;font-size:1rem}.case-index[data-topic] .work-story > strong{font-size:clamp(1.38rem,2.1vw,1.7rem)}@media (min-width:64rem){.case-index[data-topic]{grid-template-columns:repeat(3,minmax(0,1fr))}.cases .case-index[data-topic] > .work-pair:nth-child(n){grid-column:span 1;padding-block-start:0}.case-index[data-topic] .case-index-visual{min-block-size:12rem}}@media (min-width:43rem) and (max-width:63.99rem){.case-index[data-topic] > .topic-last{grid-column:1 / -1}.case-index[data-topic] > .work-pair:not(.topic-last){padding-block-start:0}}@media (max-width:61.99rem){.topic-bar{margin-block:-.6rem 1.4rem}}@media (max-width:46rem){.topic-bar{padding:.91rem 1rem .17rem;margin-block:-.65rem 1.23rem;gap:.68rem}.topic-author,.topic-actions{width:100%}.topic-author .icon{margin-left:auto}.topic-actions{gap:.6rem;border-block-start:1px solid #53675c}.topic-actions > *{font-size:.9rem;gap:.4rem}.topic-actions a .icon{display:none}.topic-actions a{text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#8f9f92}.topic-feedback:not(:empty),.topic-url{margin-block:-.53rem .67rem}.topic-feedback:not(:empty){padding:0}}@media (max-width:43rem){.catalog-shortcuts a{flex-direction:column;gap:.36rem;padding-block:.65rem;font-size:.92rem;justify-content:start}.catalog-shortcuts a .icon{display:block;width:1.32rem;height:1.32rem}.catalog-shortcuts a span{max-inline-size:9.25ch}.case-index[data-topic] .work-story > strong{font-size:1.53rem}}@media (max-width:23rem){.catalog-shortcuts a{font-size:.84rem}.topic-bar{padding-inline:.72rem}.topic-author{gap:.55rem}.topic-author > span{font-size:1.27rem}.topic-author small{font-size:.81rem}.topic-actions > *{font-size:.83rem}.topic-actions{gap:.32rem}}@media print{.topic-bar,.catalog-shortcuts,.draft-copy,.draft-feedback{display:none !important}.case-index[data-topic] > .work-pair[hidden]{display:grid !important}}
   .topic-bar {display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"author actions" "notice notice" "address address";column-gap:.7rem} .topic-author{grid-area:author;justify-self:start} .topic-actions{grid-area:actions;gap:1.2rem} .topic-actions .topic-send {order:1;color:var(--gold);gap:.45rem} .topic-actions .topic-copy {order:2;color:var(--ivory)} .topic-actions .topic-all {order:3;gap:.46rem;color:var(--ivory);margin-inline-start:.26rem} .topic-bar .topic-feedback {grid-area:notice} .topic-bar .topic-url {grid-area:address} .topic-bar .topic-send .icon {width:1.12rem;height:1.12rem} .topic-bar .topic-feedback:not(:empty){margin:.16rem 0 .36rem} .topic-bar .topic-url:not([hidden]){margin:.16rem 0 .52rem} @media (min-width:46.01rem) and (max-width:58rem) {.topic-actions{gap:.9rem} .topic-actions > *{font-size:.9rem} .topic-actions > * > span span{display:block} .topic-actions .topic-all .icon{display:none}} @media (max-width:46rem) {.topic-bar {grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"author all" "send copy" "notice notice" "address address";gap:0 .4rem;padding:.78rem .93rem .16rem} .topic-actions {display:contents} .topic-author {width:100%;padding-block-end:.65rem;gap:.65rem} .topic-author .icon {display:none} .topic-author img {width:2.48rem;height:2.78rem} .topic-author > span{font-size:1.26rem} .topic-author small {font-size:.83rem} .topic-actions .topic-all {grid-area:all;align-self:center;justify-self:end;margin:0 0 .65rem;gap:.26rem;font-size:.86rem} .topic-actions .topic-copy {grid-area:2/1/3/-1;justify-self:end;font-size:.88rem} .topic-actions .topic-send {grid-area:2/1/3/-1;text-decoration:none;font-size:.88rem;justify-self:start} .topic-actions .topic-send .icon {display:block} .topic-bar::before {content:"";grid-row:2;grid-column:1/-1;align-self:start;height:1px;background:#48615a;pointer-events:none}} @media (max-width:27.5rem) {.topic-actions .topic-send,.topic-actions .topic-copy {width:50%;justify-content:center;min-height:3.34rem;gap:.56rem} .topic-actions .topic-send {position:relative} .topic-actions .topic-send::after {content:"";position:absolute;inset:23% 0 23% auto;width:1px;background:#48615a} .topic-actions > * > span span {display:block}} @media (max-width:23.5rem) {.topic-bar {padding-inline:.65rem;column-gap:.24rem} .topic-author > span {font-size:1.18rem} .topic-author small {font-size:.76rem} .topic-author {gap:.45rem} .topic-actions .topic-all {font-size:.8rem} .topic-actions .topic-copy,.topic-actions .topic-send {font-size:.81rem;gap:.3rem}} @media(max-width:21rem) {.topic-author img {width:2rem;height:2.38rem} .topic-author small{font-size:.73rem} .topic-author > span{font-size:1.1rem} .topic-actions .topic-all {font-size:.77rem}} @media print {.topic-bar{display:none !important}}
   #contact[data-brief] {--focus:var(--accent);background:var(--base);color:var(--milk);padding-block:clamp(2rem,4.4vw,4.5rem) .65rem} body:has(#contact[data-brief]) .site-footer {background:var(--base);--focus:var(--accent);--dark-quiet:var(--milk)} #contact[data-brief]:focus-visible{outline-offset:-2px} .brief {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.7rem,3.8vw,3.8rem) clamp(2.4rem,7vw,7.5rem)} .brief-label,.brief-head,.brief-copy,.brief-send,.brief-foot,.brief-foot a,.brief-foot .contact-sharing {display:flex;align-items:center} .brief-label {gap:.6rem;font-weight:580;font-size:.96rem;color:var(--accent)} .brief-label::after {content:"";width:3.3rem;height:1px;background:currentColor;opacity:.65} #brief-title {margin:.94rem 0 .78rem;font:600 clamp(2.74rem,4.45vw,4.5rem)/1.01 Collection,"VT Folio",var(--serif);letter-spacing:-.043em} #brief-title em{display:block;color:var(--accent);font:italic 600 1em/1.04 Collection,"VT Folio",var(--serif);letter-spacing:-.032em} .brief-hint,.brief-note,.brief-status {font-size:.94rem;line-height:1.38} .brief-hint {margin:.85rem 0 1.13rem;color:var(--milk)} .brief-options {counter-reset:option;border-bottom:1px solid #ffffff3d;margin-top:1rem} .brief-options li {counter-increment:option;border-top:1px solid #ffffff3d} .brief-options button,.brief-options li > span {position:relative;width:100%;display:grid;grid-template-columns:1.62rem 1fr 1.4rem;gap:.65rem;align-items:center;min-height:3.45rem;padding:.52rem .23rem;text-align:left;line-height:1.28;font-size:clamp(1rem,1.3vw,1.11rem);font-weight:525} .brief-options button::before,.brief-options li > span::before {content:counter(option,decimal-leading-zero);color:var(--accent);font:italic 1.08rem/1 var(--serif);letter-spacing:-.025em} .brief-options button::after{content:"";justify-self:end;width:1.23rem;height:1.23rem;border-radius:50%;border:1px solid var(--accent)} .brief-options button[aria-pressed=true] {color:var(--accent)} .brief-options button[aria-pressed=true]::before {font-weight:bold} .brief-options button[aria-pressed=true]::after {background:var(--accent)} .brief-options button[aria-pressed=true] span::after {content:"";position:absolute;right:.59rem;top:50%;width:.55rem;height:.3rem;transform:translateY(-65%) rotate(-45deg);border:solid var(--base);border-width:0 0 2px 2px} @media (hover:hover) {.brief-options button:hover,.brief-copy:hover,.brief-foot a:hover {color:var(--accent)} .brief-foot a:hover,.brief-copy:hover {text-decoration:underline;text-underline-offset:.2em}} .brief-card {padding:1.2rem clamp(1.25rem,2.4vw,2.35rem) 1.68rem;background:var(--glow);border:1px solid #ffffff3b;border-radius:1rem} .brief-head {justify-content:space-between;align-items:center;column-gap:.6rem;border-bottom:1px solid #ffffff4a;padding-block-end:.58rem} .brief-head h3 {font-size:1.03rem;font-weight:620;letter-spacing:0} .brief-copy {gap:.45rem;min-height:2.8rem;font-weight:560;font-size:.93rem;color:var(--accent)} #brief-text {font-size:clamp(1.08rem,1.43vw,1.33rem);line-height:1.46;letter-spacing:-.012em;font-weight:425;min-block-size:5.84em;margin:1.2rem 0 1.46rem;user-select:text;-webkit-user-select:text} .brief-status {margin-block-end:.75rem} .brief-status:empty {display:none} .brief-send {min-height:3.45rem;background:var(--accent);color:var(--base);padding:.84rem 1.14rem;font-weight:650;font-size:1.07rem;line-height:1.2;gap:.7rem;letter-spacing:-.015em;border-radius:.54rem} .brief-send .icon:last-child {margin-inline-start:auto} @media(hover:hover) {.brief-send:hover {background:var(--milk)}} .brief-note {margin-block-start:.83rem;font-size:.91rem;text-align:center;text-wrap:balance} .brief-foot {grid-column:1/-1;flex-wrap:wrap;gap:.18rem 1.7rem;border-top:1px solid #ffffff3d;padding-top:.7rem} .brief-foot a {min-height:2.8rem;margin:0;gap:.5rem;font-size:.93rem;color:var(--milk)} .brief-foot .contact-email {color:var(--accent)} .brief-foot .contact-sharing {margin-left:auto;border:0;padding:0;gap:.25rem 1.6rem} .brief-foot .brief-share span {margin-left:-.25rem} @media(max-width:62rem){.brief-foot {justify-content:space-between} .brief-foot .contact-sharing {justify-content:space-between;width:100%}} @media(max-width:54rem) {.brief{grid-template-columns:minmax(0,1fr);max-width:38rem;gap:1.4rem} #brief-title em {display:inline} #brief-title{font-size:clamp(2.65rem,7vw,3.2rem);text-wrap:balance} .brief-options button,.brief-options li > span{min-height:3.1rem} .brief-card{padding:1rem 1.5rem 1.34rem} #brief-text{min-block-size:4.38em;font-size:1.08rem}} @media(max-width:33rem) {#contact[data-brief]{padding-top:1.62rem} .brief{gap:1.18rem} .brief-label {font-size:.88rem} .brief-label::after {width:2.38rem} #brief-title{font-size:clamp(2.45rem,10.6vw,3.3rem);margin:.63rem 0 .75rem;line-height:.98} #brief-title em {display:block} .brief-hint{margin:.5rem 0 .8rem;font-size:.89rem} .brief-options{margin-top:.75rem} .brief-options button,.brief-options li > span{font-size:.96rem;gap:.42rem;padding:.5rem .18rem;grid-template-columns:1.46rem 1fr 1.28rem} .brief-options button[aria-pressed=true] span::after {right:.53rem} .brief-card {padding:.37rem 1.04rem 1.03rem;border-radius:.8rem} .brief-head {padding-block-end:.25rem} .brief-head h3 {font-size:.99rem} .brief-copy {font-size:.88rem} #brief-text {font-size:1rem;line-height:1.42;min-block-size:5.68em;margin:.83rem 0 1rem} .brief-note {margin-block-start:.64rem;font-size:.82rem} .brief-send{min-height:3.15rem;font-size:1rem;padding:.75rem .92rem;gap:.56rem} .brief-foot,.brief-foot .contact-sharing{gap:0 .55rem} .brief-foot{padding-top:.44rem} .brief-foot a {font-size:.86rem;gap:.3rem} .brief-foot .brief-share span{display:none}} @media(max-width:23.99rem) {#contact[data-brief]{padding-top:1.14rem} .brief{gap:.93rem} .brief-hint{font-size:.84rem} .brief-options button,.brief-options li > span{font-size:.92rem;min-height:2.82rem;gap:.3rem} .brief-card{padding:.1rem .84rem .82rem} .brief-send{font-size:.94rem;padding-inline:.74rem;gap:.4rem} .brief-foot a{font-size:.88rem} .brief-foot .brief-share .icon{display:none} #brief-text{margin:.72rem 0 .86rem;font-size:.98rem} .brief-note{font-size:.8rem}} @media(max-height:640px) and (max-width:33rem) {#contact[data-brief]{scroll-margin-top:0;padding-top:.87rem} .brief{gap:.82rem} #brief-title{font-size:2.16rem;margin:.47rem 0 .58rem} .brief-hint,.brief-options{margin:.45rem 0 0} .brief-options button{min-height:2.76rem;padding-block:.38rem} #brief-text{margin:.52rem 0 .7rem} .brief-card{padding-top:.08rem} .brief-send{min-height:2.92rem}} @media (forced-colors:active) {.brief-options button[aria-pressed=true],.brief-send{outline:2px solid ButtonText} .brief-options button[aria-pressed=true]::after {border:5px double Highlight}}#contact[data-brief="site"]{--base:#0e231f;--glow:#21513f;--accent:#f3d599;--milk:#fff8e9}body:has(#contact[data-brief="site"]) .site-footer{--base:#0e231f;--glow:#21513f;--accent:#f3d599;--milk:#fff8e9}#contact[data-brief="team"]{--base:#111e32;--glow:#2c4962;--accent:#b9dee9;--milk:#f8f6ee}body:has(#contact[data-brief="team"]) .site-footer{--base:#111e32;--glow:#2c4962;--accent:#b9dee9;--milk:#f8f6ee}#contact[data-brief="media"]{--base:#2b171b;--glow:#653538;--accent:#ffccaa;--milk:#fff6e8}body:has(#contact[data-brief="media"]) .site-footer{--base:#2b171b;--glow:#653538;--accent:#ffccaa;--milk:#fff6e8}
   .topic-bar .try-live{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:.56rem;min-height:2.94rem;margin:.5rem 0 .25rem;padding:.6rem .5rem;background:var(--gold);color:var(--graphite);text-align:center;line-height:1.28;font-size:.98rem;font-weight:610;border-radius:.42rem}@media(min-width:78rem){.topic-bar:has(.try-live:not([hidden])){grid-template-columns:1fr auto auto;grid-template-areas:"author actions demo" "notice notice notice" "address address address";column-gap:1.3rem}.topic-bar .try-live{grid-area:demo;padding-inline:1rem;margin:0;font-size:.94rem}.try-live .icon:first-child{display:none}}.topic-bar .try-live:hover{text-decoration:underline;text-underline-offset:.2rem}.topic-bar .try-live:focus-visible{outline-color:var(--gold)}@media(max-width:46rem){.topic-bar .try-live{margin:.34rem 0 .76rem;font-size:.935rem}}@media(max-width:23rem){.topic-bar .try-live{font-size:.89rem;gap:.26rem}.try-live .icon:first-child{display:none}}.case-demo .open-lab{display:flex;justify-content:space-between;gap:.5rem;min-height:2.94rem;align-items:center;font-size:.92rem;line-height:1.28;color:#fffaf0;background:#164837;border-radius:.47rem;padding:.57rem .82rem;font-weight:580;margin-top:.9rem}.open-lab .icon{width:1.12rem;height:1.12rem;flex:none;color:#f3d599}.open-lab:hover{background:#0e3126}</style>
@@ -858,7 +847,7 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
         <header class="work-intro">
           <div>
             <h2 id="cases-title">Примеры <em>работ</em></h2>
-            <p>В каждой работе есть сравнение «до и после», пример и проверка результата.</p>
+            <p>Выберите работу. Нажмите на схему, чтобы посмотреть пример, или откройте разбор.</p>
           </div>
         </header>
         <div class="catalog-guide">
@@ -901,11 +890,13 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
           <input type="text" aria-label="Ссылка на подборку" class="topic-url" readonly hidden>
         </section>
         <nav class="case-index case-index--curated" id="portfolio-grid" aria-label="Все девять работ">
-          <a class="case-index-featured" id="work-registration" href="#case-registration">
-            <span class="case-index-action"><i aria-hidden="true">01</i>Заявки</span>
+          <div class="work-pair case-index-featured">
+          <a class="work-story" id="work-registration" href="#case-registration">
+            <span class="case-index-action" id="pick-registration"><i aria-hidden="true">01</i>Заявки<span class="work-read">Разбор <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg></span></span>
             <strong>Запись и лист ожидания</strong>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg>
             <span class="case-index-result">Свёл заявки из двух форм в один список. Участник узнал, что ему выделили место, прямо на странице записи.</span>
+          </a>
+          <a class="work-open" href="topics/site.html#demo-registration">
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change case-change--registration">
                 <span class="case-change__panel">
@@ -921,12 +912,16 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                 </span>
               </span>
             </span>
+            <span class="work-call"><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.45"/><path fill="currentColor" d="M9.3 7.5 16.9 12l-7.6 4.5Z"/></svg>Открыть пример<span class="work-name"> «Запись и лист ожидания»</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-arrow"></use></svg></span>
           </a>
-          <a class="case-index-featured" id="work-data" href="#case-data">
-            <span class="case-index-action"><i aria-hidden="true">02</i>Сайт</span>
+          </div>
+          <div class="work-pair case-index-featured">
+          <a class="work-story" id="work-data" href="#case-data">
+            <span class="case-index-action" id="pick-data"><i aria-hidden="true">02</i>Сайт<span class="work-read">Разбор <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg></span></span>
             <strong>Данные на сайте</strong>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg>
             <span class="case-index-result">Связал сайт с данными поставщика. При тестовом сбое в карточке сохранились последние проверенные данные.</span>
+          </a>
+          <a class="work-open" href="topics/site.html#demo-data">
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change case-change--data">
                 <span class="case-change__panel">
@@ -942,12 +937,16 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                 </span>
               </span>
             </span>
+            <span class="work-call"><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.45"/><path fill="currentColor" d="M9.3 7.5 16.9 12l-7.6 4.5Z"/></svg>Открыть пример<span class="work-name"> «Данные на сайте»</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-arrow"></use></svg></span>
           </a>
-          <a id="work-knowledge" href="#case-knowledge">
-            <span class="case-index-action"><i aria-hidden="true">03</i>Рабочие файлы</span>
+          </div>
+          <div class="work-pair">
+          <a class="work-story" id="work-knowledge" href="#case-knowledge">
+            <span class="case-index-action" id="pick-knowledge"><i aria-hidden="true">03</i>Рабочие файлы<span class="work-read">Разбор <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg></span></span>
             <strong>Каталог без копий</strong>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg>
             <span class="case-index-result">Настроил общий каталог для двух компьютеров. При повторном сохранении система нашла оригинал.</span>
+          </a>
+          <a class="work-open" href="topics/team.html#demo-knowledge">
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change case-change--knowledge">
                 <span class="case-change__panel">
@@ -963,12 +962,16 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                 </span>
               </span>
             </span>
+            <span class="work-call"><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.45"/><path fill="currentColor" d="M9.3 7.5 16.9 12l-7.6 4.5Z"/></svg>Открыть пример<span class="work-name"> «Каталог без копий»</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-arrow"></use></svg></span>
           </a>
-          <a id="work-ai" href="#case-ai">
-            <span class="case-index-action"><i aria-hidden="true">04</i>Расписание</span>
+          </div>
+          <div class="work-pair">
+          <a class="work-story" id="work-ai" href="#case-ai">
+            <span class="case-index-action" id="pick-ai"><i aria-hidden="true">04</i>Расписание<span class="work-read">Разбор <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg></span></span>
             <strong>Отмена переноса в чате</strong>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg>
             <span class="case-index-result">Настроил отмену по ответу в чате. В тесте из двух переносов на одно время ассистент отменил только выбранный.</span>
+          </a>
+          <a class="work-open" href="topics/team.html#demo-ai">
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change case-change--ai">
                 <span class="case-change__panel">
@@ -984,12 +987,16 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                 </span>
               </span>
             </span>
+            <span class="work-call"><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.45"/><path fill="currentColor" d="M9.3 7.5 16.9 12l-7.6 4.5Z"/></svg>Открыть пример<span class="work-name"> «Отмена переноса в чате»</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-arrow"></use></svg></span>
           </a>
-          <a id="work-navigation" href="#case-navigation">
-            <span class="case-index-action"><i aria-hidden="true">05</i>Интерфейс</span>
+          </div>
+          <div class="work-pair">
+          <a class="work-story" id="work-navigation" href="#case-navigation">
+            <span class="case-index-action" id="pick-navigation"><i aria-hidden="true">05</i>Интерфейс<span class="work-read">Разбор <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg></span></span>
             <strong>Меню на телефоне</strong>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg>
             <span class="case-index-result">Собрал разделы в меню. Кнопка связи осталась на виду при прокрутке. Все ссылки доступны с клавиатуры.</span>
+          </a>
+          <a class="work-open" href="topics/site.html#demo-navigation">
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change case-change--navigation">
                 <span class="case-change__panel">
@@ -1005,12 +1012,16 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                 </span>
               </span>
             </span>
+            <span class="work-call"><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.45"/><path fill="currentColor" d="M9.3 7.5 16.9 12l-7.6 4.5Z"/></svg>Открыть пример<span class="work-name"> «Меню на телефоне»</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-arrow"></use></svg></span>
           </a>
-          <a id="work-remote" href="#case-remote">
-            <span class="case-index-action"><i aria-hidden="true">06</i>Подключение</span>
+          </div>
+          <div class="work-pair">
+          <a class="work-story" id="work-remote" href="#case-remote">
+            <span class="case-index-action" id="pick-remote"><i aria-hidden="true">06</i>Подключение<span class="work-read">Разбор <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg></span></span>
             <strong>Удалённый доступ</strong>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg>
             <span class="case-index-result">Настроил временный маршрут к одному серверу. Вошёл на удалённый рабочий стол с включённым VPN.</span>
+          </a>
+          <a class="work-open" href="topics/team.html#demo-remote">
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change case-change--remote">
                 <span class="case-change__panel">
@@ -1026,12 +1037,16 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                 </span>
               </span>
             </span>
+            <span class="work-call"><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.45"/><path fill="currentColor" d="M9.3 7.5 16.9 12l-7.6 4.5Z"/></svg>Открыть пример<span class="work-name"> «Удалённый доступ»</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-arrow"></use></svg></span>
           </a>
-          <a id="work-qr" href="#case-qr">
-            <span class="case-index-action"><i aria-hidden="true">07</i>Цифровая визитка</span>
+          </div>
+          <div class="work-pair">
+          <a class="work-story" id="work-qr" href="#case-qr">
+            <span class="case-index-action" id="pick-qr"><i aria-hidden="true">07</i>Цифровая визитка<span class="work-read">Разбор <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg></span></span>
             <strong>Визитка по QR</strong>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg>
             <span class="case-index-result">Убрал промежуточный профиль. После первой загрузки открыл все девять работ даже с отключённой сетью.</span>
+          </a>
+          <a class="work-open" href="topics/media.html#demo-qr">
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change case-change--qr">
                 <span class="case-change__panel">
@@ -1047,12 +1062,16 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                 </span>
               </span>
             </span>
+            <span class="work-call"><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.45"/><path fill="currentColor" d="M9.3 7.5 16.9 12l-7.6 4.5Z"/></svg>Открыть пример<span class="work-name"> «Визитка по QR»</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-arrow"></use></svg></span>
           </a>
-          <a id="work-preview" href="#case-preview">
-            <span class="case-index-action"><i aria-hidden="true">08</i>Telegram</span>
+          </div>
+          <div class="work-pair">
+          <a class="work-story" id="work-preview" href="#case-preview">
+            <span class="case-index-action" id="pick-preview"><i aria-hidden="true">08</i>Telegram<span class="work-read">Разбор <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg></span></span>
             <strong>Фото у ссылки</strong>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg>
             <span class="case-index-result">Оформил карточку ссылки. При пересылке в Telegram появились портрет, имя и описание без отдельного вложения.</span>
+          </a>
+          <a class="work-open" href="topics/media.html#demo-preview">
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change case-change--preview">
                 <span class="case-change__panel">
@@ -1068,12 +1087,16 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                 </span>
               </span>
             </span>
+            <span class="work-call"><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.45"/><path fill="currentColor" d="M9.3 7.5 16.9 12l-7.6 4.5Z"/></svg>Открыть пример<span class="work-name"> «Фото у ссылки»</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-arrow"></use></svg></span>
           </a>
-          <a id="work-motion" href="#case-motion">
-            <span class="case-index-action"><i aria-hidden="true">09</i>Видео</span>
+          </div>
+          <div class="work-pair">
+          <a class="work-story" id="work-motion" href="#case-motion">
+            <span class="case-index-action" id="pick-motion"><i aria-hidden="true">09</i>Видео<span class="work-read">Разбор <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg></span></span>
             <strong>Ролик с озвучкой</strong>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg>
             <span class="case-index-result">Подстроил движение и титры под голос. Собрал вертикальный ролик длиной около 26 секунд и проверил готовый файл.</span>
+          </a>
+          <a class="work-open" href="topics/media.html#demo-motion">
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change case-change--motion">
                 <span class="case-change__panel">
@@ -1089,7 +1112,9 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
                 </span>
               </span>
             </span>
+            <span class="work-call"><svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.45"/><path fill="currentColor" d="M9.3 7.5 16.9 12l-7.6 4.5Z"/></svg>Открыть пример<span class="work-name"> «Ролик с озвучкой»</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-arrow"></use></svg></span>
           </a>
+          </div>
         </nav>
         <div class="catalog-tools">
           <a class="work-contact" href="#contact">Обсудить свою задачу<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-open"></use></svg></a>
@@ -2850,13 +2875,15 @@ link, members: link.dataset.members.split(' '), name: link.textContent.trim()
 const links = ['previous','next'].map(dir => document.querySelector('.case-'+dir+'-work'));
 const contact = document.querySelector('.case-neighbors a[href="#contact"]');
 const cards = [...gallery.children].map(tile => {
-const key = tile.id.slice(5);
+const key = tile.querySelector('.work-story').id.slice(5);
+const launch = tile.querySelector('.work-open');
+launch.hash = 'play-'+key;
 const article = document.getElementById('case-'+key);
 const nav = article.querySelector('.case-neighbors');
 const header = article.querySelector('.case-reading-head');
 const count = header.querySelector('.case-count');
 const back = header.querySelector('.case-back-link');
-return {key,tile,nav,header,count,back,original:[...nav.children],caption:count.textContent,pos:header.style.getPropertyValue('--position')};
+return {key,tile,launch,nav,header,count,back,original:[...nav.children],caption:count.textContent,pos:header.style.getPropertyValue('--position')};
 });
 let active;
 function neighbor(link,key) {
@@ -2954,6 +2981,7 @@ const group = active?.members;
 for (const card of cards) {
 const i = group?.indexOf(card.key) ?? -1;
 card.tile.hidden = !!active && i < 0;
+card.launch.hash=(i<0?'play-':'pick-')+card.key;
 const ordinal = card.tile.querySelector('.case-index-action i');
 if (ordinal) ordinal.textContent = String(i < 0 ? cards.indexOf(card)+1 : i+1).padStart(2,'0');
 card.tile.classList.toggle('topic-last', i === 2);
@@ -2988,10 +3016,12 @@ feedback.textContent = '';
 function route() {
 const key = location.hash.slice(1);
 const target = document.getElementById(key);
-const slug = target?.closest('.case-study, .case-index > a')?.id.slice(5);
+const slug = target?.closest('.case-study, .work-story')?.id.slice(5);
 let next = topics.get(key);
 if (next) picker.open = false;
-if (slug || key === "contact") {
+if (slug && key==='pick-'+slug) {
+next = [...topics.values()].find(group=>group.members.includes(slug));
+} else if (slug || key === "contact") {
 const current = history.state?.vtCollection === undefined ? active : topics.get(history.state.vtCollection);
 if (current && (key === "contact" || current.members.includes(slug))) {
 next = current;
@@ -3002,6 +3032,9 @@ try { history.replaceState({...history.state,vtCollection:next?.link.id || ''},'
 }
 const moved = next !== active;
 display(next);
+if (slug && key==='pick-'+slug) {
+target.closest('.work-story').focus({preventScroll:true});
+}
 if (moved && target && (slug || key === 'contact' || next)) {
 target.scrollIntoView({block:'start'});
 }
@@ -3025,7 +3058,7 @@ input.select();
 feedback.textContent = 'Скопируйте выделенную ссылку.';
 }
 });
-document.querySelector('.work-intro p').textContent = 'Все девять работ — со сравнением «до и после». Выберите тему, чтобы увидеть три примера.';
+document.querySelector('.work-intro p').textContent = 'Нажмите на схему, чтобы открыть пример, или на название, чтобы прочитать разбор.';
 toolbar.addEventListener('click',event => {
 const choice = event.target.closest('a');
 if (choice && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
