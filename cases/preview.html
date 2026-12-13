@@ -2918,13 +2918,202 @@ input {
 
 .case--compact .case-details summary { text-underline-offset: 0.2em; }
 .case--compact .case-details summary:hover { text-decoration: underline; }
+.case.case--verified {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "summary" "example" "proof" "details" "contact" "actions";
+}
+
+.case--verified > .case-proof--visible {
+  grid-area: proof;
+  margin: 0;
+  padding: clamp(0.82rem, 2.2vw, 1.15rem);
+  border: 1px solid var(--case-rule);
+  border-inline-start: 2px solid var(--case-accent);
+  border-radius: 0.2rem;
+  background: var(--case-result-bg);
+  scroll-margin-block-start: 1rem;
+}
+
+.case-proof--visible :is(h2, h4) {
+  font: 675 clamp(1.16rem, 2.25vw, 1.38rem)/1.16 var(--sans);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.case-proof--visible .case-checks > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem;
+  padding: 0.62rem 0;
+  border: 0;
+  border-block-start: 1px solid var(--case-rule);
+  background: none;
+}
+
+.case-proof--visible .case-checks > div:last-child { padding-block-end: 0; }
+.case-proof--visible .case-checks dt { font-weight: 675; }
+.case-proof--visible .case-checks dd { color: inherit; line-height: 1.45; }
+
+.case-reading-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+  margin-block-start: 0.65rem;
+}
+
+.case-reading-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--case-rule);
+  border-radius: 0.2rem;
+  color: var(--case-accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.case-reading-links a::after {
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 1.4px 1.4px 0;
+  transform: translateY(-0.15rem) rotate(45deg);
+  content: "";
+}
+
+.case-reading-links a:is(:hover, :focus-visible) { border-color: var(--case-accent); text-decoration: underline; }
+.case--verified .case-example-process { margin-block: 0.85rem 0.38rem; color: var(--demo-quiet); font-size: 0.875rem; font-weight: 650; }
+.case--verified .data-flow-steps { margin-block-end: 0; }
+.case--verified .data-flow-steps::after { content: none; }
+.case--verified .registration-flow { margin-block-start: 0; }
+.case--verified :is(.demo-caption strong, .demo-option) { overflow-wrap: normal; }
+.case--verified .demo-option { min-block-size: 2.75rem; }
+
+@media (min-width: 55rem) {
+  .case.case--verified {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
+    grid-template-areas: "summary example" "proof example" "details details" "contact contact" "actions actions";
+  }
+}
+
+/* Keep the reading order the same in the catalogue and in each work. */
+.profile-hero .profile-lead { max-inline-size: 41ch; line-height: 1.48; }
+.profile-portrait {
+  border-color: #9da898;
+  background: #e8e9df;
+  box-shadow: 0 0.7rem 2rem #25382915, inset 0 0 0 1px #fbfbf2;
+}
+.profile-offer .early-email { padding-block: 0.35rem; }
+.profile-actions .button-primary {
+  background: #233e2e;
+  border-color: #233e2e;
+  box-shadow: inset 0 1px #ffffff18;
+}
+.profile-actions .button-secondary { background: #faf9f2; }
+
+.case-index--curated > a {
+  grid-template-areas: "topic arrow" "name arrow" "outcome outcome" "visual visual";
+  grid-template-rows: auto auto auto 1fr;
+}
+.case-index--curated > a > .case-index-result {
+  margin-block-start: 0.15rem;
+  font-size: clamp(0.9rem, 1.5vw, 0.98rem);
+}
+.case-index--curated > a .case-index-visual {
+  margin-block: 0.6rem 0;
+  box-shadow: inset 0 1px #ffffff26;
+}
+.case-index--curated > a .case-change__panel {
+  box-shadow: 0 0.23rem 0.62rem #21302312;
+}
+.case-index--curated > a .case-change__panel--result { border-block-start-width: 2px; }
+.case-index--curated > a:is(:hover, :focus-visible) .case-index-visual {
+  border-color: var(--bronze);
+}
+
+.case-outcome {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: clamp(0.85rem, 2.4vw, 1.35rem);
+  padding: clamp(0.8rem, 2vw, 1.2rem);
+  border: 1px solid var(--case-rule);
+  border-inline-start: 2px solid var(--case-accent);
+  border-radius: 0.2rem;
+  background: var(--case-result-bg);
+}
+.case-outcome p { margin: 0; }
+.case-outcome p:first-child { color: var(--case-accent); font: 680 0.82rem/1.3 var(--sans); }
+.case-outcome p:last-child {
+  font: 645 clamp(1.05rem, 2vw, 1.3rem)/1.34 var(--sans);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.case--verified .case-reading-links { margin-block: 0.45rem 0.8rem; }
+.case--verified .case-reading-links a { flex: 0 1 auto; }
+.case--verified .case-reading-links a:last-child { background: var(--case-result-bg); }
+.case--verified .case-highlights {
+  margin-block-start: 0;
+  border: 0;
+  background: transparent;
+}
+.case--verified .case-highlights > div {
+  padding-inline: 0;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  border-style: solid;
+  border-color: var(--case-rule);
+  background: transparent;
+}
+.case--verified .case-highlights > div:last-child { background: transparent; box-shadow: none; }
+.case--verified .case-highlights > div:last-child dd { font-weight: 450; }
+.case--verified .case-demo { align-self: start; scroll-margin-block-start: 1rem; }
+.case--verified .demo-caption { row-gap: 0.3rem; }
+.case--verified .demo-caption span { color: var(--demo-quiet); }
+
+.case-proof--visible .case-checks dt {
+  display: flex;
+  gap: 0.46rem;
+  align-items: baseline;
+}
+.case-proof--visible .case-checks dt::before {
+  flex: 0 0 auto;
+  inline-size: 0.32rem;
+  block-size: 0.56rem;
+  border: solid var(--case-accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+.case-proof--visible:target {
+  outline: 1px solid var(--case-accent);
+  outline-offset: 0.2rem;
+}
+.case--verified .case-next-work { min-block-size: 3.25rem; }
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 41rem) {
+    .case-index--curated > a { grid-template-areas: none; grid-template-rows: subgrid; }
+    .case-index--curated > a > .case-index-result { grid-area: 3 / 1 / 4 / -1; }
+    .case-index--curated > a > .case-index-visual { grid-area: 4 / 1 / 5 / -1; }
+  }
+}
+
+@media (max-width: 34rem) {
+  .profile-layout { grid-template-columns: minmax(0, 1fr) clamp(5rem, 28vw, 7.3rem); }
+  .profile-portrait { inline-size: 100%; }
+  .case--verified .case-highlights > div { grid-template-columns: minmax(0, 4.65rem) minmax(0, 1fr); gap: 0.55rem; }
+  .case--verified .case-highlights dd { font-size: 0.9375rem; }
+}
   </style>
 </head>
 <body class="case-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header">
     <div class="page-width topbar">
-      <a class="wordmark" href="../card.html" aria-label="Владимир Туркин — визитка">
+      <a class="wordmark" href="../card.html" aria-label="ВТ, Владимир Туркин — визитка">
         <span class="monogram" aria-hidden="true">ВТ</span>
         <span class="wordmark-name">Владимир Туркин</span>
       </a>
@@ -2939,21 +3128,28 @@ input {
   <main id="main" tabindex="-1">
     <div class="page-width case-page-content">
       <div class="case-study" id="case-preview" tabindex="-1">
-        <article class="case case--compact" aria-labelledby="preview-case-title">
+        <article class="case case--compact case--verified" aria-labelledby="preview-case-title">
           <header class="case-summary">
             <div class="case-reading-head">
               <p class="case-field">Ссылки и обложки</p>
             </div>
             <h1 id="preview-case-title">Фото у ссылки в Telegram</h1>
+            <div class="case-outcome">
+              <p>Результат</p>
+              <p>В тестовой пересылке Telegram показал портрет, заголовок и описание из одной ссылки.</p>
+            </div>
+            <nav class="case-reading-links" aria-labelledby="preview-case-title">
+              <a href="#demo-preview">К примеру</a>
+              <a href="#proof-preview">К проверке</a>
+            </nav>
             <dl class="case-highlights">
               <div><dt>Задача</dt><dd>Ссылка на исходную визитку приходила в Telegram без картинки.</dd></div>
-              <div><dt>Что сделал</dt><dd>Собрал отдельную страницу с портретом, заголовком и описанием для пересылки.</dd></div>
-              <div><dt>Что получилось</dt><dd>В тесте отдельной страницы Telegram показал фото и описание без вложения.</dd></div>
+              <div><dt>Что сделал</dt><dd>Собрал отдельную страницу для пересылки и задал портрет, заголовок и описание для превью.</dd></div>
             </dl>
           </header>
 
           <figure id="demo-preview" tabindex="-1" class="case-demo" data-case-demo data-demo-state="rich">
-            <figcaption class="demo-caption"><strong>Ссылка в сообщении</strong></figcaption>
+            <figcaption class="demo-caption"><strong>Ссылка в сообщении</strong><span>Обезличенный пример</span></figcaption>
             <fieldset class="demo-controls" hidden>
               <legend>Вид сообщения</legend>
               <div class="demo-options">
@@ -2988,19 +3184,16 @@ input {
             </div>
           </figure>
 
-          <div class="case-next" id="contact-preview">
-            <div>
-              <h2>Обсудить обложку для ссылки</h2>
-              <p id="contact-task-preview">Пришлите ссылку и скажите, какие фото и текст нужны в чате.</p>
-            </div>
-            <div class="case-contact-methods">
-              <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D1%83%20%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B8%20%D0%B2%20Telegram." aria-describedby="contact-task-preview">Написать в Telegram</a>
-              <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-            </div>
-          </div>
+          <section id="proof-preview" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-preview-title preview-case-title">
+            <h2 id="proof-preview-title">Чем подтверждён результат</h2>
+            <dl class="case-checks">
+              <div><dt>Реальная пересылка</dt><dd>В повторной пересылке 8 декабря 2026 года Telegram сам показал портрет, заголовок и описание.</dd></div>
+              <div><dt>Проверка текущей страницы</dt><dd>Сверил доступность публичной обложки и данные предпросмотра в разметке страницы.</dd></div>
+            </dl>
+          </section>
 
           <details class="case-details" id="details-preview">
-            <summary>Схема «до и после» и проверка</summary>
+            <summary>Схема «до и после»</summary>
             <figure id="comparison-preview" tabindex="-1" class="case-comparison" aria-labelledby="preview-before-after">
               <figcaption id="preview-before-after">До и после <span>Обезличенная схема</span></figcaption>
               <div class="comparison-grid">
@@ -3055,15 +3248,19 @@ input {
                   </dd>
                 </div>
               </dl>
-              <div class="case-proof">
-                <h2>Как проверил</h2>
-                <dl class="case-checks">
-                  <div><dt>В пересылке</dt><dd>8 декабря 2026 года в повторной пересылке отдельной страницы Telegram показал портрет, заголовок и описание.</dd></div>
-                  <div><dt>Текущий адрес</dt><dd>Сверил публичную обложку и данные предпросмотра на странице.</dd></div>
-                </dl>
-              </div>
             </div>
           </details>
+
+          <div class="case-next" id="contact-preview">
+            <div>
+              <h2>Обсудить обложку для ссылки</h2>
+              <p id="contact-task-preview">Пришлите ссылку и скажите, какие фото и текст нужны в чате.</p>
+            </div>
+            <div class="case-contact-methods">
+              <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D1%83%20%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B8%20%D0%B2%20Telegram." aria-describedby="contact-task-preview">Написать в Telegram</a>
+              <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+            </div>
+          </div>
 
           <div class="case-nav-actions">
             <a class="case-return" href="../#cases">К списку работ</a>

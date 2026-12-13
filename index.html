@@ -3213,13 +3213,122 @@ input {
     grid-template-areas: "summary example" "proof example" "details details" "contact contact" "actions actions";
   }
 }
+
+/* Keep the reading order the same in the catalogue and in each work. */
+.profile-hero .profile-lead { max-inline-size: 41ch; line-height: 1.48; }
+.profile-portrait {
+  border-color: #9da898;
+  background: #e8e9df;
+  box-shadow: 0 0.7rem 2rem #25382915, inset 0 0 0 1px #fbfbf2;
+}
+.profile-offer .early-email { padding-block: 0.35rem; }
+.profile-actions .button-primary {
+  background: #233e2e;
+  border-color: #233e2e;
+  box-shadow: inset 0 1px #ffffff18;
+}
+.profile-actions .button-secondary { background: #faf9f2; }
+
+.case-index--curated > a {
+  grid-template-areas: "topic arrow" "name arrow" "outcome outcome" "visual visual";
+  grid-template-rows: auto auto auto 1fr;
+}
+.case-index--curated > a > .case-index-result {
+  margin-block-start: 0.15rem;
+  font-size: clamp(0.9rem, 1.5vw, 0.98rem);
+}
+.case-index--curated > a .case-index-visual {
+  margin-block: 0.6rem 0;
+  box-shadow: inset 0 1px #ffffff26;
+}
+.case-index--curated > a .case-change__panel {
+  box-shadow: 0 0.23rem 0.62rem #21302312;
+}
+.case-index--curated > a .case-change__panel--result { border-block-start-width: 2px; }
+.case-index--curated > a:is(:hover, :focus-visible) .case-index-visual {
+  border-color: var(--bronze);
+}
+
+.case-outcome {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: clamp(0.85rem, 2.4vw, 1.35rem);
+  padding: clamp(0.8rem, 2vw, 1.2rem);
+  border: 1px solid var(--case-rule);
+  border-inline-start: 2px solid var(--case-accent);
+  border-radius: 0.2rem;
+  background: var(--case-result-bg);
+}
+.case-outcome p { margin: 0; }
+.case-outcome p:first-child { color: var(--case-accent); font: 680 0.82rem/1.3 var(--sans); }
+.case-outcome p:last-child {
+  font: 645 clamp(1.05rem, 2vw, 1.3rem)/1.34 var(--sans);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.case--verified .case-reading-links { margin-block: 0.45rem 0.8rem; }
+.case--verified .case-reading-links a { flex: 0 1 auto; }
+.case--verified .case-reading-links a:last-child { background: var(--case-result-bg); }
+.case--verified .case-highlights {
+  margin-block-start: 0;
+  border: 0;
+  background: transparent;
+}
+.case--verified .case-highlights > div {
+  padding-inline: 0;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  border-style: solid;
+  border-color: var(--case-rule);
+  background: transparent;
+}
+.case--verified .case-highlights > div:last-child { background: transparent; box-shadow: none; }
+.case--verified .case-highlights > div:last-child dd { font-weight: 450; }
+.case--verified .case-demo { align-self: start; scroll-margin-block-start: 1rem; }
+.case--verified .demo-caption { row-gap: 0.3rem; }
+.case--verified .demo-caption span { color: var(--demo-quiet); }
+
+.case-proof--visible .case-checks dt {
+  display: flex;
+  gap: 0.46rem;
+  align-items: baseline;
+}
+.case-proof--visible .case-checks dt::before {
+  flex: 0 0 auto;
+  inline-size: 0.32rem;
+  block-size: 0.56rem;
+  border: solid var(--case-accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+.case-proof--visible:target {
+  outline: 1px solid var(--case-accent);
+  outline-offset: 0.2rem;
+}
+.case--verified .case-next-work { min-block-size: 3.25rem; }
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 41rem) {
+    .case-index--curated > a { grid-template-areas: none; grid-template-rows: subgrid; }
+    .case-index--curated > a > .case-index-result { grid-area: 3 / 1 / 4 / -1; }
+    .case-index--curated > a > .case-index-visual { grid-area: 4 / 1 / 5 / -1; }
+  }
+}
+
+@media (max-width: 34rem) {
+  .profile-layout { grid-template-columns: minmax(0, 1fr) clamp(5rem, 28vw, 7.3rem); }
+  .profile-portrait { inline-size: 100%; }
+  .case--verified .case-highlights > div { grid-template-columns: minmax(0, 4.65rem) minmax(0, 1fr); gap: 0.55rem; }
+  .case--verified .case-highlights dd { font-size: 0.9375rem; }
+}
   </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header">
     <div class="page-width topbar">
-      <a class="wordmark" href="#top" aria-label="Владимир Туркин, начало страницы">
+      <a class="wordmark" href="#top" aria-label="ВТ, Владимир Туркин, начало страницы">
         <span class="monogram" aria-hidden="true">ВТ</span>
       </a>
       <nav class="site-nav" aria-label="Разделы визитки">
@@ -3241,7 +3350,7 @@ input {
           <img src="data:image/webp;base64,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" width="640" height="640" decoding="async" alt="Портрет Владимира Туркина" fetchpriority="high">
         </figure>
         <div class="profile-offer">
-          <p class="profile-lead">Собираю заявки из разных форм в один список, настраиваю обновление сайта и помогаю навести порядок в рабочих файлах.</p>
+          <p class="profile-lead">Собираю заявки в один список, настраиваю обновление данных на сайтах и общий доступ к рабочим файлам.</p>
           <a class="early-email" href="mailto:gossinternet@internet.ru"><span>Почта</span><span>gossinternet@internet.ru</span></a>
           <nav class="profile-actions" aria-label="Портфолио и контакты">
             <a class="button button-primary" href="#cases">Смотреть 9 работ</a>
@@ -3257,7 +3366,7 @@ input {
         <header class="work-intro">
           <div>
             <h2 id="cases-title">Примеры работ</h2>
-            <p>Сравните, как было и что стало.</p>
+            <p>У каждой работы есть пример и проверка результата.</p>
           </div>
           <details class="case-picker">
             <summary>Найти работу по задаче</summary>
@@ -3298,6 +3407,7 @@ input {
           <a href="#case-registration" class="case-index-featured">
             <span class="case-index-action">Заявки</span>
             <strong>Запись и лист ожидания</strong>
+            <span class="case-index-result">Статус изменился в той же вкладке, где участник ждал место.</span>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3315,11 +3425,11 @@ input {
                 </span>
               </span>
             </span>
-            <span class="case-index-result">Свёл заявки в один список. Участник увидел подтверждение в той же вкладке.</span>
           </a>
           <a href="#case-data" class="case-index-featured">
             <span class="case-index-action">Сайт</span>
             <strong>Данные на сайте</strong>
+            <span class="case-index-result">Сайт показал актуальные данные и сохранил их в тесте сбоя.</span>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3337,11 +3447,11 @@ input {
                 </span>
               </span>
             </span>
-            <span class="case-index-result">Связал источник с карточкой. В тесте сбоя сохранилось проверенное значение.</span>
           </a>
           <a href="#case-knowledge">
             <span class="case-index-action">Рабочие файлы</span>
             <strong>Каталог без копий</strong>
+            <span class="case-index-result">В контрольном повторе сохранился один файл с одной карточкой.</span>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3359,11 +3469,11 @@ input {
                 </span>
               </span>
             </span>
-            <span class="case-index-result">Связал файл и карточку одним кодом. Повтор сохранил один комплект.</span>
           </a>
           <a href="#case-ai">
             <span class="case-index-action">Автоматизация</span>
             <strong>Отмена переноса</strong>
+            <span class="case-index-result">В тесте команда отменила нужный перенос и сохранила соседний.</span>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3381,11 +3491,11 @@ input {
                 </span>
               </span>
             </span>
-            <span class="case-index-result">Привязал команду к нужной реплике. В тесте соседняя запись сохранилась.</span>
           </a>
           <a href="#case-navigation">
             <span class="case-index-action">Удобство сайта</span>
             <strong>Меню на телефоне</strong>
+            <span class="case-index-result">Разделы доступны на обеих ширинах, связь рядом с меню.</span>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3403,11 +3513,11 @@ input {
                 </span>
               </span>
             </span>
-            <span class="case-index-result">Собрал разделы в меню. Кнопка связи осталась рядом при прокрутке.</span>
           </a>
           <a href="#case-remote">
             <span class="case-index-action">Рабочий доступ</span>
             <strong>Удалённый доступ</strong>
+            <span class="case-index-result">В контрольном сеансе рабочий стол открылся с включённым VPN.</span>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3425,11 +3535,11 @@ input {
                 </span>
               </span>
             </span>
-            <span class="case-index-result">Настроил путь к одному серверу. В контрольном тесте рабочий стол открылся с VPN.</span>
           </a>
           <a href="#case-qr">
             <span class="case-index-action">Цифровая визитка</span>
             <strong>Визитка по QR</strong>
+            <span class="case-index-result">Прямой QR загружает одну страницу с визиткой и девятью работами.</span>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3447,11 +3557,11 @@ input {
                 </span>
               </span>
             </span>
-            <span class="case-index-result">Собрал контакты и девять работ на одной странице, которую открывает QR.</span>
           </a>
           <a href="#case-preview">
             <span class="case-index-action">Ссылки и обложки</span>
             <strong>Фото у ссылки</strong>
+            <span class="case-index-result">В тестовом сообщении портрет и описание появились из ссылки.</span>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3469,11 +3579,11 @@ input {
                 </span>
               </span>
             </span>
-            <span class="case-index-result">Подготовил страницу для пересылки. В тесте Telegram показал портрет и описание.</span>
           </a>
           <a href="#case-motion">
             <span class="case-index-action">Видео</span>
             <strong>Ролик с озвучкой</strong>
+            <span class="case-index-result">Голос, титры и сцены собраны в вертикальный ролик около 26 секунд.</span>
             <span class="case-index-visual" aria-hidden="true">
               <span class="case-change">
                 <span class="case-change__panel">
@@ -3491,7 +3601,6 @@ input {
                 </span>
               </span>
             </span>
-            <span class="case-index-result">Подстроил сцены и титры под голос. Собрал вертикальный MP4 около 26 секунд.</span>
           </a>
         </nav>
         <div class="catalog-tools">
@@ -3505,15 +3614,18 @@ input {
                 <a class="case-back-link" href="#cases">Все работы</a>
               </div>
               <h3 id="registration-title">Запись и лист ожидания</h3>
-              <dl class="case-highlights">
-                <div><dt>Задача</dt><dd>У двух форм был общий лимит мест.</dd></div>
-                <div><dt>Что сделал</dt><dd>Свёл заявки в один реестр и связал его со страницей участника.</dd></div>
-                <div><dt>Что получилось</dt><dd>После выделения места статус изменился на «Запись подтверждена» в той же вкладке.</dd></div>
-              </dl>
-              <nav class="case-reading-links" aria-label="Разделы кейса">
+              <div class="case-outcome">
+                <p>Результат</p>
+                <p>Участник увидел подтверждение записи в той же открытой вкладке.</p>
+              </div>
+              <nav class="case-reading-links" aria-labelledby="registration-title">
                 <a href="#demo-registration">К примеру</a>
                 <a href="#proof-registration">К проверке</a>
               </nav>
+              <dl class="case-highlights">
+                <div><dt>Задача</dt><dd>У заявок из двух форм был общий лимит мест.</dd></div>
+                <div><dt>Что сделал</dt><dd>Свёл заявки в один реестр и связал его со страницей участника. Когда мест нет, заявка остаётся в листе ожидания.</dd></div>
+              </dl>
             </header>
 
             <figure id="demo-registration" tabindex="-1" class="case-demo registration-demo" data-registration-demo data-registration-state="waiting">
@@ -3565,13 +3677,13 @@ input {
               </noscript>
             </figure>
 
-              <section id="proof-registration" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-registration-title">
-                <h4 id="proof-registration-title">Чем подтверждён результат</h4>
-                <dl class="case-checks">
-                  <div><dt>Заявки из обеих форм</dt><dd>Провёл заявки через обе формы и сверил записи в системе учёта и общем реестре.</dd></div>
-                  <div><dt>Статус в открытой вкладке</dt><dd>Подтвердил место. На той же странице участника появился статус «Запись подтверждена».</dd></div>
-                </dl>
-              </section>
+            <section id="proof-registration" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-registration-title registration-title">
+              <h4 id="proof-registration-title">Чем подтверждён результат</h4>
+              <dl class="case-checks">
+                <div><dt>Заявки из двух форм</dt><dd>Отправил заявки через обе формы и нашёл соответствующие записи в системе учёта и общем реестре.</dd></div>
+                <div><dt>Статус после выделения места</dt><dd>Подтвердил место. В уже открытой вкладке появился статус «Запись подтверждена».</dd></div>
+              </dl>
+            </section>
 
             <details class="case-details" id="details-registration">
               <summary>Схема «до и после»</summary>
@@ -3669,15 +3781,18 @@ input {
                   <a class="case-back-link" href="#cases">Все работы</a>
                 </div>
                 <h3 id="data-case-title">Актуальные сведения на сайте</h3>
-                <dl class="case-highlights">
-                  <div><dt>Задача</dt><dd>Сведения в карточке сайта расходились с данными источника.</dd></div>
-                  <div><dt>Что сделал</dt><dd>Связал поля источника и сайта. Настроил проверку ответа перед обновлением нужной карточки.</dd></div>
-                  <div><dt>Что получилось</dt><dd>Опубликованное значение совпало с источником. В тесте сбоя сохранилось последнее проверенное значение.</dd></div>
-                </dl>
-                <nav class="case-reading-links" aria-label="Разделы кейса">
+                <div class="case-outcome">
+                  <p>Результат</p>
+                  <p>Карточка совпала с источником. В тесте сбоя последнее проверенное значение осталось на сайте.</p>
+                </div>
+                <nav class="case-reading-links" aria-labelledby="data-case-title">
                   <a href="#demo-data">К примеру</a>
                   <a href="#proof-data">К проверке</a>
                 </nav>
+                <dl class="case-highlights">
+                  <div><dt>Задача</dt><dd>В источнике данные уже изменились, а на сайте осталось прежнее значение.</dd></div>
+                  <div><dt>Что сделал</dt><dd>Связал поля источника и сайта. Перед обновлением сайт проверяет, что ответ относится к нужной карточке.</dd></div>
+                </dl>
               </header>
 
               <figure id="demo-data" tabindex="-1" class="case-demo data-demo" data-case-demo data-demo-state="available">
@@ -3721,13 +3836,13 @@ input {
                 </noscript>
               </figure>
 
-                <section id="proof-data" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-data-title">
-                  <h4 id="proof-data-title">Чем подтверждён результат</h4>
-                  <dl class="case-checks">
-                    <div><dt>Сверка публичной карточки</dt><dd>Обновил одну карточку и сравнил опубликованное значение с источником. Значения совпали.</dd></div>
-                    <div><dt>Тест недоступности источника</dt><dd>Проверил сценарий сбоя. Карточка продолжила показывать последнее проверенное значение.</dd></div>
-                  </dl>
-                </section>
+              <section id="proof-data" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-data-title data-case-title">
+                <h4 id="proof-data-title">Чем подтверждён результат</h4>
+                <dl class="case-checks">
+                  <div><dt>Сверка публичной карточки</dt><dd>Обновил одну карточку и сравнил опубликованное значение с источником. Значения совпали.</dd></div>
+                  <div><dt>Тест недоступности источника</dt><dd>Проверил сценарий сбоя. Карточка продолжила показывать последнее проверенное значение.</dd></div>
+                </dl>
+              </section>
 
               <details class="case-details" id="details-data">
                 <summary>Схема «до и после»</summary>
@@ -3813,22 +3928,29 @@ input {
           </div>
 
           <div class="case-study" id="case-knowledge" tabindex="-1">
-            <article class="case case--compact" aria-labelledby="knowledge-case-title">
+            <article class="case case--compact case--verified" aria-labelledby="knowledge-case-title">
               <header class="case-summary">
                 <div class="case-reading-head">
                   <p class="case-field">Организация работы</p>
                   <a class="case-back-link" href="#cases">Все работы</a>
                 </div>
                 <h3 id="knowledge-case-title">Общий каталог без копий</h3>
+                <div class="case-outcome">
+                  <p>Результат</p>
+                  <p>После повторного сохранения остался один комплект. Тот же файл открылся со второго компьютера.</p>
+                </div>
+                <nav class="case-reading-links" aria-labelledby="knowledge-case-title">
+                  <a href="#demo-knowledge">К примеру</a>
+                  <a href="#proof-knowledge">К проверке</a>
+                </nav>
                 <dl class="case-highlights">
-                  <div><dt>Задача</dt><dd>Повторное сохранение одной работы могло создавать копии.</dd></div>
-                  <div><dt>Что сделал</dt><dd>Связал файл с его карточкой постоянным кодом и проверил повторное сохранение.</dd></div>
-                  <div><dt>Что получилось</dt><dd>После проверки остались один файл и одна карточка. Комплект открылся на втором компьютере.</dd></div>
+                  <div><dt>Задача</dt><dd>Одну работу сохраняли с разных компьютеров. При повторе могли появляться копии.</dd></div>
+                  <div><dt>Что сделал</dt><dd>Связал файл и карточку одним постоянным кодом. При повторном сохранении система находит по нему существующий комплект.</dd></div>
                 </dl>
               </header>
 
               <figure id="demo-knowledge" tabindex="-1" class="case-demo knowledge-demo" data-case-demo data-demo-state="repeat">
-                <figcaption class="demo-caption"><strong>Что осталось в каталоге</strong></figcaption>
+                <figcaption class="demo-caption"><strong>Что осталось в каталоге</strong><span>Обезличенный пример</span></figcaption>
                 <fieldset class="demo-controls" hidden>
                   <legend>Сохранение результата</legend>
                   <div class="demo-options">
@@ -3858,19 +3980,16 @@ input {
                 </div>
               </figure>
 
-              <div class="case-next" id="contact-knowledge">
-                <div>
-                  <h4>Собрать общий каталог</h4>
-                  <p id="contact-task-knowledge">Покажите, где лежат файлы и в какой момент появляются копии.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%89%D0%B8%D0%B9%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2%20%D0%B8%20%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%83%20%D0%BE%D1%82%20%D0%B4%D1%83%D0%B1%D0%BB%D0%B5%D0%B9." aria-describedby="contact-task-knowledge">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
+              <section id="proof-knowledge" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-knowledge-title knowledge-case-title">
+                <h4 id="proof-knowledge-title">Чем подтверждён результат</h4>
+                <dl class="case-checks">
+                  <div><dt>Контрольное сохранение</dt><dd>Повторил сохранение и сверил каталог. В нём остались один оригинал и одна карточка.</dd></div>
+                  <div><dt>Открытие со второго компьютера</dt><dd>Проверил каталог со второго компьютера и сверил контрольные суммы файлов из облака.</dd></div>
+                </dl>
+              </section>
 
               <details class="case-details" id="details-knowledge">
-                <summary>Схема «до и после» и проверка</summary>
+                <summary>Схема «до и после»</summary>
                 <figure id="comparison-knowledge" tabindex="-1" class="case-comparison" aria-labelledby="knowledge-before-after">
                   <figcaption id="knowledge-before-after">До и после <span>Обезличенная схема</span></figcaption>
                   <div class="comparison-grid">
@@ -3922,15 +4041,19 @@ input {
                       </dd>
                     </div>
                   </dl>
-                  <div class="case-proof">
-                    <h4>Как проверил</h4>
-                    <dl class="case-checks">
-                      <div><dt>Контрольный повтор</dt><dd>Повторил сохранение. В каталоге остались один оригинал и одна карточка.</dd></div>
-                      <div><dt>Второй компьютер</dt><dd>Сверил каталог со второго компьютера и проверил контрольные суммы файлов из облака.</dd></div>
-                    </dl>
-                  </div>
                 </div>
               </details>
+
+              <div class="case-next" id="contact-knowledge">
+                <div>
+                  <h4>Собрать общий каталог</h4>
+                  <p id="contact-task-knowledge">Покажите, где лежат файлы и в какой момент появляются копии.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%89%D0%B8%D0%B9%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2%20%D0%B8%20%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%83%20%D0%BE%D1%82%20%D0%B4%D1%83%D0%B1%D0%BB%D0%B5%D0%B9." aria-describedby="contact-task-knowledge">Написать в Telegram</a>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
@@ -3950,23 +4073,30 @@ input {
           </div>
 
           <div class="case-study" id="case-ai" tabindex="-1">
-            <article class="case case--compact" aria-labelledby="ai-case-title">
+            <article class="case case--compact case--verified" aria-labelledby="ai-case-title">
               <header class="case-summary">
                 <div class="case-reading-head">
                   <p class="case-field">Автоматизация</p>
                   <a class="case-back-link" href="#cases">Все работы</a>
                 </div>
                 <h3 id="ai-case-title">Отмена нужного переноса</h3>
+                <div class="case-outcome">
+                  <p>Результат</p>
+                  <p>В тесте отменился нужный перенос. При противоречии обе записи сохранились.</p>
+                </div>
+                <nav class="case-reading-links" aria-labelledby="ai-case-title">
+                  <a href="#demo-ai">К примеру</a>
+                  <a href="#proof-ai">К проверке</a>
+                </nav>
                 <dl class="case-highlights">
-                  <div><dt>Задача</dt><dd>В переписке обсуждались два похожих переноса.</dd></div>
-                  <div><dt>Что сделал</dt><dd>Связал команду отмены с нужным сообщением по дате и теме.</dd></div>
-                  <div><dt>Что получилось</dt><dd>В тесте отменился нужный перенос. При противоречивых указаниях обе записи сохранились.</dd></div>
+                  <div><dt>Задача</dt><dd>В переписке были два похожих переноса на одно время. По одному сроку их было трудно различить.</dd></div>
+                  <div><dt>Что сделал</dt><dd>Связал отмену с конкретным сообщением по дате и теме. При противоречивых указаниях действие ждёт уточнения.</dd></div>
                 </dl>
               </header>
 
               <figure id="demo-ai" tabindex="-1" class="case-demo ai-demo" data-case-demo data-demo-state="cancel-a">
                 <figcaption class="demo-caption">
-                  <strong>Что сделает ассистент</strong>
+                  <strong>Что сделает ассистент</strong><span>Обезличенный пример</span>
                 </figcaption>
                 <p class="demo-context">Два переноса назначены на одно время.</p>
                 <fieldset class="demo-controls" hidden>
@@ -4016,19 +4146,16 @@ input {
                 </noscript>
               </figure>
 
-              <div class="case-next" id="contact-ai">
-                <div>
-                  <h4>Обсудить команды для ассистента</h4>
-                  <p id="contact-task-ai">Пришлите пример фразы и объясните, какое действие она должна вызвать.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D1%83%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B2%20%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B8." aria-describedby="contact-task-ai">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
+              <section id="proof-ai" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-ai-title ai-case-title">
+                <h4 id="proof-ai-title">Чем подтверждён результат</h4>
+                <dl class="case-checks">
+                  <div><dt>Три тестовые команды</dt><dd>Проверил отмену по реплике А, по реплике Б и случай с противоречием.</dd></div>
+                  <div><dt>Восстановление на копии</dt><dd>Отдельно вернул исходное состояние на копии.</dd></div>
+                </dl>
+              </section>
 
               <details class="case-details" id="details-ai">
-                <summary>Схема «до и после» и проверка</summary>
+                <summary>Схема «до и после»</summary>
                 <figure id="comparison-ai" tabindex="-1" class="case-comparison" aria-labelledby="ai-before-after">
                   <figcaption id="ai-before-after">До и после <span>Обезличенная схема</span></figcaption>
                   <div class="comparison-grid">
@@ -4083,15 +4210,19 @@ input {
                       </dd>
                     </div>
                   </dl>
-                  <div class="case-proof">
-                    <h4>Как проверил</h4>
-                    <dl class="case-checks">
-                      <div><dt>Три команды</dt><dd>Проверил отмену по каждой реплике и команду с противоречием.</dd></div>
-                      <div><dt>Возврат</dt><dd>Отдельно восстановил исходное состояние на копии.</dd></div>
-                    </dl>
-                  </div>
                 </div>
               </details>
+
+              <div class="case-next" id="contact-ai">
+                <div>
+                  <h4>Обсудить команды для ассистента</h4>
+                  <p id="contact-task-ai">Пришлите пример фразы и объясните, какое действие она должна вызвать.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D1%83%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B2%20%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B8." aria-describedby="contact-task-ai">Написать в Telegram</a>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
@@ -4111,23 +4242,30 @@ input {
           </div>
 
           <div class="case-study" id="case-navigation" tabindex="-1">
-            <article class="case case--compact" aria-labelledby="navigation-case-title">
+            <article class="case case--compact case--verified" aria-labelledby="navigation-case-title">
               <header class="case-summary">
                 <div class="case-reading-head">
                   <p class="case-field">Удобство сайта</p>
                   <a class="case-back-link" href="#cases">Все работы</a>
                 </div>
                 <h3 id="navigation-case-title">Меню для телефона и компьютера</h3>
+                <div class="case-outcome">
+                  <p>Результат</p>
+                  <p>Разделы открывались мышью и клавиатурой, а кнопка связи оставалась рядом с меню при прокрутке.</p>
+                </div>
+                <nav class="case-reading-links" aria-labelledby="navigation-case-title">
+                  <a href="#demo-navigation">К примеру</a>
+                  <a href="#proof-navigation">К проверке</a>
+                </nav>
                 <dl class="case-highlights">
                   <div><dt>Задача</dt><dd>На части экранов пропадали ссылки, а при прокрутке смещалась кнопка связи.</dd></div>
-                  <div><dt>Что сделал</dt><dd>Собрал ссылки в компактное меню на телефоне и разместил их в шапке на компьютере.</dd></div>
-                  <div><dt>Что получилось</dt><dd>Разделы открывались мышью и клавиатурой. При прокрутке кнопка связи оставалась рядом с меню.</dd></div>
+                  <div><dt>Что сделал</dt><dd>На телефоне собрал разделы в компактное меню. На компьютере оставил ссылки в шапке.</dd></div>
                 </dl>
               </header>
 
               <figure id="demo-navigation" tabindex="-1" class="case-demo navigation-demo" data-case-demo data-demo-state="wide">
                 <figcaption class="demo-caption">
-                  <strong>Как меняется меню</strong>
+                  <strong>Как меняется меню</strong><span>Обезличенный пример</span>
                 </figcaption>
                 <fieldset class="demo-controls demo-controls--navigation" hidden>
                   <legend>Ширина экрана</legend>
@@ -4179,19 +4317,16 @@ input {
                 </noscript>
               </figure>
 
-              <div class="case-next" id="contact-navigation">
-                <div>
-                  <h4>Упростить меню сайта</h4>
-                  <p id="contact-task-navigation">Пришлите ссылку и скажите, какой раздел трудно найти с телефона.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B5%D0%BD%D1%8E%20%D0%B8%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D0%B8%20%D1%81%D0%B2%D1%8F%D0%B7%D0%B8." aria-describedby="contact-task-navigation">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
+              <section id="proof-navigation" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-navigation-title navigation-case-title">
+                <h4 id="proof-navigation-title">Чем подтверждён результат</h4>
+                <dl class="case-checks">
+                  <div><dt>Переходы по разделам</dt><dd>Прошёл меню мышью и клавиатурой на нескольких страницах и ширинах.</dd></div>
+                  <div><dt>Кнопка связи при прокрутке</dt><dd>Отдельно проверил положение кнопки связи. Она осталась рядом с меню.</dd></div>
+                </dl>
+              </section>
 
               <details class="case-details" id="details-navigation">
-                <summary>Схема «до и после» и проверка</summary>
+                <summary>Схема «до и после»</summary>
                 <figure id="comparison-navigation" tabindex="-1" class="case-comparison" aria-labelledby="navigation-before-after">
                   <figcaption id="navigation-before-after">До и после <span>Обезличенная схема</span></figcaption>
                   <div class="comparison-grid">
@@ -4251,15 +4386,19 @@ input {
                       </dd>
                     </div>
                   </dl>
-                  <div class="case-proof">
-                    <h4>Как проверил</h4>
-                    <dl class="case-checks">
-                      <div><dt>Разделы</dt><dd>Прошёл меню мышью и клавиатурой на нескольких страницах и ширинах.</dd></div>
-                      <div><dt>Прокрутка</dt><dd>Отдельно проверил положение кнопки связи при прокрутке.</dd></div>
-                    </dl>
-                  </div>
                 </div>
               </details>
+
+              <div class="case-next" id="contact-navigation">
+                <div>
+                  <h4>Упростить меню сайта</h4>
+                  <p id="contact-task-navigation">Пришлите ссылку и скажите, какой раздел трудно найти с телефона.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B5%D0%BD%D1%8E%20%D0%B8%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D0%B8%20%D1%81%D0%B2%D1%8F%D0%B7%D0%B8." aria-describedby="contact-task-navigation">Написать в Telegram</a>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
@@ -4279,22 +4418,29 @@ input {
           </div>
 
           <div class="case-study" id="case-remote" tabindex="-1">
-            <article class="case case--compact" aria-labelledby="remote-case-title">
+            <article class="case case--compact case--verified" aria-labelledby="remote-case-title">
               <header class="case-summary">
                 <div class="case-reading-head">
                   <p class="case-field">Рабочий доступ</p>
                   <a class="case-back-link" href="#cases">Все работы</a>
                 </div>
                 <h3 id="remote-case-title">Рабочий стол при включённом VPN</h3>
+                <div class="case-outcome">
+                  <p>Результат</p>
+                  <p>В контрольном подключении рабочий стол открылся при включённом VPN.</p>
+                </div>
+                <nav class="case-reading-links" aria-labelledby="remote-case-title">
+                  <a href="#demo-remote">К примеру</a>
+                  <a href="#proof-remote">К проверке</a>
+                </nav>
                 <dl class="case-highlights">
-                  <div><dt>Задача</dt><dd>При включённом VPN не открывался удалённый рабочий стол.</dd></div>
-                  <div><dt>Что сделал</dt><dd>Настроил отдельный временный путь к одному серверу.</dd></div>
-                  <div><dt>Что получилось</dt><dd>В контрольном подключении рабочий стол открылся с включённым VPN.</dd></div>
+                  <div><dt>Задача</dt><dd>При включённом VPN подключение обрывалось до рабочего стола.</dd></div>
+                  <div><dt>Что сделал</dt><dd>Настроил отдельный временный путь подключения к одному серверу.</dd></div>
                 </dl>
               </header>
 
               <figure id="demo-remote" tabindex="-1" class="case-demo remote-demo" data-case-demo data-demo-state="routed">
-                <figcaption class="demo-caption"><strong>Вход на рабочий стол</strong></figcaption>
+                <figcaption class="demo-caption"><strong>Вход на рабочий стол</strong><span>Обезличенный пример</span></figcaption>
                 <fieldset class="demo-controls" hidden>
                   <legend>Выберите маршрут</legend>
                   <div class="demo-options">
@@ -4319,19 +4465,16 @@ input {
                 </div>
               </figure>
 
-              <div class="case-next" id="contact-remote">
-                <div>
-                  <h4>Обсудить рабочий доступ</h4>
-                  <p id="contact-task-remote">Расскажите, где обрывается подключение и при каких условиях это происходит.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B5%D0%BC%D1%83%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%83%20%D0%BF%D1%80%D0%B8%20%D0%B2%D0%BA%D0%BB%D1%8E%D1%87%D1%91%D0%BD%D0%BD%D0%BE%D0%BC%20VPN." aria-describedby="contact-task-remote">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
+              <section id="proof-remote" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-remote-title remote-case-title">
+                <h4 id="proof-remote-title">Чем подтверждён результат</h4>
+                <dl class="case-checks">
+                  <div><dt>Путь до сервера</dt><dd>Сверил путь подключения и проверил, что целевой сервер отвечает.</dd></div>
+                  <div><dt>Сеанс после входа</dt><dd>После авторизации открылся рабочий стол. По нему подтвердил, что вход завершился.</dd></div>
+                </dl>
+              </section>
 
               <details class="case-details" id="details-remote">
-                <summary>Схема «до и после» и проверка</summary>
+                <summary>Схема «до и после»</summary>
                 <figure id="comparison-remote" tabindex="-1" class="case-comparison" aria-labelledby="remote-before-after">
                   <figcaption id="remote-before-after">До и после <span>Обезличенная схема</span></figcaption>
                   <div class="comparison-grid">
@@ -4383,15 +4526,19 @@ input {
                       </dd>
                     </div>
                   </dl>
-                  <div class="case-proof">
-                    <h4>Как проверил</h4>
-                    <dl class="case-checks">
-                      <div><dt>Маршрут</dt><dd>Сверил путь подключения и ответ сервера.</dd></div>
-                      <div><dt>Вход</dt><dd>Подтвердил рабочую сессию по экрану после авторизации.</dd></div>
-                    </dl>
-                  </div>
                 </div>
               </details>
+
+              <div class="case-next" id="contact-remote">
+                <div>
+                  <h4>Обсудить рабочий доступ</h4>
+                  <p id="contact-task-remote">Расскажите, где обрывается подключение и при каких условиях это происходит.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B5%D0%BC%D1%83%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%83%20%D0%BF%D1%80%D0%B8%20%D0%B2%D0%BA%D0%BB%D1%8E%D1%87%D1%91%D0%BD%D0%BD%D0%BE%D0%BC%20VPN." aria-describedby="contact-task-remote">Написать в Telegram</a>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
@@ -4411,22 +4558,29 @@ input {
           </div>
 
           <div class="case-study" id="case-qr" tabindex="-1">
-            <article class="case case--compact" aria-labelledby="qr-case-title">
+            <article class="case case--compact case--verified" aria-labelledby="qr-case-title">
               <header class="case-summary">
                 <div class="case-reading-head">
                   <p class="case-field">Цифровая визитка</p>
                   <a class="case-back-link" href="#cases">Все работы</a>
                 </div>
                 <h3 id="qr-case-title">Визитка с работами по QR</h3>
+                <div class="case-outcome">
+                  <p>Результат</p>
+                  <p>QR открывает визитку с девятью работами. После загрузки переходы прошли проверку без сети.</p>
+                </div>
+                <nav class="case-reading-links" aria-labelledby="qr-case-title">
+                  <a href="#demo-qr">К примеру</a>
+                  <a href="#proof-qr">К проверке</a>
+                </nav>
                 <dl class="case-highlights">
-                  <div><dt>Задача</dt><dd>QR сначала открывал профиль. Чтобы увидеть работы, нужно было перейти на другую страницу.</dd></div>
-                  <div><dt>Что сделал</dt><dd>Собрал контакты и девять работ на одной странице.</dd></div>
-                  <div><dt>Что получилось</dt><dd>После первой загрузки все работы и возврат к списку прошли проверку в браузере без сети.</dd></div>
+                  <div><dt>Задача</dt><dd>Старый QR приводил на профиль сервиса. Для работ требовался ещё один переход.</dd></div>
+                  <div><dt>Что сделал</dt><dd>Собрал контакты и девять работ на одной странице и сделал QR с прямым адресом.</dd></div>
                 </dl>
               </header>
 
               <figure id="demo-qr" tabindex="-1" class="case-demo" data-case-demo data-demo-state="ready">
-                <figcaption class="demo-caption"><strong>Что открывается по QR</strong></figcaption>
+                <figcaption class="demo-caption"><strong>Что открывается по QR</strong><span>Обезличенный пример</span></figcaption>
                 <fieldset class="demo-controls" hidden>
                   <legend>Выберите путь к работам</legend>
                   <div class="demo-options">
@@ -4463,19 +4617,16 @@ input {
                 </div>
               </figure>
 
-              <div class="case-next" id="contact-qr">
-                <div>
-                  <h4>Собрать визитку по QR</h4>
-                  <p id="contact-task-qr">Расскажите, что человек должен увидеть сразу после сканирования.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D1%81%20%D0%BF%D1%80%D1%8F%D0%BC%D1%8B%D0%BC%20QR%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE." aria-describedby="contact-task-qr">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
+              <section id="proof-qr" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-qr-title qr-case-title">
+                <h4 id="proof-qr-title">Чем подтверждён результат</h4>
+                <dl class="case-checks">
+                  <div><dt>Первое открытие</dt><dd>Для ранней версии проверил прямой QR камерой iPhone. Визитка открылась быстро.</dd></div>
+                  <div><dt>Работы после загрузки</dt><dd>Открыл визитку в браузере, отключил сеть и прошёл по кейсам и обратно к списку.</dd></div>
+                </dl>
+              </section>
 
               <details class="case-details" id="details-qr">
-                <summary>Схема «до и после» и проверка</summary>
+                <summary>Схема «до и после»</summary>
                 <figure id="comparison-qr" tabindex="-1" class="case-comparison" aria-labelledby="qr-before-after">
                   <figcaption id="qr-before-after">До и после <span>Обезличенная схема</span></figcaption>
                   <div class="comparison-grid">
@@ -4528,15 +4679,19 @@ input {
                       </dd>
                     </div>
                   </dl>
-                  <div class="case-proof">
-                    <h4>Как проверил</h4>
-                    <dl class="case-checks">
-                      <div><dt>Открытие</dt><dd>На ранней версии проверил прямой QR на iPhone. Визитка открылась быстро.</dd></div>
-                      <div><dt>Переход к работам</dt><dd>Проверил в браузере, что после открытия визитки кейсы доступны без сети.</dd></div>
-                    </dl>
-                  </div>
                 </div>
               </details>
+
+              <div class="case-next" id="contact-qr">
+                <div>
+                  <h4>Собрать визитку по QR</h4>
+                  <p id="contact-task-qr">Расскажите, что человек должен увидеть сразу после сканирования.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D1%81%20%D0%BF%D1%80%D1%8F%D0%BC%D1%8B%D0%BC%20QR%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE." aria-describedby="contact-task-qr">Написать в Telegram</a>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
@@ -4556,22 +4711,29 @@ input {
           </div>
 
           <div class="case-study" id="case-preview" tabindex="-1">
-            <article class="case case--compact" aria-labelledby="preview-case-title">
+            <article class="case case--compact case--verified" aria-labelledby="preview-case-title">
               <header class="case-summary">
                 <div class="case-reading-head">
                   <p class="case-field">Ссылки и обложки</p>
                   <a class="case-back-link" href="#cases">Все работы</a>
                 </div>
                 <h3 id="preview-case-title">Фото у ссылки в Telegram</h3>
+                <div class="case-outcome">
+                  <p>Результат</p>
+                  <p>В тестовой пересылке Telegram показал портрет, заголовок и описание из одной ссылки.</p>
+                </div>
+                <nav class="case-reading-links" aria-labelledby="preview-case-title">
+                  <a href="#demo-preview">К примеру</a>
+                  <a href="#proof-preview">К проверке</a>
+                </nav>
                 <dl class="case-highlights">
                   <div><dt>Задача</dt><dd>Ссылка на исходную визитку приходила в Telegram без картинки.</dd></div>
-                  <div><dt>Что сделал</dt><dd>Собрал отдельную страницу с портретом, заголовком и описанием для пересылки.</dd></div>
-                  <div><dt>Что получилось</dt><dd>В тесте отдельной страницы Telegram показал фото и описание без вложения.</dd></div>
+                  <div><dt>Что сделал</dt><dd>Собрал отдельную страницу для пересылки и задал портрет, заголовок и описание для превью.</dd></div>
                 </dl>
               </header>
 
               <figure id="demo-preview" tabindex="-1" class="case-demo" data-case-demo data-demo-state="rich">
-                <figcaption class="demo-caption"><strong>Ссылка в сообщении</strong></figcaption>
+                <figcaption class="demo-caption"><strong>Ссылка в сообщении</strong><span>Обезличенный пример</span></figcaption>
                 <fieldset class="demo-controls" hidden>
                   <legend>Вид сообщения</legend>
                   <div class="demo-options">
@@ -4606,19 +4768,16 @@ input {
                 </div>
               </figure>
 
-              <div class="case-next" id="contact-preview">
-                <div>
-                  <h4>Обсудить обложку для ссылки</h4>
-                  <p id="contact-task-preview">Пришлите ссылку и скажите, какие фото и текст нужны в чате.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D1%83%20%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B8%20%D0%B2%20Telegram." aria-describedby="contact-task-preview">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
+              <section id="proof-preview" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-preview-title preview-case-title">
+                <h4 id="proof-preview-title">Чем подтверждён результат</h4>
+                <dl class="case-checks">
+                  <div><dt>Реальная пересылка</dt><dd>В повторной пересылке 8 декабря 2026 года Telegram сам показал портрет, заголовок и описание.</dd></div>
+                  <div><dt>Проверка текущей страницы</dt><dd>Сверил доступность публичной обложки и данные предпросмотра в разметке страницы.</dd></div>
+                </dl>
+              </section>
 
               <details class="case-details" id="details-preview">
-                <summary>Схема «до и после» и проверка</summary>
+                <summary>Схема «до и после»</summary>
                 <figure id="comparison-preview" tabindex="-1" class="case-comparison" aria-labelledby="preview-before-after">
                   <figcaption id="preview-before-after">До и после <span>Обезличенная схема</span></figcaption>
                   <div class="comparison-grid">
@@ -4673,15 +4832,19 @@ input {
                       </dd>
                     </div>
                   </dl>
-                  <div class="case-proof">
-                    <h4>Как проверил</h4>
-                    <dl class="case-checks">
-                      <div><dt>В пересылке</dt><dd>8 декабря 2026 года в повторной пересылке отдельной страницы Telegram показал портрет, заголовок и описание.</dd></div>
-                      <div><dt>Текущий адрес</dt><dd>Сверил публичную обложку и данные предпросмотра на странице.</dd></div>
-                    </dl>
-                  </div>
                 </div>
               </details>
+
+              <div class="case-next" id="contact-preview">
+                <div>
+                  <h4>Обсудить обложку для ссылки</h4>
+                  <p id="contact-task-preview">Пришлите ссылку и скажите, какие фото и текст нужны в чате.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D1%83%20%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B8%20%D0%B2%20Telegram." aria-describedby="contact-task-preview">Написать в Telegram</a>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
@@ -4701,22 +4864,29 @@ input {
           </div>
 
           <div class="case-study" id="case-motion" tabindex="-1">
-            <article class="case case--compact" aria-labelledby="motion-case-title">
+            <article class="case case--compact case--verified" aria-labelledby="motion-case-title">
               <header class="case-summary">
                 <div class="case-reading-head">
                   <p class="case-field">Видео</p>
                   <a class="case-back-link" href="#cases">Все работы</a>
                 </div>
                 <h3 id="motion-case-title">Короткий ролик с озвучкой</h3>
+                <div class="case-outcome">
+                  <p>Результат</p>
+                  <p>Собрал и проверил вертикальный MP4 длительностью около 26 секунд.</p>
+                </div>
+                <nav class="case-reading-links" aria-labelledby="motion-case-title">
+                  <a href="#demo-motion">К примеру</a>
+                  <a href="#proof-motion">К проверке</a>
+                </nav>
                 <dl class="case-highlights">
-                  <div><dt>Задача</dt><dd>В коротком ролике голос, титры и смена кадров должны совпадать по времени.</dd></div>
-                  <div><dt>Что сделал</dt><dd>Разметил реплики и подстроил под них титры и смену сцен.</dd></div>
-                  <div><dt>Что получилось</dt><dd>Собрал и проверил вертикальный ролик MP4 длительностью около 26 секунд.</dd></div>
+                  <div><dt>Задача</dt><dd>Для ролика на телефон требовалось синхронизировать голос, титры и смену кадров.</dd></div>
+                  <div><dt>Что сделал</dt><dd>Разметил реплики по времени и подстроил под них титры и переходы между сценами.</dd></div>
                 </dl>
               </header>
 
               <figure id="demo-motion" tabindex="-1" class="case-demo" data-case-demo data-demo-state="export">
-                <figcaption class="demo-caption"><strong>От озвучки до MP4</strong></figcaption>
+                <figcaption class="demo-caption"><strong>От озвучки до MP4</strong><span>Обезличенный пример</span></figcaption>
                 <fieldset class="demo-controls" hidden>
                   <legend>Выберите этап</legend>
                   <div class="demo-options">
@@ -4751,19 +4921,16 @@ input {
                 </div>
               </figure>
 
-              <div class="case-next" id="contact-motion">
-                <div>
-                  <h4>Собрать короткий ролик</h4>
-                  <p id="contact-task-motion">Укажите площадку и приложите текст или голос, если они готовы.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B5%D1%80%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D1%81%20%D0%BE%D0%B7%D0%B2%D1%83%D1%87%D0%BA%D0%BE%D0%B9%20%D0%B8%20%D1%82%D0%B8%D1%82%D1%80%D0%B0%D0%BC%D0%B8." aria-describedby="contact-task-motion">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
+              <section id="proof-motion" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-motion-title motion-case-title">
+                <h4 id="proof-motion-title">Чем подтверждён результат</h4>
+                <dl class="case-checks">
+                  <div><dt>Титры и смена сцен</dt><dd>На выбранных кадрах проверил титры и места смены сцен.</dd></div>
+                  <div><dt>Проверка готового MP4</dt><dd>Сверил параметры файла и декодировал ролик целиком.</dd></div>
+                </dl>
+              </section>
 
               <details class="case-details" id="details-motion">
-                <summary>Схема «до и после» и проверка</summary>
+                <summary>Схема «до и после»</summary>
                 <figure id="comparison-motion" tabindex="-1" class="case-comparison" aria-labelledby="motion-before-after">
                   <figcaption id="motion-before-after">До и после <span>Обезличенная схема</span></figcaption>
                   <div class="comparison-grid">
@@ -4815,15 +4982,19 @@ input {
                       </dd>
                     </div>
                   </dl>
-                  <div class="case-proof">
-                    <h4>Как проверил</h4>
-                    <dl class="case-checks">
-                      <div><dt>Монтаж</dt><dd>Проверил титры и стыки сцен на выбранных кадрах.</dd></div>
-                      <div><dt>Готовый файл</dt><dd>Сверил параметры и декодировал MP4 целиком.</dd></div>
-                    </dl>
-                  </div>
                 </div>
               </details>
+
+              <div class="case-next" id="contact-motion">
+                <div>
+                  <h4>Собрать короткий ролик</h4>
+                  <p id="contact-task-motion">Укажите площадку и приложите текст или голос, если они готовы.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B5%D1%80%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D1%81%20%D0%BE%D0%B7%D0%B2%D1%83%D1%87%D0%BA%D0%BE%D0%B9%20%D0%B8%20%D1%82%D0%B8%D1%82%D1%80%D0%B0%D0%BC%D0%B8." aria-describedby="contact-task-motion">Написать в Telegram</a>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>

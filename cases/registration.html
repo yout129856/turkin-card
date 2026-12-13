@@ -3048,13 +3048,122 @@ input {
     grid-template-areas: "summary example" "proof example" "details details" "contact contact" "actions actions";
   }
 }
+
+/* Keep the reading order the same in the catalogue and in each work. */
+.profile-hero .profile-lead { max-inline-size: 41ch; line-height: 1.48; }
+.profile-portrait {
+  border-color: #9da898;
+  background: #e8e9df;
+  box-shadow: 0 0.7rem 2rem #25382915, inset 0 0 0 1px #fbfbf2;
+}
+.profile-offer .early-email { padding-block: 0.35rem; }
+.profile-actions .button-primary {
+  background: #233e2e;
+  border-color: #233e2e;
+  box-shadow: inset 0 1px #ffffff18;
+}
+.profile-actions .button-secondary { background: #faf9f2; }
+
+.case-index--curated > a {
+  grid-template-areas: "topic arrow" "name arrow" "outcome outcome" "visual visual";
+  grid-template-rows: auto auto auto 1fr;
+}
+.case-index--curated > a > .case-index-result {
+  margin-block-start: 0.15rem;
+  font-size: clamp(0.9rem, 1.5vw, 0.98rem);
+}
+.case-index--curated > a .case-index-visual {
+  margin-block: 0.6rem 0;
+  box-shadow: inset 0 1px #ffffff26;
+}
+.case-index--curated > a .case-change__panel {
+  box-shadow: 0 0.23rem 0.62rem #21302312;
+}
+.case-index--curated > a .case-change__panel--result { border-block-start-width: 2px; }
+.case-index--curated > a:is(:hover, :focus-visible) .case-index-visual {
+  border-color: var(--bronze);
+}
+
+.case-outcome {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: clamp(0.85rem, 2.4vw, 1.35rem);
+  padding: clamp(0.8rem, 2vw, 1.2rem);
+  border: 1px solid var(--case-rule);
+  border-inline-start: 2px solid var(--case-accent);
+  border-radius: 0.2rem;
+  background: var(--case-result-bg);
+}
+.case-outcome p { margin: 0; }
+.case-outcome p:first-child { color: var(--case-accent); font: 680 0.82rem/1.3 var(--sans); }
+.case-outcome p:last-child {
+  font: 645 clamp(1.05rem, 2vw, 1.3rem)/1.34 var(--sans);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.case--verified .case-reading-links { margin-block: 0.45rem 0.8rem; }
+.case--verified .case-reading-links a { flex: 0 1 auto; }
+.case--verified .case-reading-links a:last-child { background: var(--case-result-bg); }
+.case--verified .case-highlights {
+  margin-block-start: 0;
+  border: 0;
+  background: transparent;
+}
+.case--verified .case-highlights > div {
+  padding-inline: 0;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  border-style: solid;
+  border-color: var(--case-rule);
+  background: transparent;
+}
+.case--verified .case-highlights > div:last-child { background: transparent; box-shadow: none; }
+.case--verified .case-highlights > div:last-child dd { font-weight: 450; }
+.case--verified .case-demo { align-self: start; scroll-margin-block-start: 1rem; }
+.case--verified .demo-caption { row-gap: 0.3rem; }
+.case--verified .demo-caption span { color: var(--demo-quiet); }
+
+.case-proof--visible .case-checks dt {
+  display: flex;
+  gap: 0.46rem;
+  align-items: baseline;
+}
+.case-proof--visible .case-checks dt::before {
+  flex: 0 0 auto;
+  inline-size: 0.32rem;
+  block-size: 0.56rem;
+  border: solid var(--case-accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+.case-proof--visible:target {
+  outline: 1px solid var(--case-accent);
+  outline-offset: 0.2rem;
+}
+.case--verified .case-next-work { min-block-size: 3.25rem; }
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 41rem) {
+    .case-index--curated > a { grid-template-areas: none; grid-template-rows: subgrid; }
+    .case-index--curated > a > .case-index-result { grid-area: 3 / 1 / 4 / -1; }
+    .case-index--curated > a > .case-index-visual { grid-area: 4 / 1 / 5 / -1; }
+  }
+}
+
+@media (max-width: 34rem) {
+  .profile-layout { grid-template-columns: minmax(0, 1fr) clamp(5rem, 28vw, 7.3rem); }
+  .profile-portrait { inline-size: 100%; }
+  .case--verified .case-highlights > div { grid-template-columns: minmax(0, 4.65rem) minmax(0, 1fr); gap: 0.55rem; }
+  .case--verified .case-highlights dd { font-size: 0.9375rem; }
+}
   </style>
 </head>
 <body class="case-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header">
     <div class="page-width topbar">
-      <a class="wordmark" href="../card.html" aria-label="Владимир Туркин — визитка">
+      <a class="wordmark" href="../card.html" aria-label="ВТ, Владимир Туркин — визитка">
         <span class="monogram" aria-hidden="true">ВТ</span>
         <span class="wordmark-name">Владимир Туркин</span>
       </a>
@@ -3075,15 +3184,18 @@ input {
               <p class="case-field">Заявки</p>
             </div>
             <h1 id="registration-title">Запись и лист ожидания</h1>
-            <dl class="case-highlights">
-              <div><dt>Задача</dt><dd>У двух форм был общий лимит мест.</dd></div>
-              <div><dt>Что сделал</dt><dd>Свёл заявки в один реестр и связал его со страницей участника.</dd></div>
-              <div><dt>Что получилось</dt><dd>После выделения места статус изменился на «Запись подтверждена» в той же вкладке.</dd></div>
-            </dl>
-            <nav class="case-reading-links" aria-label="Разделы кейса">
+            <div class="case-outcome">
+              <p>Результат</p>
+              <p>Участник увидел подтверждение записи в той же открытой вкладке.</p>
+            </div>
+            <nav class="case-reading-links" aria-labelledby="registration-title">
               <a href="#demo-registration">К примеру</a>
               <a href="#proof-registration">К проверке</a>
             </nav>
+            <dl class="case-highlights">
+              <div><dt>Задача</dt><dd>У заявок из двух форм был общий лимит мест.</dd></div>
+              <div><dt>Что сделал</dt><dd>Свёл заявки в один реестр и связал его со страницей участника. Когда мест нет, заявка остаётся в листе ожидания.</dd></div>
+            </dl>
           </header>
 
           <figure id="demo-registration" tabindex="-1" class="case-demo registration-demo" data-registration-demo data-registration-state="waiting">
@@ -3135,13 +3247,13 @@ input {
             </noscript>
           </figure>
 
-            <section id="proof-registration" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-registration-title">
-              <h2 id="proof-registration-title">Чем подтверждён результат</h2>
-              <dl class="case-checks">
-                <div><dt>Заявки из обеих форм</dt><dd>Провёл заявки через обе формы и сверил записи в системе учёта и общем реестре.</dd></div>
-                <div><dt>Статус в открытой вкладке</dt><dd>Подтвердил место. На той же странице участника появился статус «Запись подтверждена».</dd></div>
-              </dl>
-            </section>
+          <section id="proof-registration" class="case-proof case-proof--visible" tabindex="-1" aria-labelledby="proof-registration-title registration-title">
+            <h2 id="proof-registration-title">Чем подтверждён результат</h2>
+            <dl class="case-checks">
+              <div><dt>Заявки из двух форм</dt><dd>Отправил заявки через обе формы и нашёл соответствующие записи в системе учёта и общем реестре.</dd></div>
+              <div><dt>Статус после выделения места</dt><dd>Подтвердил место. В уже открытой вкладке появился статус «Запись подтверждена».</dd></div>
+            </dl>
+          </section>
 
           <details class="case-details" id="details-registration">
             <summary>Схема «до и после»</summary>
