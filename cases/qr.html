@@ -3107,6 +3107,77 @@ input {
   .case--verified .case-highlights > div { grid-template-columns: minmax(0, 4.65rem) minmax(0, 1fr); gap: 0.55rem; }
   .case--verified .case-highlights dd { font-size: 0.9375rem; }
 }
+
+.case.case--verified {
+  grid-template-areas: "summary" "example" "proof" "contact" "details" "actions";
+}
+.case-start-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.48rem 0.75rem;
+}
+.case--verified .case-start-actions .case-reading-links { margin: 0; gap: 0.4rem; }
+.case-contact-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-block-size: 2.75rem;
+  padding: 0.4rem 0.76rem;
+  border: 1px solid var(--case-accent);
+  border-radius: 0.2rem;
+  background: var(--case-result-bg);
+  color: var(--case-accent);
+  font: 660 0.875rem/1.26 var(--sans);
+  text-decoration: none;
+}
+.case-contact-inline::after {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 0.43rem;
+  block-size: 0.43rem;
+  margin-inline-end: 0.12rem;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.case-contact-inline:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.case-next .case-contact {
+  min-block-size: 3rem;
+  justify-content: space-between;
+  column-gap: 0.8rem;
+}
+.case--verified .case-next .case-contact-hint {
+  margin: 0;
+  color: var(--dark-quiet);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.case--verified .case-next .case-contact-methods { gap: 0.34rem; }
+.case--verified .case-next .case-email {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+@media (max-width: 32rem) {
+  .case-start-actions { display: grid; }
+  .case--verified .case-start-actions .case-reading-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case--verified .case-start-actions .case-reading-links > a { justify-content: space-between; }
+}
+@media (min-width: 55rem) {
+  .case.case--verified {
+    grid-template-areas: "summary example" "proof example" "contact contact" "details details" "actions actions";
+  }
+}
   </style>
 </head>
 <body class="case-page">
@@ -3138,10 +3209,13 @@ input {
               <p>Результат</p>
               <p>QR открывает визитку с девятью работами. После загрузки переходы прошли проверку без сети.</p>
             </div>
-            <nav class="case-reading-links" aria-labelledby="qr-case-title">
-              <a href="#demo-qr">К примеру</a>
-              <a href="#proof-qr">К проверке</a>
-            </nav>
+            <div class="case-start-actions">
+              <nav class="case-reading-links" aria-labelledby="qr-case-title">
+                <a href="#demo-qr">К примеру</a>
+                <a href="#proof-qr">К проверке</a>
+              </nav>
+              <a class="case-contact-inline" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D1%81%20%D0%BF%D1%80%D1%8F%D0%BC%D1%8B%D0%BC%20QR%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE." aria-describedby="contact-draft-qr">Обсудить в Telegram</a>
+            </div>
             <dl class="case-highlights">
               <div><dt>Задача</dt><dd>Старый QR приводил на профиль сервиса. Для работ требовался ещё один переход.</dd></div>
               <div><dt>Что сделал</dt><dd>Собрал контакты и девять работ на одной странице и сделал QR с прямым адресом.</dd></div>
@@ -3193,6 +3267,18 @@ input {
               <div><dt>Работы после загрузки</dt><dd>Открыл визитку в браузере, отключил сеть и прошёл по кейсам и обратно к списку.</dd></div>
             </dl>
           </section>
+
+          <div class="case-next" id="contact-qr">
+            <div>
+              <h2>Собрать визитку по QR</h2>
+              <p id="contact-task-qr">Расскажите, что человек должен увидеть сразу после сканирования.</p>
+            </div>
+            <div class="case-contact-methods">
+              <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D1%81%20%D0%BF%D1%80%D1%8F%D0%BC%D1%8B%D0%BC%20QR%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE." aria-describedby="contact-task-qr contact-draft-qr">Написать в Telegram</a>
+              <p class="case-contact-hint" id="contact-draft-qr">В чате будет готовый текст. Его можно изменить.</p>
+              <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+            </div>
+          </div>
 
           <details class="case-details" id="details-qr">
             <summary>Схема «до и после»</summary>
@@ -3250,17 +3336,6 @@ input {
               </dl>
             </div>
           </details>
-
-          <div class="case-next" id="contact-qr">
-            <div>
-              <h2>Собрать визитку по QR</h2>
-              <p id="contact-task-qr">Расскажите, что человек должен увидеть сразу после сканирования.</p>
-            </div>
-            <div class="case-contact-methods">
-              <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D1%81%20%D0%BF%D1%80%D1%8F%D0%BC%D1%8B%D0%BC%20QR%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE." aria-describedby="contact-task-qr">Написать в Telegram</a>
-              <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-            </div>
-          </div>
 
           <div class="case-nav-actions">
             <a class="case-return" href="../#cases">К списку работ</a>

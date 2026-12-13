@@ -3283,6 +3283,152 @@ input {
   .case--verified .case-highlights > div { grid-template-columns: minmax(0, 4.65rem) minmax(0, 1fr); gap: 0.55rem; }
   .case--verified .case-highlights dd { font-size: 0.9375rem; }
 }
+
+.profile-hero .profile-lead {
+  max-inline-size: 41ch;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.profile-offer .early-email {
+  min-block-size: 2.75rem;
+  align-items: center;
+  padding-block: 0.35rem;
+}
+.profile-actions .button-primary {
+  box-shadow: inset 0 1px #ffffff18, 0 0.2rem 0.55rem #233e2e18;
+}
+.profile-actions .button-primary:active { background: #193124; }
+.profile-actions .button-secondary { border-color: #9fa998; }
+.work-intro { margin-block-end: clamp(0.9rem, 2vw, 1.15rem); }
+
+.catalog-guide {
+  display: grid;
+  align-items: start;
+  gap: 0.42rem 0.7rem;
+  margin-block-end: clamp(1.35rem, 3vw, 2.25rem);
+  padding: clamp(0.55rem, 1.3vw, 0.85rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.32rem;
+  background: #f5f5ee;
+}
+.catalog-guide > .catalog-shortcuts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 0.36rem;
+}
+.catalog-guide .catalog-shortcuts a {
+  justify-content: center;
+  min-block-size: 2.75rem;
+  border: 1px solid #d5dacd;
+  background: #e8ede1;
+}
+.catalog-guide .catalog-shortcuts a:is(:hover, :focus-visible) {
+  border-color: var(--bronze);
+}
+.catalog-guide .case-picker { margin: 0; scroll-margin-block-start: 0.95rem; }
+.catalog-guide .case-picker > summary {
+  display: flex;
+  justify-content: space-between;
+  min-block-size: 2.75rem;
+  gap: 0.65rem;
+  padding: 0.35rem 0.68rem;
+  border: 1px solid var(--control-border);
+  border-radius: 0.24rem;
+  background: #fffefa;
+}
+.catalog-guide .case-picker[open] > summary { border-color: var(--bronze); }
+.catalog-guide .case-picker > .expertise-list { margin-block: 0.6rem 0; }
+.catalog-guide .expertise-cases > li { min-inline-size: 0; }
+.catalog-guide .expertise-cases a {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+@media (min-width: 40rem) {
+  .catalog-guide { grid-template-columns: minmax(0, 1fr) minmax(8.7rem, auto); }
+  .catalog-guide .case-picker[open] { grid-column: 1 / -1; }
+  .catalog-guide .case-picker[open] > summary { inline-size: max-content; }
+}
+@media (max-width: 39rem) {
+  .profile-hero { padding-block: 1.65rem 1.9rem; }
+  .catalog-guide .catalog-shortcuts a {
+    padding-inline: 0.32rem;
+    text-wrap: balance;
+  }
+}
+
+.case.case--verified {
+  grid-template-areas: "summary" "example" "proof" "contact" "details" "actions";
+}
+.case-start-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.48rem 0.75rem;
+}
+.case--verified .case-start-actions .case-reading-links { margin: 0; gap: 0.4rem; }
+.case-contact-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  min-block-size: 2.75rem;
+  padding: 0.4rem 0.76rem;
+  border: 1px solid var(--case-accent);
+  border-radius: 0.2rem;
+  background: var(--case-result-bg);
+  color: var(--case-accent);
+  font: 660 0.875rem/1.26 var(--sans);
+  text-decoration: none;
+}
+.case-contact-inline::after {
+  content: "";
+  flex: 0 0 auto;
+  inline-size: 0.43rem;
+  block-size: 0.43rem;
+  margin-inline-end: 0.12rem;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.case-contact-inline:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.case-next .case-contact {
+  min-block-size: 3rem;
+  justify-content: space-between;
+  column-gap: 0.8rem;
+}
+.case--verified .case-next .case-contact-hint {
+  margin: 0;
+  color: var(--dark-quiet);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.case--verified .case-next .case-contact-methods { gap: 0.34rem; }
+.case--verified .case-next .case-email {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+@media (max-width: 32rem) {
+  .case-start-actions { display: grid; }
+  .case--verified .case-start-actions .case-reading-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case--verified .case-start-actions .case-reading-links > a { justify-content: space-between; }
+}
+@media (min-width: 55rem) {
+  .case.case--verified {
+    grid-template-areas: "summary example" "proof example" "contact contact" "details details" "actions actions";
+  }
+}
   </style>
 </head>
 <body id="top">
@@ -3311,7 +3457,7 @@ input {
           <img src="data:image/webp;base64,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" width="384" height="384" decoding="async" alt="Портрет Владимира Туркина">
         </figure>
         <div class="profile-offer">
-          <p class="profile-lead">Собираю заявки в один список, настраиваю обновление данных на сайтах и общий доступ к рабочим файлам.</p>
+          <p class="profile-lead">Собираю заявки из разных форм, настраиваю обновление сайта и общий каталог файлов.</p>
           <a class="early-email" href="mailto:gossinternet@internet.ru"><span>Почта</span><span>gossinternet@internet.ru</span></a>
           <nav class="profile-actions" aria-label="Портфолио и контакты">
             <a class="button button-primary" href="#cases">Смотреть 9 работ</a>
@@ -3327,11 +3473,18 @@ input {
         <header class="work-intro">
           <div>
             <h2 id="cases-title">Примеры работ</h2>
-            <p>У каждой работы есть пример и проверка результата.</p>
+            <p>Выберите задачу, похожую на вашу, или пролистайте работы.</p>
           </div>
-          <details class="case-picker">
-            <summary>Найти работу по задаче</summary>
-            <nav id="expertise" class="expertise-list" tabindex="-1" aria-label="Найти работу по задаче">
+        </header>
+        <div class="catalog-guide">
+          <nav class="catalog-shortcuts" aria-label="Популярные задачи">
+            <a href="#case-registration">Собрать заявки</a>
+            <a href="#case-data">Обновить сайт</a>
+            <a href="#case-knowledge">Файлы без копий</a>
+          </nav>
+          <details id="expertise" class="case-picker" tabindex="-1">
+            <summary>Все задачи</summary>
+            <nav class="expertise-list" aria-label="Найти работу по задаче">
               <div class="expertise-item">
                 <h3>Заявки, сайт и файлы</h3>
                 <ul class="expertise-cases" role="list">
@@ -3358,12 +3511,7 @@ input {
               </div>
             </nav>
           </details>
-        </header>
-        <nav class="catalog-shortcuts" aria-label="Популярные задачи">
-          <a href="#case-registration">Собрать заявки</a>
-          <a href="#case-data" aria-label="Обновить данные на сайте">Обновить данные</a>
-          <a href="#case-knowledge">Файлы без копий</a>
-        </nav>
+        </div>
         <nav class="case-index case-index--curated" aria-label="Все девять работ">
           <a href="#case-registration" class="case-index-featured">
             <span class="case-index-action">Заявки</span>
@@ -3579,10 +3727,13 @@ input {
                 <p>Результат</p>
                 <p>Участник увидел подтверждение записи в той же открытой вкладке.</p>
               </div>
-              <nav class="case-reading-links" aria-labelledby="registration-title">
-                <a href="#demo-registration">К примеру</a>
-                <a href="#proof-registration">К проверке</a>
-              </nav>
+              <div class="case-start-actions">
+                <nav class="case-reading-links" aria-labelledby="registration-title">
+                  <a href="#demo-registration">К примеру</a>
+                  <a href="#proof-registration">К проверке</a>
+                </nav>
+                <a class="case-contact-inline" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%20%D0%B8%D0%B7%20%D0%BD%D0%B5%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%B8%D1%85%20%D1%84%D0%BE%D1%80%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2." aria-describedby="contact-draft-registration">Обсудить в Telegram</a>
+              </div>
               <dl class="case-highlights">
                 <div><dt>Задача</dt><dd>У заявок из двух форм был общий лимит мест.</dd></div>
                 <div><dt>Что сделал</dt><dd>Свёл заявки в один реестр и связал его со страницей участника. Когда мест нет, заявка остаётся в листе ожидания.</dd></div>
@@ -3646,6 +3797,18 @@ input {
               </dl>
             </section>
 
+            <div class="case-next" id="contact-registration">
+              <div>
+                <h4>Обсудим запись</h4>
+                <p id="contact-task-registration">Расскажите, откуда приходят заявки и как вы сообщаете о местах.</p>
+              </div>
+              <div class="case-contact-methods">
+                <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%20%D0%B8%D0%B7%20%D0%BD%D0%B5%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%B8%D1%85%20%D1%84%D0%BE%D1%80%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2." aria-describedby="contact-task-registration contact-draft-registration">Написать в Telegram</a>
+                <p class="case-contact-hint" id="contact-draft-registration">В чате будет готовый текст. Его можно изменить.</p>
+                <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+              </div>
+            </div>
+
             <details class="case-details" id="details-registration">
               <summary>Схема «до и после»</summary>
               <figure id="comparison-registration" tabindex="-1" class="case-comparison" aria-labelledby="registration-before-after">
@@ -3705,17 +3868,6 @@ input {
               </div>
             </details>
 
-            <div class="case-next" id="contact-registration">
-              <div>
-                <h4>Обсудим запись</h4>
-                <p id="contact-task-registration">Расскажите, откуда приходят заявки и как вы сообщаете о местах.</p>
-              </div>
-              <div class="case-contact-methods">
-                <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%83%D1%87%D1%91%D1%82%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%20%D0%B8%D0%B7%20%D0%BD%D0%B5%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%B8%D1%85%20%D1%84%D0%BE%D1%80%D0%BC%20%D0%B8%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2." aria-describedby="contact-task-registration">Написать в Telegram</a>
-                <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-              </div>
-            </div>
-
             <div class="case-nav-actions">
               <a class="case-return" href="#cases">К списку работ</a>
               <div class="share-control case-share-control" data-share-control>
@@ -3746,10 +3898,13 @@ input {
                   <p>Результат</p>
                   <p>Карточка совпала с источником. В тесте сбоя последнее проверенное значение осталось на сайте.</p>
                 </div>
-                <nav class="case-reading-links" aria-labelledby="data-case-title">
-                  <a href="#demo-data">К примеру</a>
-                  <a href="#proof-data">К проверке</a>
-                </nav>
+                <div class="case-start-actions">
+                  <nav class="case-reading-links" aria-labelledby="data-case-title">
+                    <a href="#demo-data">К примеру</a>
+                    <a href="#proof-data">К проверке</a>
+                  </nav>
+                  <a class="case-contact-inline" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B8%D0%B7%20%D0%B2%D0%BD%D0%B5%D1%88%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0." aria-describedby="contact-draft-data">Обсудить в Telegram</a>
+                </div>
                 <dl class="case-highlights">
                   <div><dt>Задача</dt><dd>В источнике данные уже изменились, а на сайте осталось прежнее значение.</dd></div>
                   <div><dt>Что сделал</dt><dd>Связал поля источника и сайта. Перед обновлением сайт проверяет, что ответ относится к нужной карточке.</dd></div>
@@ -3804,6 +3959,18 @@ input {
                   <div><dt>Тест недоступности источника</dt><dd>Проверил сценарий сбоя. Карточка продолжила показывать последнее проверенное значение.</dd></div>
                 </dl>
               </section>
+
+              <div class="case-next" id="contact-data">
+                <div>
+                  <h4>Обсудить обновление сайта</h4>
+                  <p id="contact-task-data">Пришлите страницу и расскажите, откуда на неё должны поступать сведения.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B8%D0%B7%20%D0%B2%D0%BD%D0%B5%D1%88%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0." aria-describedby="contact-task-data contact-draft-data">Написать в Telegram</a>
+                  <p class="case-contact-hint" id="contact-draft-data">В чате будет готовый текст. Его можно изменить.</p>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <details class="case-details" id="details-data">
                 <summary>Схема «до и после»</summary>
@@ -3860,17 +4027,6 @@ input {
                 </div>
               </details>
 
-              <div class="case-next" id="contact-data">
-                <div>
-                  <h4>Обсудить обновление сайта</h4>
-                  <p id="contact-task-data">Пришлите страницу и расскажите, откуда на неё должны поступать сведения.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%B0%D1%80%D1%82%D0%BE%D1%87%D0%B5%D0%BA%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B8%D0%B7%20%D0%B2%D0%BD%D0%B5%D1%88%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0." aria-describedby="contact-task-data">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
-
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
                 <div class="share-control case-share-control" data-share-control>
@@ -3900,10 +4056,13 @@ input {
                   <p>Результат</p>
                   <p>После повторного сохранения остался один комплект. Тот же файл открылся со второго компьютера.</p>
                 </div>
-                <nav class="case-reading-links" aria-labelledby="knowledge-case-title">
-                  <a href="#demo-knowledge">К примеру</a>
-                  <a href="#proof-knowledge">К проверке</a>
-                </nav>
+                <div class="case-start-actions">
+                  <nav class="case-reading-links" aria-labelledby="knowledge-case-title">
+                    <a href="#demo-knowledge">К примеру</a>
+                    <a href="#proof-knowledge">К проверке</a>
+                  </nav>
+                  <a class="case-contact-inline" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%89%D0%B8%D0%B9%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2%20%D0%B8%20%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%83%20%D0%BE%D1%82%20%D0%B4%D1%83%D0%B1%D0%BB%D0%B5%D0%B9." aria-describedby="contact-draft-knowledge">Обсудить в Telegram</a>
+                </div>
                 <dl class="case-highlights">
                   <div><dt>Задача</dt><dd>Одну работу сохраняли с разных компьютеров. При повторе могли появляться копии.</dd></div>
                   <div><dt>Что сделал</dt><dd>Связал файл и карточку одним постоянным кодом. При повторном сохранении система находит по нему существующий комплект.</dd></div>
@@ -3948,6 +4107,18 @@ input {
                   <div><dt>Открытие со второго компьютера</dt><dd>Проверил каталог со второго компьютера и сверил контрольные суммы файлов из облака.</dd></div>
                 </dl>
               </section>
+
+              <div class="case-next" id="contact-knowledge">
+                <div>
+                  <h4>Собрать общий каталог</h4>
+                  <p id="contact-task-knowledge">Покажите, где лежат файлы и в какой момент появляются копии.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%89%D0%B8%D0%B9%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2%20%D0%B8%20%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%83%20%D0%BE%D1%82%20%D0%B4%D1%83%D0%B1%D0%BB%D0%B5%D0%B9." aria-describedby="contact-task-knowledge contact-draft-knowledge">Написать в Telegram</a>
+                  <p class="case-contact-hint" id="contact-draft-knowledge">В чате будет готовый текст. Его можно изменить.</p>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <details class="case-details" id="details-knowledge">
                 <summary>Схема «до и после»</summary>
@@ -4005,17 +4176,6 @@ input {
                 </div>
               </details>
 
-              <div class="case-next" id="contact-knowledge">
-                <div>
-                  <h4>Собрать общий каталог</h4>
-                  <p id="contact-task-knowledge">Покажите, где лежат файлы и в какой момент появляются копии.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D1%89%D0%B8%D0%B9%20%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2%20%D0%B8%20%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%83%20%D0%BE%D1%82%20%D0%B4%D1%83%D0%B1%D0%BB%D0%B5%D0%B9." aria-describedby="contact-task-knowledge">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
-
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
                 <div class="share-control case-share-control" data-share-control>
@@ -4045,10 +4205,13 @@ input {
                   <p>Результат</p>
                   <p>В тесте отменился нужный перенос. При противоречии обе записи сохранились.</p>
                 </div>
-                <nav class="case-reading-links" aria-labelledby="ai-case-title">
-                  <a href="#demo-ai">К примеру</a>
-                  <a href="#proof-ai">К проверке</a>
-                </nav>
+                <div class="case-start-actions">
+                  <nav class="case-reading-links" aria-labelledby="ai-case-title">
+                    <a href="#demo-ai">К примеру</a>
+                    <a href="#proof-ai">К проверке</a>
+                  </nav>
+                  <a class="case-contact-inline" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D1%83%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B2%20%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B8." aria-describedby="contact-draft-ai">Обсудить в Telegram</a>
+                </div>
                 <dl class="case-highlights">
                   <div><dt>Задача</dt><dd>В переписке были два похожих переноса на одно время. По одному сроку их было трудно различить.</dd></div>
                   <div><dt>Что сделал</dt><dd>Связал отмену с конкретным сообщением по дате и теме. При противоречивых указаниях действие ждёт уточнения.</dd></div>
@@ -4115,6 +4278,18 @@ input {
                 </dl>
               </section>
 
+              <div class="case-next" id="contact-ai">
+                <div>
+                  <h4>Обсудить команды для ассистента</h4>
+                  <p id="contact-task-ai">Пришлите пример фразы и объясните, какое действие она должна вызвать.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D1%83%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B2%20%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B8." aria-describedby="contact-task-ai contact-draft-ai">Написать в Telegram</a>
+                  <p class="case-contact-hint" id="contact-draft-ai">В чате будет готовый текст. Его можно изменить.</p>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
+
               <details class="case-details" id="details-ai">
                 <summary>Схема «до и после»</summary>
                 <figure id="comparison-ai" tabindex="-1" class="case-comparison" aria-labelledby="ai-before-after">
@@ -4174,17 +4349,6 @@ input {
                 </div>
               </details>
 
-              <div class="case-next" id="contact-ai">
-                <div>
-                  <h4>Обсудить команды для ассистента</h4>
-                  <p id="contact-task-ai">Пришлите пример фразы и объясните, какое действие она должна вызвать.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D1%83%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%20%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%D0%B0%20%D0%B2%20%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B8." aria-describedby="contact-task-ai">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
-
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
                 <div class="share-control case-share-control" data-share-control>
@@ -4214,10 +4378,13 @@ input {
                   <p>Результат</p>
                   <p>Разделы открывались мышью и клавиатурой, а кнопка связи оставалась рядом с меню при прокрутке.</p>
                 </div>
-                <nav class="case-reading-links" aria-labelledby="navigation-case-title">
-                  <a href="#demo-navigation">К примеру</a>
-                  <a href="#proof-navigation">К проверке</a>
-                </nav>
+                <div class="case-start-actions">
+                  <nav class="case-reading-links" aria-labelledby="navigation-case-title">
+                    <a href="#demo-navigation">К примеру</a>
+                    <a href="#proof-navigation">К проверке</a>
+                  </nav>
+                  <a class="case-contact-inline" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B5%D0%BD%D1%8E%20%D0%B8%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D0%B8%20%D1%81%D0%B2%D1%8F%D0%B7%D0%B8." aria-describedby="contact-draft-navigation">Обсудить в Telegram</a>
+                </div>
                 <dl class="case-highlights">
                   <div><dt>Задача</dt><dd>На части экранов пропадали ссылки, а при прокрутке смещалась кнопка связи.</dd></div>
                   <div><dt>Что сделал</dt><dd>На телефоне собрал разделы в компактное меню. На компьютере оставил ссылки в шапке.</dd></div>
@@ -4286,6 +4453,18 @@ input {
                 </dl>
               </section>
 
+              <div class="case-next" id="contact-navigation">
+                <div>
+                  <h4>Упростить меню сайта</h4>
+                  <p id="contact-task-navigation">Пришлите ссылку и скажите, какой раздел трудно найти с телефона.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B5%D0%BD%D1%8E%20%D0%B8%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D0%B8%20%D1%81%D0%B2%D1%8F%D0%B7%D0%B8." aria-describedby="contact-task-navigation contact-draft-navigation">Написать в Telegram</a>
+                  <p class="case-contact-hint" id="contact-draft-navigation">В чате будет готовый текст. Его можно изменить.</p>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
+
               <details class="case-details" id="details-navigation">
                 <summary>Схема «до и после»</summary>
                 <figure id="comparison-navigation" tabindex="-1" class="case-comparison" aria-labelledby="navigation-before-after">
@@ -4350,17 +4529,6 @@ input {
                 </div>
               </details>
 
-              <div class="case-next" id="contact-navigation">
-                <div>
-                  <h4>Упростить меню сайта</h4>
-                  <p id="contact-task-navigation">Пришлите ссылку и скажите, какой раздел трудно найти с телефона.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BC%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BC%D0%B5%D0%BD%D1%8E%20%D0%B8%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BA%D0%BD%D0%BE%D0%BF%D0%BA%D0%B8%20%D1%81%D0%B2%D1%8F%D0%B7%D0%B8." aria-describedby="contact-task-navigation">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
-
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
                 <div class="share-control case-share-control" data-share-control>
@@ -4390,10 +4558,13 @@ input {
                   <p>Результат</p>
                   <p>В контрольном подключении рабочий стол открылся при включённом VPN.</p>
                 </div>
-                <nav class="case-reading-links" aria-labelledby="remote-case-title">
-                  <a href="#demo-remote">К примеру</a>
-                  <a href="#proof-remote">К проверке</a>
-                </nav>
+                <div class="case-start-actions">
+                  <nav class="case-reading-links" aria-labelledby="remote-case-title">
+                    <a href="#demo-remote">К примеру</a>
+                    <a href="#proof-remote">К проверке</a>
+                  </nav>
+                  <a class="case-contact-inline" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B5%D0%BC%D1%83%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%83%20%D0%BF%D1%80%D0%B8%20%D0%B2%D0%BA%D0%BB%D1%8E%D1%87%D1%91%D0%BD%D0%BD%D0%BE%D0%BC%20VPN." aria-describedby="contact-draft-remote">Обсудить в Telegram</a>
+                </div>
                 <dl class="case-highlights">
                   <div><dt>Задача</dt><dd>При включённом VPN подключение обрывалось до рабочего стола.</dd></div>
                   <div><dt>Что сделал</dt><dd>Настроил отдельный временный путь подключения к одному серверу.</dd></div>
@@ -4433,6 +4604,18 @@ input {
                   <div><dt>Сеанс после входа</dt><dd>После авторизации открылся рабочий стол. По нему подтвердил, что вход завершился.</dd></div>
                 </dl>
               </section>
+
+              <div class="case-next" id="contact-remote">
+                <div>
+                  <h4>Обсудить рабочий доступ</h4>
+                  <p id="contact-task-remote">Расскажите, где обрывается подключение и при каких условиях это происходит.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B5%D0%BC%D1%83%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%83%20%D0%BF%D1%80%D0%B8%20%D0%B2%D0%BA%D0%BB%D1%8E%D1%87%D1%91%D0%BD%D0%BD%D0%BE%D0%BC%20VPN." aria-describedby="contact-task-remote contact-draft-remote">Написать в Telegram</a>
+                  <p class="case-contact-hint" id="contact-draft-remote">В чате будет готовый текст. Его можно изменить.</p>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <details class="case-details" id="details-remote">
                 <summary>Схема «до и после»</summary>
@@ -4490,17 +4673,6 @@ input {
                 </div>
               </details>
 
-              <div class="case-next" id="contact-remote">
-                <div>
-                  <h4>Обсудить рабочий доступ</h4>
-                  <p id="contact-task-remote">Расскажите, где обрывается подключение и при каких условиях это происходит.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%20%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B5%D0%BC%D1%83%20%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D1%83%20%D0%BF%D1%80%D0%B8%20%D0%B2%D0%BA%D0%BB%D1%8E%D1%87%D1%91%D0%BD%D0%BD%D0%BE%D0%BC%20VPN." aria-describedby="contact-task-remote">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
-
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
                 <div class="share-control case-share-control" data-share-control>
@@ -4530,10 +4702,13 @@ input {
                   <p>Результат</p>
                   <p>QR открывает визитку с девятью работами. После загрузки переходы прошли проверку без сети.</p>
                 </div>
-                <nav class="case-reading-links" aria-labelledby="qr-case-title">
-                  <a href="#demo-qr">К примеру</a>
-                  <a href="#proof-qr">К проверке</a>
-                </nav>
+                <div class="case-start-actions">
+                  <nav class="case-reading-links" aria-labelledby="qr-case-title">
+                    <a href="#demo-qr">К примеру</a>
+                    <a href="#proof-qr">К проверке</a>
+                  </nav>
+                  <a class="case-contact-inline" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D1%81%20%D0%BF%D1%80%D1%8F%D0%BC%D1%8B%D0%BC%20QR%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE." aria-describedby="contact-draft-qr">Обсудить в Telegram</a>
+                </div>
                 <dl class="case-highlights">
                   <div><dt>Задача</dt><dd>Старый QR приводил на профиль сервиса. Для работ требовался ещё один переход.</dd></div>
                   <div><dt>Что сделал</dt><dd>Собрал контакты и девять работ на одной странице и сделал QR с прямым адресом.</dd></div>
@@ -4585,6 +4760,18 @@ input {
                   <div><dt>Работы после загрузки</dt><dd>Открыл визитку в браузере, отключил сеть и прошёл по кейсам и обратно к списку.</dd></div>
                 </dl>
               </section>
+
+              <div class="case-next" id="contact-qr">
+                <div>
+                  <h4>Собрать визитку по QR</h4>
+                  <p id="contact-task-qr">Расскажите, что человек должен увидеть сразу после сканирования.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D1%81%20%D0%BF%D1%80%D1%8F%D0%BC%D1%8B%D0%BC%20QR%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE." aria-describedby="contact-task-qr contact-draft-qr">Написать в Telegram</a>
+                  <p class="case-contact-hint" id="contact-draft-qr">В чате будет готовый текст. Его можно изменить.</p>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <details class="case-details" id="details-qr">
                 <summary>Схема «до и после»</summary>
@@ -4643,17 +4830,6 @@ input {
                 </div>
               </details>
 
-              <div class="case-next" id="contact-qr">
-                <div>
-                  <h4>Собрать визитку по QR</h4>
-                  <p id="contact-task-qr">Расскажите, что человек должен увидеть сразу после сканирования.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%BA%D1%83%20%D1%81%20%D0%BF%D1%80%D1%8F%D0%BC%D1%8B%D0%BC%20QR%20%D0%B8%20%D0%BF%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE." aria-describedby="contact-task-qr">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
-
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
                 <div class="share-control case-share-control" data-share-control>
@@ -4683,10 +4859,13 @@ input {
                   <p>Результат</p>
                   <p>В тестовой пересылке Telegram показал портрет, заголовок и описание из одной ссылки.</p>
                 </div>
-                <nav class="case-reading-links" aria-labelledby="preview-case-title">
-                  <a href="#demo-preview">К примеру</a>
-                  <a href="#proof-preview">К проверке</a>
-                </nav>
+                <div class="case-start-actions">
+                  <nav class="case-reading-links" aria-labelledby="preview-case-title">
+                    <a href="#demo-preview">К примеру</a>
+                    <a href="#proof-preview">К проверке</a>
+                  </nav>
+                  <a class="case-contact-inline" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D1%83%20%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B8%20%D0%B2%20Telegram." aria-describedby="contact-draft-preview">Обсудить в Telegram</a>
+                </div>
                 <dl class="case-highlights">
                   <div><dt>Задача</dt><dd>Ссылка на исходную визитку приходила в Telegram без картинки.</dd></div>
                   <div><dt>Что сделал</dt><dd>Собрал отдельную страницу для пересылки и задал портрет, заголовок и описание для превью.</dd></div>
@@ -4736,6 +4915,18 @@ input {
                   <div><dt>Проверка текущей страницы</dt><dd>Сверил доступность публичной обложки и данные предпросмотра в разметке страницы.</dd></div>
                 </dl>
               </section>
+
+              <div class="case-next" id="contact-preview">
+                <div>
+                  <h4>Обсудить обложку для ссылки</h4>
+                  <p id="contact-task-preview">Пришлите ссылку и скажите, какие фото и текст нужны в чате.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D1%83%20%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B8%20%D0%B2%20Telegram." aria-describedby="contact-task-preview contact-draft-preview">Написать в Telegram</a>
+                  <p class="case-contact-hint" id="contact-draft-preview">В чате будет готовый текст. Его можно изменить.</p>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <details class="case-details" id="details-preview">
                 <summary>Схема «до и после»</summary>
@@ -4796,17 +4987,6 @@ input {
                 </div>
               </details>
 
-              <div class="case-next" id="contact-preview">
-                <div>
-                  <h4>Обсудить обложку для ссылки</h4>
-                  <p id="contact-task-preview">Пришлите ссылку и скажите, какие фото и текст нужны в чате.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D1%83%20%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B2%D1%8C%D1%8E%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B8%20%D0%B2%20Telegram." aria-describedby="contact-task-preview">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
-
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
                 <div class="share-control case-share-control" data-share-control>
@@ -4836,10 +5016,13 @@ input {
                   <p>Результат</p>
                   <p>Собрал и проверил вертикальный MP4 длительностью около 26 секунд.</p>
                 </div>
-                <nav class="case-reading-links" aria-labelledby="motion-case-title">
-                  <a href="#demo-motion">К примеру</a>
-                  <a href="#proof-motion">К проверке</a>
-                </nav>
+                <div class="case-start-actions">
+                  <nav class="case-reading-links" aria-labelledby="motion-case-title">
+                    <a href="#demo-motion">К примеру</a>
+                    <a href="#proof-motion">К проверке</a>
+                  </nav>
+                  <a class="case-contact-inline" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B5%D1%80%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D1%81%20%D0%BE%D0%B7%D0%B2%D1%83%D1%87%D0%BA%D0%BE%D0%B9%20%D0%B8%20%D1%82%D0%B8%D1%82%D1%80%D0%B0%D0%BC%D0%B8." aria-describedby="contact-draft-motion">Обсудить в Telegram</a>
+                </div>
                 <dl class="case-highlights">
                   <div><dt>Задача</dt><dd>Для ролика на телефон требовалось синхронизировать голос, титры и смену кадров.</dd></div>
                   <div><dt>Что сделал</dt><dd>Разметил реплики по времени и подстроил под них титры и переходы между сценами.</dd></div>
@@ -4889,6 +5072,18 @@ input {
                   <div><dt>Проверка готового MP4</dt><dd>Сверил параметры файла и декодировал ролик целиком.</dd></div>
                 </dl>
               </section>
+
+              <div class="case-next" id="contact-motion">
+                <div>
+                  <h4>Собрать короткий ролик</h4>
+                  <p id="contact-task-motion">Укажите площадку и приложите текст или голос, если они готовы.</p>
+                </div>
+                <div class="case-contact-methods">
+                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B5%D1%80%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D1%81%20%D0%BE%D0%B7%D0%B2%D1%83%D1%87%D0%BA%D0%BE%D0%B9%20%D0%B8%20%D1%82%D0%B8%D1%82%D1%80%D0%B0%D0%BC%D0%B8." aria-describedby="contact-task-motion contact-draft-motion">Написать в Telegram</a>
+                  <p class="case-contact-hint" id="contact-draft-motion">В чате будет готовый текст. Его можно изменить.</p>
+                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
+                </div>
+              </div>
 
               <details class="case-details" id="details-motion">
                 <summary>Схема «до и после»</summary>
@@ -4945,17 +5140,6 @@ input {
                   </dl>
                 </div>
               </details>
-
-              <div class="case-next" id="contact-motion">
-                <div>
-                  <h4>Собрать короткий ролик</h4>
-                  <p id="contact-task-motion">Укажите площадку и приложите текст или голос, если они готовы.</p>
-                </div>
-                <div class="case-contact-methods">
-                  <a class="button button-primary case-contact" href="https://t.me/wturkin?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%20%D0%B4%D0%BE%D0%B1%D1%80%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B5%D1%80%D1%82%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D1%81%20%D0%BE%D0%B7%D0%B2%D1%83%D1%87%D0%BA%D0%BE%D0%B9%20%D0%B8%20%D1%82%D0%B8%D1%82%D1%80%D0%B0%D0%BC%D0%B8." aria-describedby="contact-task-motion">Написать в Telegram</a>
-                  <a class="case-email" href="mailto:gossinternet@internet.ru" aria-label="Написать на почту gossinternet@internet.ru">gossinternet@internet.ru</a>
-                </div>
-              </div>
 
               <div class="case-nav-actions">
                 <a class="case-return" href="#cases">К списку работ</a>
