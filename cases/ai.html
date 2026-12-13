@@ -504,6 +504,7 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
 .case-checks dd{line-height:1.4}
 }
   .draft-copy{display:inline-flex;align-items:center;gap:.46rem;color:var(--gold);min-height:2.8rem;font-size:.91rem;line-height:1.28;font-weight:580;background:transparent;padding:.45rem 0;}.draft-copy:hover{text-decoration:underline;text-underline-offset:.2em}.draft-feedback:not(:empty){display:block;font-size:.88rem;line-height:1.5;padding:0 0 .65rem;color:var(--ivory);}.message-preview p{margin-block-end:.1rem;-webkit-user-select:text}
+  :root{--letter:Georgia,"Times New Roman",serif}.case-demo.interactive-demo .exercise{animation:none}@keyframes appear{from{opacity:.3}to{opacity:1}}.exercise{--fir:#164837;--ash:#405d50;--sand:#d6a467;--hair:1px solid #cdd7ca;--focus:#2b654c;color:#102f26;font:400 1rem/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:-.009em;display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0;container-type:inline-size}.exercise svg{display:block;flex-shrink:0}.exercise:not([hidden]){margin-top:1.15rem}.exercise .response,.exercise .briefing{font:400 1rem/1.42 "Segoe UI",Arial,sans-serif;letter-spacing:-.009em;color:#304e41;margin:1.03rem 0 0;text-wrap:pretty}.exercise .response:not(:last-child){margin-bottom:.93rem}.exercise .briefing{margin:0 0 .9rem}.exercise button{font:600 .97rem/1.26 "Segoe UI",Arial,sans-serif;cursor:pointer;min-height:2.86rem;color:inherit;letter-spacing:-.012em}.exercise button:focus-visible,.exercise input:focus-visible{outline:2px solid #21563e;outline-offset:3px}.exercise .play-again{display:flex;gap:.56rem;align-items:center;justify-content:center;background:var(--fir);color:white;width:100%;border-radius:.58rem;min-height:3.2rem;padding:.68rem}.play-again .icon{width:1.23rem;height:1.23rem}.case-demo.interactive-demo{background:#f9f8f2;align-self:start;padding:clamp(1rem,2.4vw,2rem);min-width:0}.interactive-demo .demo-caption{border-bottom:1px solid #ced8cc;padding:0 0 .83rem;margin:0}.interactive-demo .demo-caption strong{font-weight:640}.interactive-demo .demo-caption span{color:#605134}@media(min-width:57rem){.workbench .exercise .response{min-height:2.84em}.workbench .exercise .response:not(:last-child){margin-top:auto;padding-top:.85rem}.workbench .exercise .response:last-child{margin-bottom:0}.workbench .exercise{justify-content:space-between}}@container(max-width:23rem){.exercise .response,.exercise .briefing{font-size:.91rem;line-height:1.4}.exercise .response{margin:.8rem 0 0}.exercise .response:not(:last-child){margin-block:.78rem}.exercise .play-again{font-size:.93rem;min-height:2.95rem;padding:.54rem .35rem}}@media(max-width:36rem){.exercise:not([hidden]){margin-top:.92rem}.case-demo.interactive-demo{padding:.92rem}}@media(max-width:22.45rem){.exercise .play-again{gap:.39rem;font-size:.86rem}.exercise .response,.exercise .briefing{font-size:.865rem}}@media(hover:hover){.exercise .play-again:hover,.exercise .player:hover{background:#0b3025}}@media(prefers-reduced-motion:no-preference){.exercise button{transition:background .22s ease,color .2s ease}.exercise button:active{transform:translateY(1px)}}@media(forced-colors:active){.exercise button[aria-pressed=true]{outline:2px solid Highlight}.exercise button{border:1px solid ButtonText}}.dispatch{display:flex;align-items:stretch;gap:.4rem}.dispatch button{flex:1;padding:.45rem .28rem;border:1px solid #81978a;border-radius:.54rem;font-size:.95rem;background:#fffdf9}.dispatch button:last-child{flex:1.34}.dispatch button[aria-pressed=true]{color:white;background:#194536;border-color:#194536}.exercise .quote-line{display:flex;align-items:center;gap:.86rem;padding:1rem 1.1rem;background:#e6ede3;border-radius:.68rem .68rem .68rem 0;margin-top:1rem}.quote-line svg{width:1.72rem;color:var(--fir)}.quote-line span{display:grid;gap:.22rem;padding-left:.8rem;border-left:2px solid #618272}.quote-line small{color:#375646;font-size:.83rem}.quote-line strong{font-size:1.04rem;font-weight:630}[data-step="2"] .quote-line{background:#f6e8cd}[data-step="2"] .quote-line span{border-color:#ab7738}.appointments{margin-top:.64rem}.appointments>div,.appointments dt{display:flex;align-items:center;gap:.75rem}.appointments>div{justify-content:space-between;border-bottom:var(--hair);padding:.73rem 0}.appointments dt b{font-weight:590;font-size:.98rem}.appointments dt time{font-size:.91rem;color:var(--ash);font-variant-numeric:tabular-nums}.appointments dd{display:flex;justify-content:center;gap:.34rem;align-items:center;font-size:.84rem;font-weight:590;border-radius:2rem;color:#164832;background:#dcebdd;padding:.32rem .62rem}.appointments dd:before{content:"";width:.47rem;height:.47rem;border-radius:50%;background:#286747}.appointments .is-cancelled b{text-decoration:line-through;text-decoration-thickness:1.2px;color:#664c31}.appointments .is-cancelled dd{color:#77470b;background:#f8eaca}.appointments .is-cancelled dd:before{background:#925c17;border-radius:.03rem;height:2px;width:.57rem}@container(max-width:23rem){.appointments>div{padding:.53rem 0}.appointments dt b{font-size:.9rem}.appointments dt{gap:.55rem}.appointments dt time{font-size:.83rem}.appointments dd{font-size:.79rem}.exercise .quote-line{padding:.81rem .8rem;margin-top:.8rem}.dispatch button{font-size:.88rem}.quote-line strong{font-size:.96rem}}@container(max-width:17.5rem){.appointments dt{flex-wrap:wrap;gap:.08rem .4rem}.appointments dd:before{display:none}.appointments>div{gap:.35rem}.dispatch button{font-size:.81rem}}
   </style>
 </head>
 <body class="case-page">
@@ -717,6 +718,19 @@ details[open] > summary::after{transform:rotate(225deg);margin-block:0.18rem 0}
         </article>
       </div>
     </div>
+  <template data-stage><div class="exercise" data-step="0" data-id="ai" data-title="Какой перенос отменить?" hidden><p class="briefing">Два переноса на одно время. Выберите, на какое сообщение ответить.</p>
+<div class="dispatch" role="group" aria-label="Вариант команды">
+ <button type="button" data-choice="a" aria-pressed="true">На А</button>
+ <button type="button" data-choice="b" aria-pressed="false">На Б</button>
+ <button type="button" data-choice="x" aria-pressed="false">С ошибкой</button>
+</div>
+<div class="quote-line"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="art "><path d="M10 5 3 12l7 7M4 12h10q6 0 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span><small>Ответ на сообщение А</small><strong>Отмени этот перенос</strong></span></div>
+<dl class="appointments">
+ <div><dt><b>Перенос А</b><time>15:00</time></dt><dd>Отменён</dd></div>
+ <div><dt><b>Перенос Б</b><time>15:00</time></dt><dd>Сохранён</dd></div>
+</dl>
+<p role="status" aria-atomic="true" class="response">Команда совпала с сообщением А. Перенос Б остался в расписании.</p>
+</div></template>
   </main>
   <script>
 function revealFragment(hash) {
@@ -817,6 +831,120 @@ status.textContent = 'Скопируйте текст вручную. На те�
 });
 }
 })();
+  ;(()=>{
+  const one=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>Array.from(r.querySelectorAll(s));
+  const visible=(el,on)=>{el.hidden=!on;};
+  const mark=(b,on)=>b.setAttribute("aria-pressed",String(on));
+  const labels=["ai"];
+  const models={
+    ai:{
+  draw(root,i){
+    all('[data-choice]',root).forEach((b,n)=>mark(b,n===i));
+    one('.quote-line small',root).textContent='Ответ на сообщение '+(i===1?'Б':'А');
+    one('.quote-line strong',root).textContent=i===2?'Отмени перенос Б':'Отмени этот перенос';
+    all('.appointments div',root).forEach((row,n)=>{
+      row.classList.toggle('is-cancelled',n===i);
+      one('dd',row).textContent=n===i?'Отменён':'Сохранён';
+    });
+    one('.response',root).textContent=['Отменён только перенос А. Перенос Б остался в расписании.','Отменён только перенос Б. Перенос А остался в расписании.','В ответе на А указан Б. Ассистент ждёт уточнения. Оба переноса сохранены.'][i];
+  }
+}
+  };
+  const cleanups=[];
+  const head=one(".folio-stage");
+  for(const key of labels){
+    const target=one('#demo-'+key);
+    const example=one('#play-'+key);
+    const plate=example?one('.exercise',example):one('template[data-stage]').content.querySelector('.exercise');
+    const twin=plate.cloneNode(true);
+    const group=example?[plate,twin]:[twin];
+    const model=models[key];
+    let choice=0;
+    function set(i){
+      choice=i;
+      for(const root of group){
+        root.dataset.step=i;
+        if(model.draw)model.draw(root,i);
+        if(model.copy){
+          one('.response',root).textContent=model.copy[i];
+          const button=one('[data-flip]',root);
+          one('span',button).textContent=model.btn[i];
+          button.querySelector('svg').outerHTML=i?'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 10V4.5M5 10h5.5M5 10a8 8 0 1 1 .8 6.8"/></svg>':'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#vt-arrow"></use></svg>';
+        }
+      }
+    }
+    for(const root of group){
+      const flip=one('[data-flip]',root);
+      if(flip){flip.addEventListener('click',()=>set(1-choice));visible(flip,true)}
+      all('button[data-choice]',root).forEach((b,i)=>b.addEventListener('click',()=>set(i)));
+    }
+    if(model.attach)model.attach(group);
+    set(model.initial||0);
+    const label=document.createElement('figcaption');
+    label.className='demo-caption';
+    label.innerHTML='<strong></strong><span>Обезличенный пример</span>';
+    one('strong',label).textContent=plate.dataset.title;
+    target.removeAttribute('data-case-demo');
+    target.removeAttribute('data-demo-state');
+    target.className='case-demo interactive-demo';
+    target.replaceChildren(label,twin);
+    if(example){
+      one('.static-note',example)?.remove();
+      visible(plate,true);
+    }
+    visible(twin,true);
+  }
+  const pause=()=>cleanups.forEach(cb=>cb());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  window.addEventListener('pagehide',pause);
+  if(!head)return;
+  const buttons=all('.choices button'),sections=all('.scene-live');
+  const story=one('.jump-story'), offer=one('.jump-offer'), share=one('.share-pop');
+  let active=0;
+  function show(i){
+    pause();
+    active=i;
+    buttons.forEach((b,k)=>mark(b,i===k));
+    sections.forEach((s,k)=>visible(s,i===k));
+    one('.lab-count').firstChild.nodeValue='0'+(i+1)+' ';
+    story.href='#case-'+labels[i];
+    story.setAttribute('aria-label','Разбор работы «'+one('span',buttons[i]).textContent+'»');
+  }
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+  offer.addEventListener('click',()=>{
+    const choice=all('.brief-options button')[active];
+    if(choice?.getAttribute('aria-pressed')==='false')choice.click();
+  });
+  for (const evt of ['click','focusin']) document.addEventListener(evt,e=>{if(!share.contains(e.target))share.open=false});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&share.open){share.open=false;one('summary',share).focus()}
+  });
+  const print=one('#print-work');
+  one('#print-portrait').append(one('.portrait-link img').cloneNode());
+  if(typeof window.print==='function'){
+    visible(print,true);
+    print.addEventListener('click',()=>{pause();share.open=false;one('summary',share).focus();window.print()});
+  }
+  function route(){
+    pause();
+    const target=document.getElementById(location.hash.slice(1));
+    const key=target?.closest('.case-study')?.id.slice(5);
+    const ix=labels.indexOf(key);
+    if(ix>=0 && ix!==active)show(ix);
+    const j=sections.indexOf(target);
+    if(j>=0){
+      show(j);
+      requestAnimationFrame(()=>one('.studio').scrollIntoView({block:'center'}));
+    }
+  }
+  window.addEventListener('hashchange',route);
+  window.addEventListener('pageshow',e=>{if(e.persisted)route()});
+  show(0);
+  route();
+  visible(one('.choices'),true);
+  visible(offer,true);
+})();
+
   </script>
 </body>
 </html>
